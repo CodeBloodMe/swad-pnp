@@ -1,0 +1,17 @@
+{
+  "seed": 17341,
+  "sample_count": 65536,
+  "endpoint_count": 13240,
+  "endpoint_replacement_count": 5234,
+  "exact_endpoint_rank_agreement": true,
+  "posterior_log_odds": {
+    "auroc": 0.900832089918041,
+    "average_precision": 0.9016643174258662
+  },
+  "standardized_residual": {
+    "auroc": 0.900832089918041,
+    "average_precision": 0.9016643174258662
+  },
+  "interior_count": 52296,
+  "max_interior_weight_difference": 2.220446049250313e-16
+}

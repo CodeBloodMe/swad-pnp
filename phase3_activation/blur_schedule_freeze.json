@@ -1,0 +1,81 @@
+{
+  "protocol": {
+    "scope": "Known motion blur on 30 archived McMaster development observations",
+    "bounds": [
+      0.0,
+      1.0
+    ],
+    "prior_calls": 4,
+    "pcg_iteration_cap": 3,
+    "pcg_relative_tolerance": 1e-07,
+    "flat_schedule_rule": "Geometric mean of that factor's three original continuation values, repeated three times",
+    "reference": "annealed_denoiser_annealed_penalty",
+    "selection_rule": {
+      "metric": "Mean final PSNR gain, weighted equally across both methods and all three conditions",
+      "minimum_mean_gain_db": 0.05,
+      "maximum_method_condition_loss_db": 0.05,
+      "fallback": "annealed_denoiser_annealed_penalty",
+      "tie_break": "Prefer fewer changed factors, then lexicographic order"
+    }
+  },
+  "selected": {
+    "denoiser": "annealed",
+    "penalty": "annealed",
+    "mean_gain_db": 0.0,
+    "worst_cell_gain_db": 0.0,
+    "eligible": true
+  },
+  "candidates": [
+    {
+      "denoiser": "annealed",
+      "penalty": "annealed",
+      "mean_gain_db": 0.0,
+      "worst_cell_gain_db": 0.0,
+      "eligible": true
+    },
+    {
+      "denoiser": "flat",
+      "penalty": "annealed",
+      "mean_gain_db": -0.13719255129496258,
+      "worst_cell_gain_db": -0.22541275024414062,
+      "eligible": false
+    },
+    {
+      "denoiser": "annealed",
+      "penalty": "flat",
+      "mean_gain_db": -0.014985942840576172,
+      "worst_cell_gain_db": -0.04338397979736328,
+      "eligible": false
+    },
+    {
+      "denoiser": "flat",
+      "penalty": "flat",
+      "mean_gain_db": -0.1664798100789388,
+      "worst_cell_gain_db": -0.23197240829467775,
+      "eligible": false
+    }
+  ],
+  "checkpoint_sha256": "479abe3c5327dfd10ff54a80ec7d4098ca80752a5c9492cdff31cee430bec4b4",
+  "source_sha256": {
+    "scripts/run_schedule_sensitivity.py": "9366d3fc382c4007925a15984736d8597d8854bd83140a0a3be90e6ada104e0c",
+    "scripts/summarize_schedule_sensitivity.py": "8703a0befd69f9379f201c0bfdf7977e666eb20975b230b1b537cb167439ed9b",
+    "scripts/run_censored_benchmark.py": "91d2f32855415ba1a891408055ecbc94e3134bd1bd486c9265f44729caa67d4b",
+    "scripts/run_activation_benchmark.py": "60df58aa15a495cdb0b2a4cfb3f58cce7661998ae2a540dcf045dd8e11e9ff07",
+    "scripts/run_solver_fairness.py": "a3ce72b239553b6f0f6485238f1978b12c00b071b741caa2b0ae4965bdf50a90",
+    "scripts/summarize_continuation_fairness.py": "cdc7a8405d56460f706539686e9e88d4a4ff22a885057f3f90b9dc60b14e2639",
+    "src/swad_pnp/continuation.py": "47aaf9372bb4f46c035bf09781c5db7b6cdfe539f4e45dcd9495b1cb8d8dfd0d",
+    "src/swad_pnp/censored.py": "9fd525ba71ef996123b66c1b261d6314add66b39b0638f4f5c4af2b416538d28",
+    "src/swad_pnp/censored_numerics.py": "dfb5941d8124751946f1ed279b2ae7267bbd88ed2e7db539aa165e0e28ab8e72",
+    "src/swad_pnp/degradations.py": "b9407541b6d1515d1d6844baa6997009dc813b20223ffc8c55eceed62b36d67e",
+    "src/swad_pnp/drunet.py": "a9a5b276b1231f33f24a9e8028127709d9e5cf62a555f13d0c136d4fe1be90d6",
+    "src/swad_pnp/estimator.py": "45f6313962e20f85226a460d953074db0bc0373a46244754e0fb869b145e2bf2",
+    "src/swad_pnp/metrics.py": "6c44ad670fca13dc0815bfc776bfb63e5e8fb57ce961b7fab13f9b42a391ec85",
+    "src/swad_pnp/simulation.py": "5ad4e507d170296f5056bf31106ce3cde3fecf8be4821140f98d4a32f963b7dd"
+  },
+  "evidence_sha256": {
+    "phase3_activation/schedule_development_protocol.json": "b62726e688fd3df83fffd0f4d5debabb7e6915e420e04c0684010320b4422037",
+    "phase3_activation/schedule_sensitivity_development.csv": "301f2f81fdd03277f9018c108e4233fc945823f97e2c73b6fbffc8b8c95f87c9",
+    "phase3_activation/schedule_sensitivity_summary.csv": "bceaf097e03ddcfc567ed4891f17fccc74dc5eeb22ee66c5e1231696144272be",
+    "phase3_activation/continuation_fairness_development.csv": "0bb2868a65a34171ba24cd3cf2dea8a36b576b6451432004a5f796daa74def0a"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "Known motion blur on 30 archived McMaster development observations",
+  "bounds": [0.0, 1.0],
+  "prior_calls": 4,
+  "pcg_iteration_cap": 3,
+  "pcg_relative_tolerance": 1e-7,
+  "flat_schedule_rule": "Geometric mean of that factor's three original continuation values, repeated three times",
+  "reference": "annealed_denoiser_annealed_penalty",
+  "selection_rule": {
+    "metric": "Mean final PSNR gain, weighted equally across both methods and all three conditions",
+    "minimum_mean_gain_db": 0.05,
+    "maximum_method_condition_loss_db": 0.05,
+    "fallback": "annealed_denoiser_annealed_penalty",
+    "tie_break": "Prefer fewer changed factors, then lexicographic order"
+  }
+}

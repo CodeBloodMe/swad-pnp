@@ -1,0 +1,16 @@
+{
+  "benchmark": "Kodak24 central 256 square, seed 67931 plus one-based image number",
+  "primary": "Photo-paired mean PSNR difference versus gated ROAD, averaged over the four impulse conditions",
+  "secondary": "Per-condition PSNR and SSIM, photo bootstrap, median latency, attribution controls",
+  "checkpoint": "479abe3c5327dfd10ff54a80ec7d4098ca80752a5c9492cdff31cee430bec4b4",
+  "source_sha256": {
+    "src/swad_pnp/censored.py": "9fd525ba71ef996123b66c1b261d6314add66b39b0638f4f5c4af2b416538d28",
+    "scripts/run_censored_benchmark.py": "91d2f32855415ba1a891408055ecbc94e3134bd1bd486c9265f44729caa67d4b",
+    "scripts/run_activation_benchmark.py": "60df58aa15a495cdb0b2a4cfb3f58cce7661998ae2a540dcf045dd8e11e9ff07",
+    "src/swad_pnp/simulation.py": "5ad4e507d170296f5056bf31106ce3cde3fecf8be4821140f98d4a32f963b7dd",
+    "src/swad_pnp/estimator.py": "45f6313962e20f85226a460d953074db0bc0373a46244754e0fb869b145e2bf2",
+    "src/swad_pnp/degradations.py": "b9407541b6d1515d1d6844baa6997009dc813b20223ffc8c55eceed62b36d67e",
+    "src/swad_pnp/drunet.py": "a9a5b276b1231f33f24a9e8028127709d9e5cf62a555f13d0c136d4fe1be90d6",
+    "scripts/summarize_censored_benchmark.py": "7bfcefd522e01b607bf036461baad2e14c82a9a76235a962dc29ab23110b0794"
+  }
+}

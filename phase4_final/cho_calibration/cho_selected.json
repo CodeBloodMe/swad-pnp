@@ -1,0 +1,12 @@
+{
+  "0": {
+    "regularization": 0.03,
+    "sigma_factor": 1.25,
+    "development_mean_psnr": 22.123289489746092
+  },
+  "1": {
+    "regularization": 0.1,
+    "sigma_factor": 1.0,
+    "development_mean_psnr": 20.84422378540039
+  }
+}
