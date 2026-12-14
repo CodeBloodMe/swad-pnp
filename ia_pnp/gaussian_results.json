@@ -1,0 +1,121 @@
+{
+  "seed": 37218,
+  "trials": 6000,
+  "rho": 100,
+  "records": [
+    {
+      "truth": 0,
+      "anchor_samples": 0,
+      "mse": {
+        "pilot": 0.007880457410208219,
+        "plugin": 0.00420248402654843,
+        "integrated": 0.003696527562120755,
+        "known": 0.003935255867037022
+      },
+      "harm_vs_pilot": {
+        "pilot": 0.0,
+        "plugin": 0.22,
+        "integrated": 0.2255,
+        "known": 0.249
+      },
+      "delta_mse": -0.000505956464427675,
+      "paired_se": 2.0655843172031742e-05,
+      "mean_true_posterior": 0.4756877909588086
+    },
+    {
+      "truth": 0,
+      "anchor_samples": 3,
+      "mse": {
+        "pilot": 0.007880457410208219,
+        "plugin": 0.003928347557634539,
+        "integrated": 0.0035853763327655798,
+        "known": 0.003935255867037022
+      },
+      "harm_vs_pilot": {
+        "pilot": 0.0,
+        "plugin": 0.235,
+        "integrated": 0.24183333333333334,
+        "known": 0.249
+      },
+      "delta_mse": -0.0003429712248689593,
+      "paired_se": 2.435064469564949e-05,
+      "mean_true_posterior": 0.7153237839477946
+    },
+    {
+      "truth": 0,
+      "anchor_samples": 24,
+      "mse": {
+        "pilot": 0.007880457410208219,
+        "plugin": 0.003928164432953904,
+        "integrated": 0.003919564604514431,
+        "known": 0.003935255867037022
+      },
+      "harm_vs_pilot": {
+        "pilot": 0.0,
+        "plugin": 0.24883333333333332,
+        "integrated": 0.2555,
+        "known": 0.249
+      },
+      "delta_mse": -8.599828439472748e-06,
+      "paired_se": 3.520509383469618e-06,
+      "mean_true_posterior": 0.9970418534367479
+    },
+    {
+      "truth": 1,
+      "anchor_samples": 0,
+      "mse": {
+        "pilot": 0.008025666920633572,
+        "plugin": 0.006695949288449622,
+        "integrated": 0.006847929526042145,
+        "known": 0.006600231049564767
+      },
+      "harm_vs_pilot": {
+        "pilot": 0.0,
+        "plugin": 0.3913333333333333,
+        "integrated": 0.4021666666666667,
+        "known": 0.37816666666666665
+      },
+      "delta_mse": 0.0001519802375925231,
+      "paired_se": 2.628877518757215e-05,
+      "mean_true_posterior": 0.6814694335284532
+    },
+    {
+      "truth": 1,
+      "anchor_samples": 3,
+      "mse": {
+        "pilot": 0.008025666920633572,
+        "plugin": 0.006666309505195756,
+        "integrated": 0.006695659579665468,
+        "known": 0.006600231049564767
+      },
+      "harm_vs_pilot": {
+        "pilot": 0.0,
+        "plugin": 0.3805,
+        "integrated": 0.3875,
+        "known": 0.37816666666666665
+      },
+      "delta_mse": 2.9350074469711727e-05,
+      "paired_se": 1.659866430054421e-05,
+      "mean_true_posterior": 0.8616205855862314
+    },
+    {
+      "truth": 1,
+      "anchor_samples": 24,
+      "mse": {
+        "pilot": 0.008025666920633572,
+        "plugin": 0.006600845101117342,
+        "integrated": 0.006602276827487297,
+        "known": 0.006600231049564767
+      },
+      "harm_vs_pilot": {
+        "pilot": 0.0,
+        "plugin": 0.37816666666666665,
+        "integrated": 0.37816666666666665,
+        "known": 0.37816666666666665
+      },
+      "delta_mse": 1.4317263699543643e-06,
+      "paired_se": 2.1301428936469987e-06,
+      "mean_true_posterior": 0.9987030853185599
+    }
+  ]
+}

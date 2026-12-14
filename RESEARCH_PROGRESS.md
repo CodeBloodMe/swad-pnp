@@ -1,5 +1,17 @@
 # SWaD-PnP research progress
 
+## 14 December 2026 · Measured calibration uncertainty
+
+Completed the known-versus-unknown sensor comparison using four measured LOROS calibration runs at native 12-bit depth and two coarser code depths. At a signal of 8,192 electrons and 64 pixels, unknown sensor calibration added about 159 electrons of ambiguity across measured fits. A continuous calibration envelope bounded the increase between about 149 and 159 electrons. With a fixed white-reference response most of the relative radiance ambiguity from conversion gain cancels. The report records the sensitivity to refitting the reference response, the full numerical bounds, and the dataset provenance. [Calibration report](ia_pnp/real_calibration/README.md)
+
+## 13 December 2026 · IA-PnP exploratory branch
+
+**REVISE.** Completed the primary-literature comparison, identifiability and risk analysis, exact photon-model feasibility check, and four isolated executable probes. An exact three-code alias changes the recoverable intensity. At eight bits the tested unknown-channel pairs yielded only modest KL changes relative to the known-channel controls. A fixed-budget calibration design favored reference pixels at three codes and all-scene sampling at 256 codes. A direct scalar comparison using the frozen SWaD likelihood found no uniform benefit from averaging over sensor uncertainty. The results do not justify a manuscript or full-algorithm revision.
+
+[Ranked contributions and decision](ia_pnp/NOVELTY_FRONTIER.md) · [Run protocol and saved outputs](ia_pnp/IDENTIFIABILITY_EXPERIMENT_PLAN.md) · [Falsification report](ia_pnp/FALSIFICATION_REPORT.md)
+
+**Next research task.** Test the equal-budget reference design under the measured sensor model and repeat the absolute and relative radiance comparisons on an independent camera. The frozen submission archive SHA-256 is f3d551c517f07c50c458c762296a754dabbcaf3785a79b898d45a9a4b8d20c15.
+
 ## 12 December 2026 · Phase 1
 
 | Item | Status and evidence |
