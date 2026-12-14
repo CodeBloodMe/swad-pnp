@@ -1,5 +1,9 @@
 # SWaD-PnP research progress
 
+## 15 December 2026 · Journal scope
+
+Removed the reference-allocation study from the journal draft and refocused the title, abstract and limitations on the treatment of clipping and replacement in restoration. The calibration records below document completed experiments. [Current journal source](submission/final/swad_pnp_journal.tex)
+
 ## Measured white-reference repeatability and SWaD-PnP transfer
 
 Measured native white and dark TIFFs from distinct 550 nm LOROS units in the same lab. The two held-out 400-pixel ROI means shifted by at most 0.0652% and 0.0532%. Raw contiguous 16-pixel tiles deviated by about 2.8% RMS. A two-frame flat-field fit reduced this to 0.244% and 0.272%. Short-session DN repeatability cannot certify absolute electron yield. The equal-budget risk bounds separated for camera 3 under the measured shift proxy and overlapped for camera 6 at matched band. The six-photo synthetic SWaD-PnP check found that 2 reference sites per 64 improved mean MSE in the shot/read control while 8 and 16 worsened it versus all-scene nominal. Simple post-reconstruction gain correction matched or beat reference gain in the data step in the listed comparisons. Keep the sensor result as a conditional acquisition analysis within one SWaD-PnP paper. Independent-lab absolute reference validation and real raw scene restoration remain open. [Results, code and reproduction](ia_pnp/real_calibration/reference_budget/README.md)

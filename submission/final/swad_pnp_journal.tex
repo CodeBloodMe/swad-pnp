@@ -2,9 +2,9 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{proposition}{Proposition}
-\title{SWaD-PnP: Plug-and-Play Restoration with Competing Sensor Corruptions and Calibration Uncertainty}
+\title{SWaD-PnP: Plug-and-Play Restoration with Competing Clipping and Replacement Events}
 \author{Anonymous submission}
-\hypersetup{pdftitle={SWaD-PnP: Plug-and-Play Restoration with Competing Sensor Corruptions and Calibration Uncertainty}}
+\hypersetup{pdftitle={SWaD-PnP: Plug-and-Play Restoration with Competing Clipping and Replacement Events}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\clip}{\operatorname{clip}}
 \newcommand{\diag}{\operatorname{diag}}
@@ -15,7 +15,7 @@
 \maketitle
 \begin{abstract}
 A saturation endpoint can arise either from genuine clipping or from a replacement impulse. We develop a plug-and-play data update for both mechanisms under one likelihood, with signal-dependent inlier variance and an additional uniform replacement component. A tight quadratic majorizer combines posterior inlier precision with a conditional pre-clipping target. We show that, at a shared prediction and scale, endpoint posterior odds rank samples exactly as standardized residual magnitude. The measurable differences are probability calibration and the correction to the data target. A matched update experiment on 24 photographs isolates the latter and reduces measurement-space squared error at genuinely clipped samples by 0.89--2.06\,dB across conditions. \input{results_abstract.tex}
-A measured sensor study bounds the value of calibration references at a fixed pixel budget. The benefit depends on sensor uncertainty, reference accuracy, and whether the target is absolute or relative radiance.\end{abstract}
+\end{abstract}
 
 \begin{IEEEkeywords}
 Image restoration, clipping, replacement impulses, plug-and-play, majorization--minimization
@@ -130,10 +130,8 @@ Condition & HQS & Cho & Cho-PnP & SWaD-PnP\\
 \label{fig:effects}
 \end{figure}
 
-\input{journal_calibration.tex}
-
 \section{Limitations and conclusion}
-The main restoration benchmark concerns synthetic sensor-like corruption of bounded RGB images with known blur and observation support. The real-sensor analyses use calibration frames and flat targets. Full real-scene restoration, high-dynamic-range latent radiance, correlated defects and unknown blur remain open. The conditional target is inferred under an approximate Gaussian inlier law and can accentuate pilot bias. The exposure between earlier project studies and the expanded image cohorts limits claims of a previously unseen image benchmark.
+The restoration benchmark uses synthetic sensor-like corruption of bounded RGB images with known blur and observation support. Full real-scene restoration, high-dynamic-range latent radiance, correlated defects and unknown blur remain open. The conditional target is inferred under an approximate Gaussian inlier law and can accentuate pilot bias. Overlap with earlier project studies limits claims that the expanded image cohorts were previously unseen.
 
 The experiments isolate a benefit from correcting the data target at clipped measurements even though endpoint posterior ranking is already determined by the standardized residual. This distinction matters when evaluating censored likelihoods in restoration, particularly under blur where a local measurement gain may only weakly affect the full reconstructed image.
 
@@ -142,5 +140,5 @@ Automated assistance was used for implementation, experimental analysis, figure 
 
 
 \bibliographystyle{IEEEtran}
-\bibliography{references,journal_references}
+\bibliography{references}
 \end{document}
