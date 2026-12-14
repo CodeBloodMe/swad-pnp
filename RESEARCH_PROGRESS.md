@@ -1,5 +1,19 @@
 # SWaD-PnP research progress
 
+## Measured white-reference repeatability and SWaD-PnP transfer
+
+Measured native white and dark TIFFs from distinct 550 nm LOROS units in the same lab. The two held-out 400-pixel ROI means shifted by at most 0.0652% and 0.0532%. Raw contiguous 16-pixel tiles deviated by about 2.8% RMS. A two-frame flat-field fit reduced this to 0.244% and 0.272%. Short-session DN repeatability cannot certify absolute electron yield. The equal-budget risk bounds separated for camera 3 under the measured shift proxy and overlapped for camera 6 at matched band. The six-photo synthetic SWaD-PnP check found that 2 reference sites per 64 improved mean MSE in the shot/read control while 8 and 16 worsened it versus all-scene nominal. Simple post-reconstruction gain correction matched or beat reference gain in the data step in the listed comparisons. Keep the sensor result as a conditional acquisition analysis within one SWaD-PnP paper. Independent-lab absolute reference validation and real raw scene restoration remain open. [Results, code and reproduction](ia_pnp/real_calibration/reference_budget/README.md)
+
+On held-out real SCT5 and SCT99 captures, all 64 scene measurements with a premeasured white response gave lower relative-radiance MSE than allocating 2, 8 or 16 sites to fresh white-reference codes. The flat-target result supports reporting absolute and relative acquisition decisions separately. [Real relative-radiance results](ia_pnp/real_calibration/reference_budget/real_relative_results.json)
+
+## Finite-sample calibration risk
+
+The independent LOROS audit reproduced 24 ambiguity witnesses, 24 finite-family upper radii with a 0.00001-electron allowance, and 153 continuous-envelope checks. At the same 64-pixel budget, all-scene absolute electron estimation with unknown calibration has a worst-case MSE lower bound of 5,979 electrons². An explicit 48-scene/16-reference estimator has an upper bound of 3,176 electrons² when the reference yield is known within ±0.2%. The bounds overlap with ±0.5% yield uncertainty. These comparisons use the native 12-bit LOROS model and apply to a declared absolute electron-exposure target. The next validation is to check whether the reference accuracy assumed in the model is physically available on an independent sensor and whether the predicted benefit carries into full-image SWaD-PnP. [Risk analysis](ia_pnp/real_calibration/MINIMAX_RISK_ANALYSIS.md) · [Saved figure](ia_pnp/real_calibration/risk_comparison.pdf) · [Independent dataset screen](ia_pnp/real_calibration/CALIBRATION_PRIOR_ART.md)
+
+## Journal direction
+
+One SWaD-PnP journal paper will use the frozen method and benchmarks as its foundation, with the sensor identifiability and calibration analysis informing its claims. The next experiment compares scene-only sampling with two reference allocations at the same 64-pixel budget. The proof plan now defines a local Fisher rule, a finite-sample risk comparison, and the evidence needed for a journal claim. [Journal roadmap](SWAD_PNP_JOURNAL_PLAN.md) · [Proof and validation plan](SWAD_PNP_PROOF_AND_VALIDATION_PLAN.md)
+
 ## 14 December 2026 · Measured calibration uncertainty
 
 Completed the known-versus-unknown sensor comparison using four measured LOROS calibration runs at native 12-bit depth and two coarser code depths. At a signal of 8,192 electrons and 64 pixels, unknown sensor calibration added about 159 electrons of ambiguity across measured fits. A continuous calibration envelope bounded the increase between about 149 and 159 electrons. With a fixed white-reference response most of the relative radiance ambiguity from conversion gain cancels. The report records the sensitivity to refitting the reference response, the full numerical bounds, and the dataset provenance. [Calibration report](ia_pnp/real_calibration/README.md)

@@ -1,5 +1,9 @@
 # How much ambiguity comes from sensor calibration?
 
+**Measured reference follow-up.** Two LOROS units show the difference between a stable white ROI and small-patch spatial error. Six held-out image crops also compare the reference-based SWaD-PnP correction against matched nominal and post-reconstruction rescaling controls. [Repeatability and transfer report](reference_budget/README.md)
+
+**Follow-up.** The [finite-sample risk analysis](MINIMAX_RISK_ANALYSIS.md) compares unknown calibration, known calibration and a 48-scene/16-reference estimator at the same 64-pixel budget. See also the [independent audit](INDEPENDENT_BOUND_VERIFICATION.md), the [asymptotic analysis](FUNDAMENTAL_LIMITS_THEORY.md) and the [replication screen](CALIBRATION_PRIOR_ART.md).
+
 We used four photon-transfer and dark-transfer fits for LOROS camera 3 at 550 nm. The camera operated at 12 bits. The 10- and 8-bit cases group adjacent native codes. Each comparison holds the 10 ms exposure, flat-patch signal and sample budget fixed. The four measured fits span 4.706–4.797 electrons/DN, bias 5.205–5.218 DN, read-noise estimates 0.982–1.004 DN and dark current 6.658–7.127 electrons/s. The [manifest](data/manifest.json) identifies each downloaded member and its checksum. [Stabbins and Kameda calibration paper](https://doi.org/10.1186/s40645-025-00783-7) · [Final Zenodo data, CC BY 4.0](https://doi.org/10.5281/zenodo.17493261)
 
 ## Measured calibration states
