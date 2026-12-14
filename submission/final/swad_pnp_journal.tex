@@ -1,0 +1,146 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{SWaD-PnP: Plug-and-Play Restoration with Competing Sensor Corruptions and Calibration Uncertainty}
+\author{Anonymous submission}
+\hypersetup{pdftitle={SWaD-PnP: Plug-and-Play Restoration with Competing Sensor Corruptions and Calibration Uncertainty}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\diag}{\operatorname{diag}}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input #1 }
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+A saturation endpoint can arise either from genuine clipping or from a replacement impulse. We develop a plug-and-play data update for both mechanisms under one likelihood, with signal-dependent inlier variance and an additional uniform replacement component. A tight quadratic majorizer combines posterior inlier precision with a conditional pre-clipping target. We show that, at a shared prediction and scale, endpoint posterior odds rank samples exactly as standardized residual magnitude. The measurable differences are probability calibration and the correction to the data target. A matched update experiment on 24 photographs isolates the latter and reduces measurement-space squared error at genuinely clipped samples by 0.89--2.06\,dB across conditions. \input{results_abstract.tex}
+A measured sensor study bounds the value of calibration references at a fixed pixel budget. The benefit depends on sensor uncertainty, reference accuracy, and whether the target is absolute or relative radiance.\end{abstract}
+
+\begin{IEEEkeywords}
+Image restoration, clipping, replacement impulses, plug-and-play, majorization--minimization
+\end{IEEEkeywords}
+
+\section{Introduction}
+Correctly interpreting a saturated sample matters in image restoration. When noise pushes a sensor measurement outside its dynamic range, the recorded value provides one-sided evidence about a latent measurement. A replacement impulse can report the same value independently of that measurement. A quadratic fit both biases genuine clipped values toward the clipping limit and gives high leverage to extreme replacements. Discarding endpoint measurements also discards evidence from genuinely clipped observations.
+
+We study \emph{spatially weighted data fidelity with plug-and-play priors} (SWaD-PnP), a reconstruction step built from a censored Gaussian likelihood with separate endpoint and uniform replacement components. Its majorizer yields posterior-weighted least squares with a conditional target at each measurement. Identity, known blur, and known missing observations share the same data update and frozen denoiser. We isolate the target correction at shared precision, test calibration and ranking on exact endpoints, and compare full restoration with common continuation bounds and a tuned classical baseline.
+
+\section{Related work}
+Plug-and-play (PnP) alternates forward-model steps with denoising \cite{venkatakrishnan2013pnp,zhang2021dpir}. Robust PnP includes generalized Gaussian scale-mixture fidelities with diffusion priors \cite{ggsm} and additive mixed-noise models based on infimal convolution \cite{qin}. ROAD uses local intensity differences for impulse detection \cite{garnett2005road}.
+
+Foi analyzes clipped heteroscedastic measurements and develops variance stabilization \cite{foiclip}. Cho et al.\ use Gaussian/uniform EM responsibilities to weight deconvolution, treating predicted out-of-range samples as outliers \cite{cho}. Shu et al.\ combine a saturation-aware blur model, deterministic target stretching, and pretrained DRUNet in PnP-ADMM \cite{shu}. Whyte et al.\ address overexposed sharp radiance using a clipping-aware Richardson--Lucy method \cite{whyte}. Censored mixtures and inflation at a censoring limit have statistical precedents \cite{karlsson,he}. Our contribution is the specific imaging likelihood in which clipping and replacement compete at both endpoints, and the resulting joint precision and pre-clipping target update. The direct experiment tests the impact of that target at fixed weighting.
+
+\section{Censored measurement model}
+Let \(x\in[0,1]^n\) be a clean RGB image, \(A\) the identity or a known circular blur, and \(\Omega\) the observed coordinates. An inlier has pre-clipping sample \(U_i\sim\mathcal N(\mu_i,s_i^2)\) where \(\mu_i=(Ax)_i\), and reports \(Y_i=\clip(U_i,0,1)\). The other two components replace the measurement with a uniform variate in \((0,1)\), or with 0 or 1 with equal probability. The two global replacement rates are \(\pi_u,\pi_e\), and \(\pi_g=1-\pi_u-\pi_e\). Samples are assumed conditionally independent. A pilot-based heteroscedastic Gaussian serves as an approximation to the first two pre-clipping moments of the shot/read model.
+
+With respect to Lebesgue measure on \((0,1)\) plus a unit mass at each endpoint, the inlier likelihood is
+\begin{equation}
+g_i(y;\mu)=
+\begin{cases}
+\Phi(-\mu/s_i), & y=0,\\
+\phi((y-\mu)/s_i)/s_i, & 0<y<1,\\
+\Phi((\mu-1)/s_i), & y=1.
+\end{cases}
+\end{equation}
+Here \(\phi,\Phi\) are the standard normal density and CDF. For \(u(y)=\mathbf1_{0<y<1}\) and \(e(y)=\mathbf1_{y\in\{0,1\}}/2\) the likelihood is \(p_i=\pi_g g_i+\pi_u u+\pi_e e\). Missing samples make no contribution. Uniform replacement has zero mass at the exact endpoints under this continuous model. Quantization changes endpoint probabilities by combining the saturated tail with intensity intervals adjacent to the endpoints.
+
+\section{Quadratic update}
+At reference \(z\), let \(\mu_i=(Az)_i\), \(\gamma_i=\pi_g g_i(y_i;\mu_i)/p_i(y_i;\mu_i)\), and \(t_i=\E[U_i\mid y_i,c_i=g,z]\). The interior target is \(t_i=y_i\). At zero the target is \(\mu_i-s_i\phi(a_i)/\Phi(a_i)\) for \(a_i=-\mu_i/s_i\), and at one it is \(\mu_i+s_i\phi(b_i)/\Phi(b_i)\) for \(b_i=(\mu_i-1)/s_i\). We compute endpoint excesses with a scaled complementary error function and a continued fraction for far tails, avoiding subtraction of large nearly equal terms.
+
+\begin{proposition}
+Fix the variances \(s_i^2>0\) and the mixture rates with \(\pi_g>0\). For \(F(x)=-\sum_{i\in\Omega}\log p_i(y_i;(Ax)_i)\),
+\begin{equation}
+\begin{aligned}
+F(x)-F(z)&\le Q_z(x)-Q_z(z),\\
+Q_z(x)&=\tfrac12\sum_{i\in\Omega}\gamma_i((Ax)_i-t_i)^2/s_i^2 .
+\end{aligned}
+\label{eq:majorizer}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply Jensen's inequality to the likelihood ratio using the conditional distribution of the component and latent inlier sample at \(z\). Terms for replacement and the censoring rule have no dependence on the trial \(x\). Conditional on an inlier, the expected squared loss is its conditional variance plus \(((Ax)_i-t_i)^2\). The variance cancels in the difference between \(x\) and \(z\), leaving the weighted quadratic. Equality holds at \(x=z\).
+\end{proof}
+
+The data step adds \(\lambda\|x-z\|^2/2\) to \(\bar s^2 Q_z(x)\) for a global scale \(\bar s\). With \(W=\diag(\bar s^2\gamma_i/s_i^2)\) on \(\Omega\) and zero elsewhere, its normal equation is
+\begin{equation}
+(A^\top WA+\lambda I)x=A^\top Wt+\lambda z.
+\label{eq:solve}
+\end{equation}
+The identity step is elementwise. For nonuniform blur weights we cap mean-weight circulant-preconditioned CG at three steps. The positive proximal penalty makes the quadratic positive definite. The majorization result applies to the fixed data objective. The finite CG solve, clipping, and annealed PnP iteration are evaluated empirically.
+
+\paragraph{Shared pilot and continuation}
+Estimate a scalar scale \(\bar s\) and the shot/read coefficients \(\hat a,\hat b\) from Haar high-frequency statistics on observed support. Use one quadratic HQS step and one DRUNet call to form \(z_1\). Freeze \(s_i^2=\hat a(Az_1)_i+\hat b\) after bounding its standard deviation to \([0.55\bar s,1.8\bar s]\). Estimate the mixture rates with eight EM iterations on the pilot, starting both replacement rates at 0.03 and adding a pseudocount of 0.5 per component to each count update. For denoiser level \(\sigma_d\), the continuation penalty is \(\lambda=0.23(\bar s/\sigma_d)^2\). The four levels are geometrically spaced from \(\max(49/255,1.8\bar s)\) to \(\max(3/255,0.9\bar s)\) for denoising or \(\max(7.65/255,0.85\bar s)\) for blur.
+
+\noindent\textbf{Algorithm 1. SWaD-PnP continuation}\par
+\begin{enumerate}
+\item Form the HQS pilot \(z_1\) from \((y,A,\Omega)\) and fit the frozen scales and rates.
+\item For \(k=1,2,3\), compute \(\gamma_i,t_i\) at the current prediction \(Az_k\).
+Use Eq.~\eqref{eq:solve} to obtain \(x_{k+1}\) at the next penalty, and set
+\(z_{k+1}=D_{\sigma_{k+1}}(\clip(x_{k+1},0,1))\) clipped to \([0,1]\).
+\item Return \(z_4\).
+\end{enumerate}
+
+\section{Direct checks of clipping and replacement}
+\textit{Endpoint ranking.} For a shared in-range prediction and scale, let \(d_i=|y_i-\mu_i|/s_i\) at an endpoint. Replacement log odds equal \(\log(\pi_e/2)-\log\pi_g-\log\Phi(-d_i)\). This expression is strictly increasing in \(d_i\) for a fixed image and positive rates. Rank-based discrimination therefore agrees with standardized residual ranking under these inputs. Calibration can differ, and image-specific rates affect ranking across images.
+
+We evaluated 360 draws on 24 Kodak crops using independent corruptions and known final-component labels. Clipping survived as a ground-truth class only on observed, unreplaced samples. The posterior and standardized residual both reached endpoint AUROC 0.8995 on salt-and-pepper denoising and 0.9355 on masked motion with salt-and-pepper. A residual probability mapping fitted on McMaster gave Brier scores 0.1424 and 0.1050, compared with 0.1236 and 0.0919 for the posterior. The paired Brier reduction was 0.0188 on salt-and-pepper denoising with 95\% interval [0.0147,0.0221]. Under masked motion the paired interval included zero.
+
+\textit{Causal target comparison.} Starting from the same pilot, one continuation fixes \(\gamma_i,s_i\), the solver and the denoiser and changes only \(t_i\) between \(y_i\) and the conditional target. After the common denoiser call, clipped-measurement MSE ratios expressed in dB improved by 1.67--2.06\,dB under denoising and 0.89--1.18\,dB under masked motion. Whole-image improvements under masked motion were 0.025--0.045\,dB. Individual blur draws regressed, including loss of about 0.014\,dB in the largest absolute whole-image MSE increase.
+
+\section{Expanded evaluation}
+We froze the schedule, solvers, images, primary comparison and baseline calibration after development on McMaster. The evaluation uses twelve fixed photographs each from Kodak, CBSD68 and an available 20-image Urban100 collection \cite{kodak,cbsd,urban}. We take central \(128\times128\) crops and three fresh deterministic draws per photograph. This is a development-scene-disjoint transfer evaluation. Kodak, CBSD68 and Urban scenes previously appeared in exploratory or earlier project experiments.
+
+The seven standard conditions include Gaussian denoising, shot/read denoising, its two impulse variants, Gaussian motion blur, and masked motion blur with either impulse component. Denoising uses Gaussian standard deviation \(25/255\), or Poisson peak 20 with read standard deviation \(10/255\). Motion uses a \(19\times19\) curved kernel at \(35^\circ\), Gaussian standard deviation \(20/255\), or peak 30, read standard deviation \(10/255\), and 20\% missingness. Salt-and-pepper uses 5\%, uniform uses 10\%, and replacement is applied after clipping. A secondary masked motion stress test uses 5\% of each replacement type, peak 12, read standard deviation \(8/255\), a \(13\times13\) kernel at \(-27^\circ\), and 10\% missingness.
+
+HQS, gated ROAD, smooth IRLS and SWaD-PnP share the pilot and four DRUNet calls, with matched continuation bounds. ROAD preserves the previous residual kurtosis threshold of five. IRLS uses a smooth absolute fidelity of scale \(2s_i\). On a prespecified panel of four photographs per cohort, we evaluate a periodic, mask-compatible Cho solver and a distinct Cho-responsibility DRUNet path. The Cho solver retains 15 EM iterations and a 25-step CG cap. Its regularization and inlier scale are selected on McMaster separately by whether a mask is supplied. We also use a one-seed panel to isolate the variance, replacement and target updates and provide oracle references.
+
+\begin{table*}[t]
+\centering
+\caption{Mean PSNR (dB) over 36 photographs and three draws for each condition. Motion tasks with replacements include missing measurements. The both-replacements row is a separate stress condition.}
+\label{tab:main}
+\begin{tabular}{lrrrr}
+\toprule
+Condition & HQS & Gated ROAD & IRLS & SWaD-PnP\\
+\midrule
+\tablerows{benchmark_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Mean PSNR (dB) on the 12-photograph blur panel. Cho-PnP substitutes Cho's inlier responsibilities in the same DRUNet continuation.}
+\label{tab:cho}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+Condition & HQS & Cho & Cho-PnP & SWaD-PnP\\
+\midrule
+\tablerows{external_rows.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\input{results_body.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{effects.pdf}
+\caption{Mean photograph-paired SWaD-PnP minus HQS effects, in dB, with descriptive 95\% intervals from resampling photographs within cohorts.}
+\label{fig:effects}
+\end{figure}
+
+\input{journal_calibration.tex}
+
+\section{Limitations and conclusion}
+The main restoration benchmark concerns synthetic sensor-like corruption of bounded RGB images with known blur and observation support. The real-sensor analyses use calibration frames and flat targets. Full real-scene restoration, high-dynamic-range latent radiance, correlated defects and unknown blur remain open. The conditional target is inferred under an approximate Gaussian inlier law and can accentuate pilot bias. The exposure between earlier project studies and the expanded image cohorts limits claims of a previously unseen image benchmark.
+
+The experiments isolate a benefit from correcting the data target at clipped measurements even though endpoint posterior ranking is already determined by the standardized residual. This distinction matters when evaluating censored likelihoods in restoration, particularly under blur where a local measurement gain may only weakly affect the full reconstructed image.
+
+\section*{Acknowledgments}
+OpenAI Codex assisted with implementation, experimental analysis and figure generation, and drafted text across the manuscript and supplement. The disclosure is supplied without identifying author information for review.
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{references,journal_references}
+\end{document}

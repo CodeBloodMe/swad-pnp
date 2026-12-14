@@ -1,0 +1,1270 @@
+{
+  "radius_allowance": 1e-05,
+  "finite": [
+    {
+      "signal": 64,
+      "bits": 12,
+      "n": 64,
+      "arm": "known",
+      "audited_upper": 1.078135,
+      "intervals": 58
+    },
+    {
+      "signal": 64,
+      "bits": 12,
+      "n": 64,
+      "arm": "unknown",
+      "audited_upper": 2.328135,
+      "intervals": 48
+    },
+    {
+      "signal": 1024,
+      "bits": 12,
+      "n": 64,
+      "arm": "known",
+      "audited_upper": 3.71876,
+      "intervals": 76
+    },
+    {
+      "signal": 1024,
+      "bits": 12,
+      "n": 64,
+      "arm": "unknown",
+      "audited_upper": 23.609385,
+      "intervals": 46
+    },
+    {
+      "signal": 8192,
+      "bits": 12,
+      "n": 64,
+      "arm": "known",
+      "audited_upper": 10.40626,
+      "intervals": 106
+    },
+    {
+      "signal": 8192,
+      "bits": 12,
+      "n": 64,
+      "arm": "unknown",
+      "audited_upper": 169.328135,
+      "intervals": 54
+    },
+    {
+      "signal": 64,
+      "bits": 10,
+      "n": 64,
+      "arm": "known",
+      "audited_upper": 1.25001,
+      "intervals": 58
+    },
+    {
+      "signal": 64,
+      "bits": 10,
+      "n": 64,
+      "arm": "unknown",
+      "audited_upper": 2.50001,
+      "intervals": 46
+    },
+    {
+      "signal": 1024,
+      "bits": 10,
+      "n": 64,
+      "arm": "known",
+      "audited_upper": 3.78126,
+      "intervals": 50
+    },
+    {
+      "signal": 1024,
+      "bits": 10,
+      "n": 64,
+      "arm": "unknown",
+      "audited_upper": 23.65626,
+      "intervals": 48
+    },
+    {
+      "signal": 8192,
+      "bits": 10,
+      "n": 64,
+      "arm": "known",
+      "audited_upper": 10.43751,
+      "intervals": 72
+    },
+    {
+      "signal": 8192,
+      "bits": 10,
+      "n": 64,
+      "arm": "unknown",
+      "audited_upper": 169.359385,
+      "intervals": 48
+    },
+    {
+      "signal": 64,
+      "bits": 8,
+      "n": 64,
+      "arm": "known",
+      "audited_upper": 2.81251,
+      "intervals": 516
+    },
+    {
+      "signal": 64,
+      "bits": 8,
+      "n": 64,
+      "arm": "unknown",
+      "audited_upper": 3.953135,
+      "intervals": 1842
+    },
+    {
+      "signal": 1024,
+      "bits": 8,
+      "n": 64,
+      "arm": "known",
+      "audited_upper": 4.53126,
+      "intervals": 62
+    },
+    {
+      "signal": 1024,
+      "bits": 8,
+      "n": 64,
+      "arm": "unknown",
+      "audited_upper": 24.34376,
+      "intervals": 54
+    },
+    {
+      "signal": 8192,
+      "bits": 8,
+      "n": 64,
+      "arm": "known",
+      "audited_upper": 10.71876,
+      "intervals": 80
+    },
+    {
+      "signal": 8192,
+      "bits": 8,
+      "n": 64,
+      "arm": "unknown",
+      "audited_upper": 169.640635,
+      "intervals": 56
+    },
+    {
+      "signal": 64,
+      "bits": 12,
+      "n": 1,
+      "arm": "known",
+      "audited_upper": 8.796885,
+      "intervals": 54
+    },
+    {
+      "signal": 64,
+      "bits": 12,
+      "n": 1,
+      "arm": "unknown",
+      "audited_upper": 10.12501,
+      "intervals": 58
+    },
+    {
+      "signal": 1024,
+      "bits": 12,
+      "n": 1,
+      "arm": "known",
+      "audited_upper": 29.93751,
+      "intervals": 58
+    },
+    {
+      "signal": 1024,
+      "bits": 12,
+      "n": 1,
+      "arm": "unknown",
+      "audited_upper": 50.203135,
+      "intervals": 48
+    },
+    {
+      "signal": 8192,
+      "bits": 12,
+      "n": 1,
+      "arm": "known",
+      "audited_upper": 83.43751,
+      "intervals": 80
+    },
+    {
+      "signal": 8192,
+      "bits": 12,
+      "n": 1,
+      "arm": "unknown",
+      "audited_upper": 243.46876,
+      "intervals": 56
+    }
+  ],
+  "continuous": [
+    {
+      "gain_cell": 0,
+      "signal": 64,
+      "bits": 12,
+      "arm": "unknown",
+      "affinity_ceiling": 0.9982870717531389
+    },
+    {
+      "gain_cell": 0,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "unknown",
+      "affinity_ceiling": 0.9983514977068837
+    },
+    {
+      "gain_cell": 0,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "unknown",
+      "affinity_ceiling": 0.9983516340818407
+    },
+    {
+      "gain_cell": 0,
+      "signal": 64,
+      "bits": 10,
+      "arm": "unknown",
+      "affinity_ceiling": 0.9983115399056737
+    },
+    {
+      "gain_cell": 0,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "unknown",
+      "affinity_ceiling": 0.9983407163204389
+    },
+    {
+      "gain_cell": 0,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "unknown",
+      "affinity_ceiling": 0.998347494724755
+    },
+    {
+      "gain_cell": 0,
+      "signal": 64,
+      "bits": 8,
+      "arm": "unknown",
+      "affinity_ceiling": 0.9983411276329921
+    },
+    {
+      "gain_cell": 0,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "unknown",
+      "affinity_ceiling": 0.9983337657956749
+    },
+    {
+      "gain_cell": 0,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "unknown",
+      "affinity_ceiling": 0.9983482007874356
+    },
+    {
+      "gain_cell": 1,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9982999571469497
+    },
+    {
+      "gain_cell": 1,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983398908980962
+    },
+    {
+      "gain_cell": 1,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983519330156037
+    },
+    {
+      "gain_cell": 1,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.998305952177054
+    },
+    {
+      "gain_cell": 1,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983281351074804
+    },
+    {
+      "gain_cell": 1,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983476109622093
+    },
+    {
+      "gain_cell": 1,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983542667254269
+    },
+    {
+      "gain_cell": 1,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982865203705753
+    },
+    {
+      "gain_cell": 1,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983463960967911
+    },
+    {
+      "gain_cell": 2,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983012021580557
+    },
+    {
+      "gain_cell": 2,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983387897718242
+    },
+    {
+      "gain_cell": 2,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983481972225853
+    },
+    {
+      "gain_cell": 2,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983083524966188
+    },
+    {
+      "gain_cell": 2,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983271628855869
+    },
+    {
+      "gain_cell": 2,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983438904467239
+    },
+    {
+      "gain_cell": 2,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983354957794834
+    },
+    {
+      "gain_cell": 2,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.998287314618301
+    },
+    {
+      "gain_cell": 2,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.998342978534166
+    },
+    {
+      "gain_cell": 3,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983025215204399
+    },
+    {
+      "gain_cell": 3,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983376983748791
+    },
+    {
+      "gain_cell": 3,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983444666872132
+    },
+    {
+      "gain_cell": 3,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983106887199011
+    },
+    {
+      "gain_cell": 3,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983261248970203
+    },
+    {
+      "gain_cell": 3,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983401749519645
+    },
+    {
+      "gain_cell": 3,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.998316602310123
+    },
+    {
+      "gain_cell": 3,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982883878401841
+    },
+    {
+      "gain_cell": 3,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983395560258822
+    },
+    {
+      "gain_cell": 4,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983037967848857
+    },
+    {
+      "gain_cell": 4,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983366047858186
+    },
+    {
+      "gain_cell": 4,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983407411649464
+    },
+    {
+      "gain_cell": 4,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983129611578736
+    },
+    {
+      "gain_cell": 4,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983251289254188
+    },
+    {
+      "gain_cell": 4,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983364651706571
+    },
+    {
+      "gain_cell": 4,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982975870141959
+    },
+    {
+      "gain_cell": 4,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982902588002528
+    },
+    {
+      "gain_cell": 4,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.99833614603084
+    },
+    {
+      "gain_cell": 5,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983050875950329
+    },
+    {
+      "gain_cell": 5,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983355162360512
+    },
+    {
+      "gain_cell": 5,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983370204335928
+    },
+    {
+      "gain_cell": 5,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983151701860404
+    },
+    {
+      "gain_cell": 5,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.998324243785462
+    },
+    {
+      "gain_cell": 5,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983327652697767
+    },
+    {
+      "gain_cell": 5,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982784506124158
+    },
+    {
+      "gain_cell": 5,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982940618594011
+    },
+    {
+      "gain_cell": 5,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983327525219797
+    },
+    {
+      "gain_cell": 6,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983063617342183
+    },
+    {
+      "gain_cell": 6,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983344286449962
+    },
+    {
+      "gain_cell": 6,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983333049274602
+    },
+    {
+      "gain_cell": 6,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983173162390875
+    },
+    {
+      "gain_cell": 6,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983233224909666
+    },
+    {
+      "gain_cell": 6,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983290765995819
+    },
+    {
+      "gain_cell": 6,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982591938491936
+    },
+    {
+      "gain_cell": 6,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982980986001396
+    },
+    {
+      "gain_cell": 6,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983293647909913
+    },
+    {
+      "gain_cell": 7,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983076627486427
+    },
+    {
+      "gain_cell": 7,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983333467964176
+    },
+    {
+      "gain_cell": 7,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983295942095948
+    },
+    {
+      "gain_cell": 7,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983193998075677
+    },
+    {
+      "gain_cell": 7,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983222082384594
+    },
+    {
+      "gain_cell": 7,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983253837513997
+    },
+    {
+      "gain_cell": 7,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982398174924652
+    },
+    {
+      "gain_cell": 7,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983021983660124
+    },
+    {
+      "gain_cell": 7,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983259755453485
+    },
+    {
+      "gain_cell": 8,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983089404623547
+    },
+    {
+      "gain_cell": 8,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983322717494025
+    },
+    {
+      "gain_cell": 8,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983258899206162
+    },
+    {
+      "gain_cell": 8,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983214214364211
+    },
+    {
+      "gain_cell": 8,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983212207063664
+    },
+    {
+      "gain_cell": 8,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983216611098528
+    },
+    {
+      "gain_cell": 8,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982203223335107
+    },
+    {
+      "gain_cell": 8,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983065949621086
+    },
+    {
+      "gain_cell": 8,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983225587420684
+    },
+    {
+      "gain_cell": 9,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983102221618874
+    },
+    {
+      "gain_cell": 9,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983311953323446
+    },
+    {
+      "gain_cell": 9,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983221891742754
+    },
+    {
+      "gain_cell": 9,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983233902802714
+    },
+    {
+      "gain_cell": 9,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983203490796934
+    },
+    {
+      "gain_cell": 9,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983179321772607
+    },
+    {
+      "gain_cell": 9,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982007091867702
+    },
+    {
+      "gain_cell": 9,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983112374219738
+    },
+    {
+      "gain_cell": 9,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983191377129622
+    },
+    {
+      "gain_cell": 10,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983115463335508
+    },
+    {
+      "gain_cell": 10,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983301175768498
+    },
+    {
+      "gain_cell": 10,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983184927105384
+    },
+    {
+      "gain_cell": 10,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983257168710614
+    },
+    {
+      "gain_cell": 10,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983194835560342
+    },
+    {
+      "gain_cell": 10,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983142844986698
+    },
+    {
+      "gain_cell": 10,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9981810265824127
+    },
+    {
+      "gain_cell": 10,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.998315985366368
+    },
+    {
+      "gain_cell": 10,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983157933509547
+    },
+    {
+      "gain_cell": 11,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983128292387565
+    },
+    {
+      "gain_cell": 11,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983290431518678
+    },
+    {
+      "gain_cell": 11,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983148020838694
+    },
+    {
+      "gain_cell": 11,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983281065284629
+    },
+    {
+      "gain_cell": 11,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983184422636306
+    },
+    {
+      "gain_cell": 11,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.99831063854244
+    },
+    {
+      "gain_cell": 11,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.998161268344455
+    },
+    {
+      "gain_cell": 11,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983206337474618
+    },
+    {
+      "gain_cell": 11,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983124571675779
+    },
+    {
+      "gain_cell": 12,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983141412703294
+    },
+    {
+      "gain_cell": 12,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983279753327622
+    },
+    {
+      "gain_cell": 12,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983111165374767
+    },
+    {
+      "gain_cell": 12,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983307392696542
+    },
+    {
+      "gain_cell": 12,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983174082338618
+    },
+    {
+      "gain_cell": 12,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983069665097829
+    },
+    {
+      "gain_cell": 12,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9981414639694991
+    },
+    {
+      "gain_cell": 12,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983253407919374
+    },
+    {
+      "gain_cell": 12,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983090938735477
+    },
+    {
+      "gain_cell": 13,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983154429432163
+    },
+    {
+      "gain_cell": 13,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983269098028125
+    },
+    {
+      "gain_cell": 13,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983074360483389
+    },
+    {
+      "gain_cell": 13,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983333340827852
+    },
+    {
+      "gain_cell": 13,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983164776767517
+    },
+    {
+      "gain_cell": 13,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983032981102139
+    },
+    {
+      "gain_cell": 13,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9981216153119232
+    },
+    {
+      "gain_cell": 13,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983300746046707
+    },
+    {
+      "gain_cell": 13,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.998305740045681
+    },
+    {
+      "gain_cell": 14,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983167376179325
+    },
+    {
+      "gain_cell": 14,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983258463118176
+    },
+    {
+      "gain_cell": 14,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983037603106677
+    },
+    {
+      "gain_cell": 14,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983358673924448
+    },
+    {
+      "gain_cell": 14,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.998315602722723
+    },
+    {
+      "gain_cell": 14,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9982996393911238
+    },
+    {
+      "gain_cell": 14,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9981016512991759
+    },
+    {
+      "gain_cell": 14,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983347651192696
+    },
+    {
+      "gain_cell": 14,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983023913121833
+    },
+    {
+      "gain_cell": 15,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983180271601609
+    },
+    {
+      "gain_cell": 15,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983247882118426
+    },
+    {
+      "gain_cell": 15,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983000898744293
+    },
+    {
+      "gain_cell": 15,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983383393526077
+    },
+    {
+      "gain_cell": 15,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983146652758241
+    },
+    {
+      "gain_cell": 15,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9982959841326344
+    },
+    {
+      "gain_cell": 15,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9980815727845515
+    },
+    {
+      "gain_cell": 15,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.998339218366897
+    },
+    {
+      "gain_cell": 15,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982990413323316
+    },
+    {
+      "gain_cell": 16,
+      "signal": 64,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983192893794782
+    },
+    {
+      "gain_cell": 16,
+      "signal": 1024,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.9983237311731386
+    },
+    {
+      "gain_cell": 16,
+      "signal": 8192,
+      "bits": 12,
+      "arm": "known",
+      "affinity_ceiling": 0.998296424317398
+    },
+    {
+      "gain_cell": 16,
+      "signal": 64,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983407501725486
+    },
+    {
+      "gain_cell": 16,
+      "signal": 1024,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9983136891120357
+    },
+    {
+      "gain_cell": 16,
+      "signal": 8192,
+      "bits": 10,
+      "arm": "known",
+      "affinity_ceiling": 0.9982923336385193
+    },
+    {
+      "gain_cell": 16,
+      "signal": 64,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.998061380645674
+    },
+    {
+      "gain_cell": 16,
+      "signal": 1024,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9983435785420665
+    },
+    {
+      "gain_cell": 16,
+      "signal": 8192,
+      "bits": 8,
+      "arm": "known",
+      "affinity_ceiling": 0.9982957067910647
+    }
+  ]
+}
