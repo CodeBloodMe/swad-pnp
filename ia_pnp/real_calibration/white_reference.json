@@ -1,0 +1,1097 @@
+{
+  "n": 64,
+  "bits": 12,
+  "white_run": "FGS99L10",
+  "published_dn_per_s": 78481.45,
+  "nominal_e": 3759.455691095048,
+  "fits_all_even_odd": [
+    {
+      "slope": 78193.87507031372,
+      "intercept": -2.755619602353227,
+      "points": 73
+    },
+    {
+      "slope": 78180.14834796009,
+      "intercept": -2.5617816750990716,
+      "points": 37
+    },
+    {
+      "slope": 78209.83915877684,
+      "intercept": -2.9767162047748963,
+      "points": 36
+    }
+  ],
+  "records": [
+    {
+      "reference": "reported_fixed",
+      "nominal_e": 64,
+      "relative_radiance": 0.017023741003676568,
+      "known_relative": [
+        0.00028755617204391417,
+        0.0002878159337169439
+      ],
+      "unknown_relative": [
+        0.0003028821107526684,
+        0.00030340163409872786
+      ],
+      "extra_relative": [
+        1.50661770357245e-05,
+        1.58454620548137e-05
+      ],
+      "extra_percent_of_target": [
+        0.0885009765625,
+        0.09307861328125
+      ],
+      "known_witness": {
+        "lower": 1.0810546875,
+        "upper": 1.08203125,
+        "witness": {
+          "alternative": 65.0810546875,
+          "states": [
+            2,
+            2
+          ],
+          "hellinger": 0.31604618103336685
+        }
+      },
+      "unknown_witness": {
+        "lower": 1.138671875,
+        "upper": 1.140625,
+        "witness": {
+          "alternative": 65.138671875,
+          "states": [
+            1,
+            3
+          ],
+          "hellinger": 0.31608882653889453
+        }
+      },
+      "states": [
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 1.0,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9943490220412291,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9823456278358103,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 1.001393369551313,
+          "white_flux_dn_s": 78481.45
+        }
+      ]
+    },
+    {
+      "reference": "reported_fixed",
+      "nominal_e": 1024,
+      "relative_radiance": 0.2723798560588251,
+      "known_relative": [
+        0.0009972250627611442,
+        0.0009974848244341738
+      ],
+      "unknown_relative": [
+        0.0010086545763744524,
+        0.001008914338047482
+      ],
+      "extra_relative": [
+        1.116975194027851e-05,
+        1.1689275286337975e-05
+      ],
+      "extra_percent_of_target": [
+        0.004100799560546875,
+        0.004291534423828125
+      ],
+      "known_witness": {
+        "lower": 3.7490234375,
+        "upper": 3.75,
+        "witness": {
+          "alternative": 1027.7490234375,
+          "states": [
+            2,
+            2
+          ],
+          "hellinger": 0.31618781054053025
+        }
+      },
+      "unknown_witness": {
+        "lower": 3.7919921875,
+        "upper": 3.79296875,
+        "witness": {
+          "alternative": 1027.7919921875,
+          "states": [
+            1,
+            2
+          ],
+          "hellinger": 0.31622080785849327
+        }
+      },
+      "states": [
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 1.0,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9943490220412291,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9823456278358103,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 1.001393369551313,
+          "white_flux_dn_s": 78481.45
+        }
+      ]
+    },
+    {
+      "reference": "reported_fixed",
+      "nominal_e": 8192,
+      "relative_radiance": 2.1790388484706007,
+      "known_relative": [
+        0.002792178223396598,
+        0.0027924379850696275
+      ],
+      "unknown_relative": [
+        0.0027932172700887168,
+        0.0027934770317617464
+      ],
+      "extra_relative": [
+        7.792850190891984e-07,
+        1.298808365148664e-06
+      ],
+      "extra_percent_of_target": [
+        3.5762786865234375e-05,
+        5.9604644775390625e-05
+      ],
+      "known_witness": {
+        "lower": 10.4970703125,
+        "upper": 10.498046875,
+        "witness": {
+          "alternative": 8202.4970703125,
+          "states": [
+            2,
+            2
+          ],
+          "hellinger": 0.31620698244471396
+        }
+      },
+      "unknown_witness": {
+        "lower": 10.5009765625,
+        "upper": 10.501953125,
+        "witness": {
+          "alternative": 8202.5009765625,
+          "states": [
+            1,
+            2
+          ],
+          "hellinger": 0.3162123267611459
+        }
+      },
+      "states": [
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 1.0,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9943490220412291,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9823456278358103,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 1.001393369551313,
+          "white_flux_dn_s": 78481.45
+        }
+      ]
+    },
+    {
+      "reference": "split_fit_sensitivity",
+      "nominal_e": 64,
+      "relative_radiance": 0.017023741003676568,
+      "known_relative": [
+        0.0002883354570630034,
+        0.00028885498040906286
+      ],
+      "unknown_relative": [
+        0.00031015543759750093,
+        0.0003106749609435604
+      ],
+      "extra_relative": [
+        2.1300457188438088e-05,
+        2.233950388055702e-05
+      ],
+      "extra_percent_of_target": [
+        0.1251220703125,
+        0.1312255859375
+      ],
+      "known_witness": {
+        "lower": 1.083984375,
+        "upper": 1.0859375,
+        "witness": {
+          "alternative": 65.083984375,
+          "states": [
+            4,
+            4
+          ],
+          "hellinger": 0.31612834102861215
+        }
+      },
+      "unknown_witness": {
+        "lower": 1.166015625,
+        "upper": 1.16796875,
+        "witness": {
+          "alternative": 65.166015625,
+          "states": [
+            3,
+            6
+          ],
+          "hellinger": 0.31609563966783155
+        }
+      },
+      "states": [
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9961608551824678,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9965391714701607,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9905315721464415,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9909077505771311,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9785742607096789,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.978945898060833,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.9975488753862891,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.997927718808378,
+          "white_flux_dn_s": 78209.83915877684
+        }
+      ]
+    },
+    {
+      "reference": "split_fit_sensitivity",
+      "nominal_e": 1024,
+      "relative_radiance": 0.2723798560588251,
+      "known_relative": [
+        0.000999303156145382,
+        0.0009995629178184118
+      ],
+      "unknown_relative": [
+        0.0011141178156245238,
+        0.0011143775772975537
+      ],
+      "extra_relative": [
+        0.00011455489780611216,
+        0.00011507442115217163
+      ],
+      "extra_percent_of_target": [
+        0.042057037353515625,
+        0.042247772216796875
+      ],
+      "known_witness": {
+        "lower": 3.7568359375,
+        "upper": 3.7578125,
+        "witness": {
+          "alternative": 1027.7568359375,
+          "states": [
+            4,
+            4
+          ],
+          "hellinger": 0.31622221411377177
+        }
+      },
+      "unknown_witness": {
+        "lower": 4.1884765625,
+        "upper": 4.189453125,
+        "witness": {
+          "alternative": 1028.1884765625,
+          "states": [
+            3,
+            4
+          ],
+          "hellinger": 0.31616632009219503
+        }
+      },
+      "states": [
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9961608551824678,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9965391714701607,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9905315721464415,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9909077505771311,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9785742607096789,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.978945898060833,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.9975488753862891,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.997927718808378,
+          "white_flux_dn_s": 78209.83915877684
+        }
+      ]
+    },
+    {
+      "reference": "split_fit_sensitivity",
+      "nominal_e": 8192,
+      "relative_radiance": 2.1790388484706007,
+      "known_relative": [
+        0.002797633218530222,
+        0.0027981527418762817
+      ],
+      "unknown_relative": [
+        0.0036267924788411293,
+        0.0036273120021871885
+      ],
+      "extra_relative": [
+        0.0008286397369648476,
+        0.0008296787836569665
+      ],
+      "extra_percent_of_target": [
+        0.03802776336669922,
+        0.03807544708251953
+      ],
+      "known_witness": {
+        "lower": 10.517578125,
+        "upper": 10.51953125,
+        "witness": {
+          "alternative": 8202.517578125,
+          "states": [
+            4,
+            4
+          ],
+          "hellinger": 0.31621373975314643
+        }
+      },
+      "unknown_witness": {
+        "lower": 13.634765625,
+        "upper": 13.63671875,
+        "witness": {
+          "alternative": 8205.634765625,
+          "states": [
+            3,
+            4
+          ],
+          "hellinger": 0.3162207730473579
+        }
+      },
+      "states": [
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9961608551824678,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9965391714701607,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9905315721464415,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9909077505771311,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9785742607096789,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.978945898060833,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.9975488753862891,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.997927718808378,
+          "white_flux_dn_s": 78209.83915877684
+        }
+      ]
+    },
+    {
+      "reference": "reported_and_refits",
+      "nominal_e": 64,
+      "relative_radiance": 0.017023741003676568,
+      "known_relative": [
+        0.0002883354570630034,
+        0.00028885498040906286
+      ],
+      "unknown_relative": [
+        0.00036964086072130973,
+        0.00036990062239433946
+      ],
+      "extra_relative": [
+        8.078588031224689e-05,
+        8.156516533133609e-05
+      ],
+      "extra_percent_of_target": [
+        0.47454833984375,
+        0.4791259765625
+      ],
+      "known_witness": {
+        "lower": 1.083984375,
+        "upper": 1.0859375,
+        "witness": {
+          "alternative": 65.083984375,
+          "states": [
+            7,
+            7
+          ],
+          "hellinger": 0.31612834102861215
+        }
+      },
+      "unknown_witness": {
+        "lower": 1.3896484375,
+        "upper": 1.390625,
+        "witness": {
+          "alternative": 65.3896484375,
+          "states": [
+            3,
+            10
+          ],
+          "hellinger": 0.31607108069897055
+        }
+      },
+      "states": [
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 1.0,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9961608551824678,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9965391714701607,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9943490220412291,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9905315721464415,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9909077505771311,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9823456278358103,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9785742607096789,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.978945898060833,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 1.001393369551313,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.9975488753862891,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.997927718808378,
+          "white_flux_dn_s": 78209.83915877684
+        }
+      ]
+    },
+    {
+      "reference": "reported_and_refits",
+      "nominal_e": 1024,
+      "relative_radiance": 0.2723798560588251,
+      "known_relative": [
+        0.000999303156145382,
+        0.0009995629178184118
+      ],
+      "unknown_relative": [
+        0.0020622479221830484,
+        0.0020625076838560784
+      ],
+      "extra_relative": [
+        0.0010626850043646368,
+        0.0010632045277106962
+      ],
+      "extra_percent_of_target": [
+        0.3901481628417969,
+        0.3903388977050781
+      ],
+      "known_witness": {
+        "lower": 3.7568359375,
+        "upper": 3.7578125,
+        "witness": {
+          "alternative": 1027.7568359375,
+          "states": [
+            7,
+            7
+          ],
+          "hellinger": 0.31622221411377177
+        }
+      },
+      "unknown_witness": {
+        "lower": 7.7529296875,
+        "upper": 7.75390625,
+        "witness": {
+          "alternative": 1031.7529296875,
+          "states": [
+            3,
+            7
+          ],
+          "hellinger": 0.3162119044157033
+        }
+      },
+      "states": [
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 1.0,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9961608551824678,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9965391714701607,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9943490220412291,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9905315721464415,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9909077505771311,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9823456278358103,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9785742607096789,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.978945898060833,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 1.001393369551313,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.9975488753862891,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.997927718808378,
+          "white_flux_dn_s": 78209.83915877684
+        }
+      ]
+    },
+    {
+      "reference": "reported_and_refits",
+      "nominal_e": 8192,
+      "relative_radiance": 2.1790388484706007,
+      "known_relative": [
+        0.002797633218530222,
+        0.0027981527418762817
+      ],
+      "unknown_relative": [
+        0.011201962387734197,
+        0.011202481911080257
+      ],
+      "extra_relative": [
+        0.008403809645857916,
+        0.008404848692550034
+      ],
+      "extra_percent_of_target": [
+        0.3856658935546875,
+        0.3857135772705078
+      ],
+      "known_witness": {
+        "lower": 10.517578125,
+        "upper": 10.51953125,
+        "witness": {
+          "alternative": 8202.517578125,
+          "states": [
+            7,
+            7
+          ],
+          "hellinger": 0.31621373975314643
+        }
+      },
+      "unknown_witness": {
+        "lower": 42.11328125,
+        "upper": 42.115234375,
+        "witness": {
+          "alternative": 8234.11328125,
+          "states": [
+            3,
+            7
+          ],
+          "hellinger": 0.31622236196326564
+        }
+      },
+      "states": [
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 1.0,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9961608551824678,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L10",
+          "gain": 4.790247493,
+          "bias": 5.217957818,
+          "read_dn": 0.982376296,
+          "dark_rate": 7.126880646,
+          "signal_scale": 0.9965391714701607,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9943490220412291,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9905315721464415,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FGS99L2",
+          "gain": 4.76317791,
+          "bias": 5.21795782,
+          "read_dn": 0.99381262,
+          "dark_rate": 7.08660681,
+          "signal_scale": 0.9909077505771311,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9823456278358103,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.9785742607096789,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS5L10",
+          "gain": 4.705678681,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.658146498,
+          "signal_scale": 0.978945898060833,
+          "white_flux_dn_s": 78209.83915877684
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 1.001393369551313,
+          "white_flux_dn_s": 78481.45
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.9975488753862891,
+          "white_flux_dn_s": 78180.14834796009
+        },
+        {
+          "run": "FstarS99L10",
+          "gain": 4.796922078,
+          "bias": 5.205119091,
+          "read_dn": 1.003595336,
+          "dark_rate": 6.787248365,
+          "signal_scale": 0.997927718808378,
+          "white_flux_dn_s": 78209.83915877684
+        }
+      ]
+    }
+  ]
+}
