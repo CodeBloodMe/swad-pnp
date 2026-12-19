@@ -1,0 +1,744 @@
+{
+  "rows": [
+    {
+      "scene": "0048.png",
+      "method": "poisson_admm",
+      "mse": 0.015060974285006523,
+      "psnr": 18.221469329881774,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0048.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.015060974285006523,
+      "psnr": 18.221469329881774,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0050.png",
+      "method": "poisson_admm",
+      "mse": 0.003631173400208354,
+      "psnr": 24.399530116336372,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0050.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.003631173400208354,
+      "psnr": 24.399530116336372,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0051.png",
+      "method": "poisson_admm",
+      "mse": 0.011475889943540096,
+      "psnr": 19.40213625391395,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0051.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.011475889943540096,
+      "psnr": 19.40213625391395,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0052.png",
+      "method": "poisson_admm",
+      "mse": 0.03793240338563919,
+      "psnr": 14.20989639658043,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0052.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.03793240338563919,
+      "psnr": 14.20989639658043,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0053.png",
+      "method": "poisson_admm",
+      "mse": 0.005205164197832346,
+      "psnr": 22.83565566040521,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0053.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.005205164197832346,
+      "psnr": 22.83565566040521,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0054.png",
+      "method": "poisson_admm",
+      "mse": 0.0043882764875888824,
+      "psnr": 23.577060170929272,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0054.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.0043882764875888824,
+      "psnr": 23.577060170929272,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0056.png",
+      "method": "poisson_admm",
+      "mse": 0.009379159659147263,
+      "psnr": 20.278360711885426,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0056.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.009379159659147263,
+      "psnr": 20.278360711885426,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0057.png",
+      "method": "poisson_admm",
+      "mse": 0.008970244787633419,
+      "psnr": 20.471957053987303,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0057.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.008970244787633419,
+      "psnr": 20.471957053987303,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0058.png",
+      "method": "poisson_admm",
+      "mse": 0.00829203799366951,
+      "psnr": 20.813387166597963,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0058.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.00829203799366951,
+      "psnr": 20.813387166597963,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0059.png",
+      "method": "poisson_admm",
+      "mse": 0.0017556463135406375,
+      "psnr": 27.555629710887203,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0059.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.0017556463135406375,
+      "psnr": 27.555629710887203,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0060.png",
+      "method": "poisson_admm",
+      "mse": 0.0023565071169286966,
+      "psnr": 26.277312442819422,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0060.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.0023565071169286966,
+      "psnr": 26.277312442819422,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0062.png",
+      "method": "poisson_admm",
+      "mse": 0.009349125437438488,
+      "psnr": 20.292290132407427,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0062.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.009349125437438488,
+      "psnr": 20.292290132407427,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0063.png",
+      "method": "poisson_admm",
+      "mse": 0.005784922279417515,
+      "psnr": 22.37702471430787,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0063.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.005784922279417515,
+      "psnr": 22.37702471430787,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0064.png",
+      "method": "poisson_admm",
+      "mse": 0.00491151912137866,
+      "psnr": 23.087841608316914,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0064.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.00491151912137866,
+      "psnr": 23.087841608316914,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0065.png",
+      "method": "poisson_admm",
+      "mse": 0.014829346910119057,
+      "psnr": 18.288779750388496,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0065.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.014829346910119057,
+      "psnr": 18.288779750388496,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0066.png",
+      "method": "poisson_admm",
+      "mse": 0.011239442974328995,
+      "psnr": 19.4925521182476,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "scene": "0066.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.011239442974328995,
+      "psnr": 19.4925521182476,
+      "stretch_trigger_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "overexposed": [
+    {
+      "scene": "0048.png",
+      "method": "poisson_admm",
+      "mse": 0.06753061711788177,
+      "psnr": 11.704992815301338,
+      "stretch_trigger_fraction": [
+        0.560655415058136,
+        0.5589192509651184,
+        0.5567852854728699
+      ],
+      "detector_high_clip_fraction": 0.17744502425193787
+    },
+    {
+      "scene": "0048.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.06782551854848862,
+      "psnr": 11.686068772289342,
+      "stretch_trigger_fraction": [
+        0.560655415058136,
+        0.5590277910232544,
+        0.5571831464767456
+      ],
+      "detector_high_clip_fraction": 0.17744502425193787
+    },
+    {
+      "scene": "0050.png",
+      "method": "poisson_admm",
+      "mse": 0.09026412665843964,
+      "psnr": 10.444848154644301,
+      "stretch_trigger_fraction": [
+        0.8827763199806213,
+        0.8859592080116272,
+        0.8885633945465088
+      ],
+      "detector_high_clip_fraction": 0.42657697200775146
+    },
+    {
+      "scene": "0050.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.09079843014478683,
+      "psnr": 10.419216601281464,
+      "stretch_trigger_fraction": [
+        0.8827763199806213,
+        0.8859592080116272,
+        0.8886356949806213
+      ],
+      "detector_high_clip_fraction": 0.42657697200775146
+    },
+    {
+      "scene": "0051.png",
+      "method": "poisson_admm",
+      "mse": 0.09003742039203644,
+      "psnr": 10.455769562031985,
+      "stretch_trigger_fraction": [
+        0.7972728610038757,
+        0.7970920205116272,
+        0.7960430979728699
+      ],
+      "detector_high_clip_fraction": 0.32570168375968933
+    },
+    {
+      "scene": "0051.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.09068203717470169,
+      "psnr": 10.424787319972872,
+      "stretch_trigger_fraction": [
+        0.7972728610038757,
+        0.7971282005310059,
+        0.7962239384651184
+      ],
+      "detector_high_clip_fraction": 0.32570168375968933
+    },
+    {
+      "scene": "0052.png",
+      "method": "poisson_admm",
+      "mse": 0.12480230629444122,
+      "psnr": 9.037773889989895,
+      "stretch_trigger_fraction": [
+        0.8701895475387573,
+        0.8707682490348816,
+        0.8701895475387573
+      ],
+      "detector_high_clip_fraction": 0.2770182192325592
+    },
+    {
+      "scene": "0052.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.12586036324501038,
+      "psnr": 9.001110191714353,
+      "stretch_trigger_fraction": [
+        0.8701895475387573,
+        0.8708044290542603,
+        0.8705150485038757
+      ],
+      "detector_high_clip_fraction": 0.2770182192325592
+    },
+    {
+      "scene": "0053.png",
+      "method": "poisson_admm",
+      "mse": 0.060761336237192154,
+      "psnr": 12.163726838866387,
+      "stretch_trigger_fraction": [
+        0.9128689169883728,
+        0.9134476184844971,
+        0.9134837985038757
+      ],
+      "detector_high_clip_fraction": 0.7189308404922485
+    },
+    {
+      "scene": "0053.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.060763925313949585,
+      "psnr": 12.16354178734133,
+      "stretch_trigger_fraction": [
+        0.9128689169883728,
+        0.9134476184844971,
+        0.9134837985038757
+      ],
+      "detector_high_clip_fraction": 0.7189308404922485
+    },
+    {
+      "scene": "0054.png",
+      "method": "poisson_admm",
+      "mse": 0.048374999314546585,
+      "psnr": 13.153790281268025,
+      "stretch_trigger_fraction": [
+        0.9012225270271301,
+        0.9019820690155029,
+        0.9018735885620117
+      ],
+      "detector_high_clip_fraction": 0.7303602695465088
+    },
+    {
+      "scene": "0054.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.048379041254520416,
+      "psnr": 13.153427424643635,
+      "stretch_trigger_fraction": [
+        0.9012225270271301,
+        0.9019820690155029,
+        0.9018735885620117
+      ],
+      "detector_high_clip_fraction": 0.7303602695465088
+    },
+    {
+      "scene": "0056.png",
+      "method": "poisson_admm",
+      "mse": 0.062001872807741165,
+      "psnr": 12.075951921503972,
+      "stretch_trigger_fraction": [
+        0.41561776399612427,
+        0.4135199785232544,
+        0.41218170523643494
+      ],
+      "detector_high_clip_fraction": 0.1183810755610466
+    },
+    {
+      "scene": "0056.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.06236589327454567,
+      "psnr": 12.050528528211453,
+      "stretch_trigger_fraction": [
+        0.41561776399612427,
+        0.413628488779068,
+        0.4125434160232544
+      ],
+      "detector_high_clip_fraction": 0.1183810755610466
+    },
+    {
+      "scene": "0057.png",
+      "method": "poisson_admm",
+      "mse": 0.0700497180223465,
+      "psnr": 11.545936085807107,
+      "stretch_trigger_fraction": [
+        0.5797164440155029,
+        0.5783058404922485,
+        0.5770760774612427
+      ],
+      "detector_high_clip_fraction": 0.16988570988178253
+    },
+    {
+      "scene": "0057.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.07053104043006897,
+      "psnr": 11.5161970966589,
+      "stretch_trigger_fraction": [
+        0.5797164440155029,
+        0.5783782005310059,
+        0.5772207975387573
+      ],
+      "detector_high_clip_fraction": 0.16988570988178253
+    },
+    {
+      "scene": "0058.png",
+      "method": "poisson_admm",
+      "mse": 0.07592674344778061,
+      "psnr": 11.196052269229355,
+      "stretch_trigger_fraction": [
+        0.6157045960426331,
+        0.6154875755310059,
+        0.6150897145271301
+      ],
+      "detector_high_clip_fraction": 0.21563947200775146
+    },
+    {
+      "scene": "0058.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.0765356495976448,
+      "psnr": 11.16136227366717,
+      "stretch_trigger_fraction": [
+        0.6157045960426331,
+        0.6155237555503845,
+        0.615234375
+      ],
+      "detector_high_clip_fraction": 0.21563947200775146
+    },
+    {
+      "scene": "0059.png",
+      "method": "poisson_admm",
+      "mse": 0.10522344708442688,
+      "psnr": 9.778874749659309,
+      "stretch_trigger_fraction": [
+        0.9170645475387573,
+        0.9165581464767456,
+        0.9165581464767456
+      ],
+      "detector_high_clip_fraction": 0.33980756998062134
+    },
+    {
+      "scene": "0059.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.1062871515750885,
+      "psnr": 9.735192315942312,
+      "stretch_trigger_fraction": [
+        0.9170645475387573,
+        0.9165581464767456,
+        0.9165943264961243
+      ],
+      "detector_high_clip_fraction": 0.33980756998062134
+    },
+    {
+      "scene": "0060.png",
+      "method": "poisson_admm",
+      "mse": 0.04597363620996475,
+      "psnr": 13.374911450756743,
+      "stretch_trigger_fraction": [
+        0.2307942658662796,
+        0.22670717537403107,
+        0.2218967080116272
+      ],
+      "detector_high_clip_fraction": 0.007957176305353642
+    },
+    {
+      "scene": "0060.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.046073067933321,
+      "psnr": 13.365528677961503,
+      "stretch_trigger_fraction": [
+        0.2307942658662796,
+        0.22674334049224854,
+        0.22204138338565826
+      ],
+      "detector_high_clip_fraction": 0.007957176305353642
+    },
+    {
+      "scene": "0062.png",
+      "method": "poisson_admm",
+      "mse": 0.08455795794725418,
+      "psnr": 10.728455136730497,
+      "stretch_trigger_fraction": [
+        0.76171875,
+        0.7622251510620117,
+        0.7625144720077515
+      ],
+      "detector_high_clip_fraction": 0.24786603450775146
+    },
+    {
+      "scene": "0062.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.08523574471473694,
+      "psnr": 10.693782400117843,
+      "stretch_trigger_fraction": [
+        0.76171875,
+        0.7622612714767456,
+        0.7625506520271301
+      ],
+      "detector_high_clip_fraction": 0.24786603450775146
+    },
+    {
+      "scene": "0063.png",
+      "method": "poisson_admm",
+      "mse": 0.09374712407588959,
+      "psnr": 10.280420464496236,
+      "stretch_trigger_fraction": [
+        0.9015842080116272,
+        0.9016203880310059,
+        0.9012948274612427
+      ],
+      "detector_high_clip_fraction": 0.3809678852558136
+    },
+    {
+      "scene": "0063.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.09442929923534393,
+      "psnr": 10.24893233223428,
+      "stretch_trigger_fraction": [
+        0.9015842080116272,
+        0.9016926884651184,
+        0.9013671875
+      ],
+      "detector_high_clip_fraction": 0.3809678852558136
+    },
+    {
+      "scene": "0064.png",
+      "method": "poisson_admm",
+      "mse": 0.0533485934138298,
+      "psnr": 12.728770266737211,
+      "stretch_trigger_fraction": [
+        0.3712022602558136,
+        0.3707682192325592,
+        0.37026187777519226
+      ],
+      "detector_high_clip_fraction": 0.08427372574806213
+    },
+    {
+      "scene": "0064.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.053641047328710556,
+      "psnr": 12.705027512410334,
+      "stretch_trigger_fraction": [
+        0.3712022602558136,
+        0.37080439925193787,
+        0.37051504850387573
+      ],
+      "detector_high_clip_fraction": 0.08427372574806213
+    },
+    {
+      "scene": "0065.png",
+      "method": "poisson_admm",
+      "mse": 0.08648696541786194,
+      "psnr": 10.630493407855035,
+      "stretch_trigger_fraction": [
+        0.7252604365348816,
+        0.7247902154922485,
+        0.7241391539573669
+      ],
+      "detector_high_clip_fraction": 0.2567274272441864
+    },
+    {
+      "scene": "0065.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.08714395016431808,
+      "psnr": 10.597627577387607,
+      "stretch_trigger_fraction": [
+        0.7252604365348816,
+        0.7248263955116272,
+        0.7242476940155029
+      ],
+      "detector_high_clip_fraction": 0.2567274272441864
+    },
+    {
+      "scene": "0066.png",
+      "method": "poisson_admm",
+      "mse": 0.05055457726120949,
+      "psnr": 12.962395168427028,
+      "stretch_trigger_fraction": [
+        0.6148365139961243,
+        0.6148726940155029,
+        0.6150173544883728
+      ],
+      "detector_high_clip_fraction": 0.391167551279068
+    },
+    {
+      "scene": "0066.png",
+      "method": "shu_eq7_stretch",
+      "mse": 0.050647635012865067,
+      "psnr": 12.954408291752168,
+      "stretch_trigger_fraction": [
+        0.6148365139961243,
+        0.6149088740348816,
+        0.6151981949806213
+      ],
+      "detector_high_clip_fraction": 0.391167551279068
+    }
+  ],
+  "device": "cuda",
+  "method_scope": "Eq. 7 data term without SAM or Eq. 8"
+}

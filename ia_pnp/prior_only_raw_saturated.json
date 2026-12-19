@@ -1,0 +1,386 @@
+{
+  "domain": "raw_saturated",
+  "selected": [
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      4,
+      18
+    ],
+    [
+      4,
+      20
+    ],
+    [
+      4,
+      21
+    ],
+    [
+      4,
+      22
+    ],
+    [
+      4,
+      23
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      10,
+      21
+    ],
+    [
+      10,
+      22
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      11,
+      21
+    ],
+    [
+      11,
+      28
+    ],
+    [
+      11,
+      30
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      12,
+      20
+    ],
+    [
+      12,
+      21
+    ],
+    [
+      12,
+      22
+    ],
+    [
+      12,
+      23
+    ],
+    [
+      12,
+      30
+    ]
+  ],
+  "noisy_sha256": "ca24988d998f4b555b853f9e3d799deb0072b4a5e11fb10fb590d96f9c88cd74",
+  "truth_sha256": "08ba9186edb176af110c7fdd4059c393c8922f013ee3b0a1450343f61c73b4b1",
+  "rows": [
+    {
+      "scene": "04:00",
+      "method": "prior_only",
+      "mse": 0.0003335336805321276,
+      "psnr": 34.76860304084199,
+      "ssim": null,
+      "entry": 4,
+      "block": 0
+    },
+    {
+      "scene": "04:01",
+      "method": "prior_only",
+      "mse": 0.0002642716863192618,
+      "psnr": 35.779493640495105,
+      "ssim": null,
+      "entry": 4,
+      "block": 1
+    },
+    {
+      "scene": "04:02",
+      "method": "prior_only",
+      "mse": 0.00019156176131218672,
+      "psnr": 37.17691178495962,
+      "ssim": null,
+      "entry": 4,
+      "block": 2
+    },
+    {
+      "scene": "04:03",
+      "method": "prior_only",
+      "mse": 0.00018180350889451802,
+      "psnr": 37.403977389423204,
+      "ssim": null,
+      "entry": 4,
+      "block": 3
+    },
+    {
+      "scene": "04:16",
+      "method": "prior_only",
+      "mse": 0.00016472311108373106,
+      "psnr": 37.83245463902544,
+      "ssim": null,
+      "entry": 4,
+      "block": 16
+    },
+    {
+      "scene": "04:18",
+      "method": "prior_only",
+      "mse": 0.0002800974762067199,
+      "psnr": 35.52690804330423,
+      "ssim": null,
+      "entry": 4,
+      "block": 18
+    },
+    {
+      "scene": "04:20",
+      "method": "prior_only",
+      "mse": 0.0008773984154686332,
+      "psnr": 30.568031542413657,
+      "ssim": null,
+      "entry": 4,
+      "block": 20
+    },
+    {
+      "scene": "04:21",
+      "method": "prior_only",
+      "mse": 0.0008451541070826352,
+      "psnr": 30.730640937090527,
+      "ssim": null,
+      "entry": 4,
+      "block": 21
+    },
+    {
+      "scene": "04:22",
+      "method": "prior_only",
+      "mse": 0.00043721747351810336,
+      "psnr": 33.59302489675564,
+      "ssim": null,
+      "entry": 4,
+      "block": 22
+    },
+    {
+      "scene": "04:23",
+      "method": "prior_only",
+      "mse": 0.00042740616481751204,
+      "psnr": 33.691592179536094,
+      "ssim": null,
+      "entry": 4,
+      "block": 23
+    },
+    {
+      "scene": "10:05",
+      "method": "prior_only",
+      "mse": 0.0005739260232076049,
+      "psnr": 32.41144082834091,
+      "ssim": null,
+      "entry": 10,
+      "block": 5
+    },
+    {
+      "scene": "10:07",
+      "method": "prior_only",
+      "mse": 0.0003997913154307753,
+      "psnr": 33.981666441885295,
+      "ssim": null,
+      "entry": 10,
+      "block": 7
+    },
+    {
+      "scene": "10:14",
+      "method": "prior_only",
+      "mse": 0.000418676994740963,
+      "psnr": 33.78120901854271,
+      "ssim": null,
+      "entry": 10,
+      "block": 14
+    },
+    {
+      "scene": "10:21",
+      "method": "prior_only",
+      "mse": 0.0006517108995467424,
+      "psnr": 31.859450155803994,
+      "ssim": null,
+      "entry": 10,
+      "block": 21
+    },
+    {
+      "scene": "10:22",
+      "method": "prior_only",
+      "mse": 0.00023411845904774964,
+      "psnr": 36.305643430460755,
+      "ssim": null,
+      "entry": 10,
+      "block": 22
+    },
+    {
+      "scene": "11:00",
+      "method": "prior_only",
+      "mse": 0.0017069288296625018,
+      "psnr": 27.67784586400916,
+      "ssim": null,
+      "entry": 11,
+      "block": 0
+    },
+    {
+      "scene": "11:13",
+      "method": "prior_only",
+      "mse": 0.00023740189499221742,
+      "psnr": 36.24515818737036,
+      "ssim": null,
+      "entry": 11,
+      "block": 13
+    },
+    {
+      "scene": "11:15",
+      "method": "prior_only",
+      "mse": 0.00024594011483713984,
+      "psnr": 36.09170628514116,
+      "ssim": null,
+      "entry": 11,
+      "block": 15
+    },
+    {
+      "scene": "11:21",
+      "method": "prior_only",
+      "mse": 0.0006213384913280606,
+      "psnr": 32.066717414237765,
+      "ssim": null,
+      "entry": 11,
+      "block": 21
+    },
+    {
+      "scene": "11:28",
+      "method": "prior_only",
+      "mse": 0.0004534407053142786,
+      "psnr": 33.43479495899243,
+      "ssim": null,
+      "entry": 11,
+      "block": 28
+    },
+    {
+      "scene": "11:30",
+      "method": "prior_only",
+      "mse": 0.00023570905614178628,
+      "psnr": 36.27623731192906,
+      "ssim": null,
+      "entry": 11,
+      "block": 30
+    },
+    {
+      "scene": "12:10",
+      "method": "prior_only",
+      "mse": 0.0009032149100676179,
+      "psnr": 30.44208901788753,
+      "ssim": null,
+      "entry": 12,
+      "block": 10
+    },
+    {
+      "scene": "12:12",
+      "method": "prior_only",
+      "mse": 0.00016702254652045667,
+      "psnr": 37.77224899100999,
+      "ssim": null,
+      "entry": 12,
+      "block": 12
+    },
+    {
+      "scene": "12:14",
+      "method": "prior_only",
+      "mse": 0.0003184129891451448,
+      "psnr": 34.97009224228969,
+      "ssim": null,
+      "entry": 12,
+      "block": 14
+    },
+    {
+      "scene": "12:20",
+      "method": "prior_only",
+      "mse": 0.0004364002961665392,
+      "psnr": 33.60114963346184,
+      "ssim": null,
+      "entry": 12,
+      "block": 20
+    },
+    {
+      "scene": "12:21",
+      "method": "prior_only",
+      "mse": 0.001029775245115161,
+      "psnr": 29.872575524379993,
+      "ssim": null,
+      "entry": 12,
+      "block": 21
+    },
+    {
+      "scene": "12:22",
+      "method": "prior_only",
+      "mse": 0.0003785346634685993,
+      "psnr": 34.218943447931295,
+      "ssim": null,
+      "entry": 12,
+      "block": 22
+    },
+    {
+      "scene": "12:23",
+      "method": "prior_only",
+      "mse": 0.00017910095630213618,
+      "psnr": 37.46902095247384,
+      "ssim": null,
+      "entry": 12,
+      "block": 23
+    },
+    {
+      "scene": "12:30",
+      "method": "prior_only",
+      "mse": 0.00015705004625488073,
+      "psnr": 38.039619313556614,
+      "ssim": null,
+      "entry": 12,
+      "block": 30
+    }
+  ]
+}

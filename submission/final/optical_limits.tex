@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{When Can a White Pixel Be Ruled Out as an Optical Highlight?\\
+\large Local feasibility under blur uncertainty}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A white measurement can record optical saturation or a digital overwrite.
+We study which overwrites can be excluded from the set of possible optical
+images using a single local patch. Two minimum error tolerances distinguish
+center-specific contradictions from incompatible surroundings. We give an
+explicit error bound for a continuous search over truncated Gaussian widths
+and identify a limiting case where the search collapses to one width.
+On 272 simulated overwrites, 173 exclusions at known width fall to 113
+over a width interval. On 247 overwrites injected into captured smartphone
+RAW data, one plausible-model sensitivity test excludes 59. Expanding
+the admissible family to include a narrower blur at a larger error budget
+admits all 247. The experiment shows how strongly local guarantees depend
+on externally justified optical constraints.
+\end{abstract}
+
+\section{Question and prior work}
+An optical source illuminates neighboring sensor sites according to the
+point spread function (PSF). A digital write can bypass this spread.
+Rhoads~\cite{rhoads} already exploits this distinction with a PSF filter
+and false-alarm analysis. Van Dokkum~\cite{lap} uses sharpness and local
+structure, and deepCR~\cite{deep} learns detection and repair from
+astronomical images. These methods address related artifacts with
+different acquisition processes. In deconvolution Cho et al.~\cite{cho}
+already model saturation and outliers. Our question is whether every
+nonnegative scene consistent with the neighborhood fails to explain a
+white center for every allowed blur width.
+
+Korolev and Lellmann~\cite{korolev} formulate uncertain deblurring with
+operator and data intervals. Bungert et al.~\cite{bungert} develop this
+approach further. Fault detection through model invalidation is also
+established~\cite{fault}. We specialize these tools to a common width
+shared by all measurements of a patch, quantify the relaxation error,
+and measure the resulting ambiguity. The literature supports a narrow
+claim of application and analysis. Priority for the width bound remains open.
+
+\section{Two tolerances for local attribution}
+Let $x\geq0$ be radiance on a $9\times9$ support and $A_s$ the valid
+convolution yielding $5\times5$ samples with a normalized $5\times5$
+Gaussian kernel of width $s$ in sample spacings. Assume only the center
+$c$ can be overwritten. A recorded value has a closed interval $[l_i,u_i]$
+of compatible noiseless values before adding the error allowance. For
+rounded codes these are bin edges, with $u_i=\infty$ at white and
+$l_i=0$ at black under nonnegative radiance. Closed edges allow ties.
+Let $F$ contain all samples and $N=F\setminus\{c\}$. For a compact
+positive width interval $S$, define
+\[
+ d_J=\inf_{s\in S,x\geq0}\max_{i\in J}
+ \{0,l_i-(A_sx)_i,(A_sx)_i-u_i\},\qquad J=N,F .
+\]
+Drop infinite upper limits. For fixed width, minimizing a common
+nonnegative slack gives a linear program. At tolerance $e$, require
+$d_N\leq e<d_F$ to flag the center. When $d_N>e$ the neighbors already
+contradict the imaging assumptions, so the procedure abstains.
+
+\begin{proposition}[Protection and ambiguity]
+For a white center and the stated model, the set of error budgets
+admitting the neighborhood while excluding the full observation is
+exactly $[d_N,d_F)$. Every rule based only on this patch that protects
+all compatible optical scenes must retain the center when $e\geq d_F$.
+If $S$ expands, $d_F$ cannot increase, but the interval of actionable
+budgets may shift at both ends.
+\end{proposition}
+\begin{proof}
+Dropping the center relaxes the constraints. To see attainment, use
+the zero scene to bound the slack by $L=\max_i l_i$ for nonnegative
+lower edges. Each positive matrix coefficient has a uniform positive
+minimum $m$ over the compact width range and fixed support. Truncating
+each radiance coordinate to $L/m$ preserves feasibility: every affected
+lower constraint still receives at least $L$ from a truncated coordinate,
+and upper constraints only loosen. Compactness now gives a minimizer.
+Thus an optical explanation exists exactly at budgets at least $d_F$.
+Rejecting the identical patch from that explanation violates protection.
+Enlarging $S$ relaxes both minimizations.
+\end{proof}
+This is a worst-case statement over a local model. Image priors,
+additional exposures or common parameters inferred from the full frame
+can change the admissible set. An optical explanation can coexist with
+an actual overwrite.
+
+\section{A quantitative width bound}
+Write $A_s=B_s/Z_s$, where each supported entry of $B_s$ equals
+$\exp(-r^2/(2s^2))$, and absorb the common normalizer into $z=x/Z_s$.
+This step uses unconstrained nonnegative radiance. For $I=[a,b]\subset S$
+let $h_J(I)$ be the least $t\geq0$ satisfying, on rows $J$,
+\[
+ B_a z\leq u+t,\qquad B_b z\geq l-t,\qquad z\geq0.
+\]
+The inequalities use different endpoints of one interval. Allowing
+independent extremes generally enlarges the feasible set.
+
+\begin{proposition}[Uniform error bound for the relaxed test]
+Let $R$ be the maximum supported tap radius and
+$\eta(I)=R^2(a^{-2}-b^{-2})/2$. For either set of rows,
+\[
+  h_J(I)\leq d_J(I)\leq
+  h_J(I)+(L-h_J(I))(1-\exp(-\eta(I))).
+\]
+Here $d_J(I)$ restricts the width to $I$ and $L=\max(0,\max_i l_i)$.
+\end{proposition}
+\begin{proof}
+Entrywise monotonicity and positivity prove the lower bound. Take a
+relaxed optimizer at $t=h_J(I)\leq L$. At the single width $a$, the
+upper limits hold, and $B_a z\geq \exp(-\eta)B_b z$ entrywise.
+Consequently the lower deficit is at most
+$l_i-\exp(-\eta)(l_i-t)\leq t+(L-t)(1-\exp(-\eta))$.
+Restoring the normalizer gives an admissible scene at this larger slack.
+\end{proof}
+Partitioning uniformly in $s^{-2}$ into $K$ intervals bounds the error
+of the minimum relaxed slack by
+$L R^2(s_{\min}^{-2}-s_{\max}^{-2})/(2K)$, since $1-e^{-v}\leq v$.
+Strictly separated budgets can therefore be resolved by refinement in
+exact arithmetic. Boundary cases can require abstention. This bound
+controls interval relaxation only. Floating-point LP residuals require
+separate checks.
+
+\paragraph{A limiting case.}
+If $A_s=A_{s_{\min}}C_s$ for a positivity-preserving map $C_s$
+on the scene class, then $d_J(S)=d_J(\{s_{\min}\})$. Indeed every
+wider-blur observation is reproduced at minimum width by $C_s x$.
+Continuous Gaussian convolution on the full plane has this property
+by adding variances, as do appropriate diffusion semigroups~\cite{scale}.
+Sampling, finite truncation and the local halo require a separate
+factorization check. The continuous argument alone cannot justify
+replacing our finite search by a single width.
+
+\section{Controlled and captured experiments}
+In the simulation, 24 Kodak images supplied development textures and
+68 CBSD68 images supplied evaluation textures. Both collections have
+prior project exposure. Each background received a point, line, step
+or plateau at two brightness levels, with a true blurred center in
+$[1.02,1.32]$ or $[0.55,0.97]$ respectively. The latter was overwritten
+to white. Within each pair geometry and uniform noise in $[-.015,.015]$
+were shared. We used 12-bit rounding and width 0.95. The construction
+couples brightness with class. Of 272 overwrites, 173 contradicted the
+fixed-width model, versus 100 using neighbor upper bounds alone.
+With widths $[0.8,1.1]$, 113 exclusions survived, 59 admitted an
+alternative optical scene and one remained unresolved at depth ten.
+The known-width rule reduced local ridge reconstruction error by
+0.80\% against a directional detector (descriptive paired photograph
+bootstrap interval 0.39--1.30\%). This measures surrounding detail.
+
+\paragraph{Camera protocol.}
+We scanned 928 SIDD-CC RAW blocks~\cite{sidd,siddcc} for observed
+values at one. We sampled up to five native white sites per block
+with paired reference at least .98 and a four-pixel border.
+Each was paired with a distinct site of matching Bayer phase in the
+same block with both noisy and reference values in $[.55,.97]$.
+We overwrote only that center to one in its own patch. Selection used
+the reference, detection used the noisy samples. We retained negative
+black-subtracted observations and used same-phase stride two. The
+247 pairs span 52 blocks and six capture instances. Native whites are
+highlight proxies. Only the injected events have known replacement labels.
+The paired references estimate bounded intensities, with no independent
+measurement of highlight radiance above white.
+
+We used singleton intervals for recorded interior RAW values and
+$[1,\infty)$ for upper values, absorbing code and noise errors into $e$.
+Widths are in same-phase grid spacings. Widths and budgets are sensitivity
+settings without per-camera calibration. For $[.8,1.1]$ we require a
+neighbor witness at .8, .95 or 1.1. Failure produces abstention.
+For the full patch we first test those widths, then subdivide remaining
+intervals to depth nine. We require slack above $e+10^{-7}$ for exclusion.
+Unresolved sites are retained. We checked returned primal constraints
+within $10^{-7}$. Counts are numerical estimates.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Width and budget & Native flags & Injected flags & Native abstain$^*$ & Injected abstain$^*$\\
+\midrule
+.95, .015 & 1 & 77 & 29 & 116\\
+$[.8,1.1]$, .015 & 0 & 59 & 16 & 66\\
+$[.8,1.1]$, .050 & 0 & 27 & 3 & 13\\
+.50, .050 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent $^*$Counts without a neighbor witness. The interval runs also
+left one and four injected full-patch decisions unresolved, respectively.
+Each class contains 247 sites. At width .50, the largest full-patch
+slack among injected sites was .03220 rounded upward. Thus any width
+family containing .50 at budget .05 admits an optical explanation for
+every sampled overwrite. This conclusion needs only the feasible witnesses.
+
+\paragraph{Correction and comparison.}
+Every flagged center receives the median of its eight nearest same-phase
+neighbors. The directional score is one minus the smaller of the horizontal
+and vertical opposite-neighbor averages. Its threshold is the largest
+native score among the other five capture instances. All seven native
+flags come from instance 0085. The retrospective threshold uses all native
+sites and gives an optimistic comparison.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Rule & Native flags & Injected flags & Native MSE & Injected MSE\\
+\midrule
+Retain & 0 & 0 & .0000451 & .08257\\
+Median everywhere & 247 & 247 & .0002226 & .00557\\
+Directional, held-out instance & 7 & 114 & .0001387 & .03478\\
+Directional, retrospective & 0 & 65 & .0000451 & .04640\\
+Interval $[.8,1.1]$, .015 & 0 & 59 & .0000451 & .05345\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are center errors pooled over selected sites. Neighboring patches
+can overlap and the capture instances contribute unevenly. The results
+do not estimate deployment prevalence or independent camera error rates.
+
+\section{Conclusion}
+The mathematical distinction between incompatible surroundings and a
+center-specific contradiction matters on captured RAW. A wider family of
+plausible explanations can eliminate every guaranteed rejection. A simple
+directional score also competes closely at equal observed highlight
+protection. The evidence favors an analysis of conditional detectability.
+Claims of superior natural-defect repair require independently labeled
+faults and measured optical uncertainty.
+
+\begin{thebibliography}{10}
+\bibitem{rhoads} J. Rhoads. \href{https://arxiv.org/abs/astro-ph/0002041}{Cosmic Ray Rejection by Linear Filtering of Single Images}. PASP, 2000.
+\bibitem{lap} P. van Dokkum. \href{https://arxiv.org/abs/astro-ph/0108003}{Cosmic-Ray Rejection by Laplacian Edge Detection}. PASP, 2001.
+\bibitem{deep} K. Zhang and J. Bloom. \href{https://arxiv.org/abs/1907.09500}{deepCR: Cosmic Ray Rejection with Deep Learning}. 2020.
+\bibitem{cho} S. Cho, J. Wang and S. Lee. \href{https://cg.postech.ac.kr/papers/deconv_outliers.pdf}{Handling Outliers in Non-Blind Image Deconvolution}. ICCV, 2011.
+\bibitem{korolev} Y. Korolev and J. Lellmann. \href{https://arxiv.org/abs/1708.01244}{Image reconstruction with imperfect forward models and applications in deblurring}. 2017 preprint.
+\bibitem{bungert} L. Bungert et al. \href{https://arxiv.org/abs/2005.14131}{Variational regularisation for inverse problems with imperfect forward operators and general noise models}. 2020 preprint.
+\bibitem{fault} F. Harirchi, S. Z. Yong and N. Ozay. \href{https://arxiv.org/abs/1704.05947}{Guaranteed Fault Detection and Isolation for Switched Affine Models}. 2017 preprint.
+\bibitem{scale} T. Lindeberg. \href{https://www.csc.kth.se/~tony/book-ch4.html}{Scale-Space Theory in Computer Vision}, ch. 4.
+\bibitem{sidd} A. Abdelhamed, S. Lin and M. Brown. \href{https://abdokamel.github.io/sidd/}{A High-Quality Denoising Dataset for Smartphone Cameras}. CVPR, 2018.
+\bibitem{siddcc} M. Mohammadi et al. \href{https://arxiv.org/abs/2607.11090}{Why Low-Light Cameras Go Color Blind: Removing Color Bias in Raw Denoising}. 2026 preprint.
+\end{thebibliography}
+\end{document}

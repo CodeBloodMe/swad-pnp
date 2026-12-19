@@ -1,5 +1,7 @@
 # SWaD-PnP submission and reproduction
 
+The current one-paper journal draft is [swad_pnp_journal.pdf](swad_pnp_journal.pdf) ([LaTeX source](swad_pnp_journal.tex)). It incorporates the [matched prior-only falsification check](../../ia_pnp/PRIOR_ONLY_FALSIFICATION.md) and paired RAW/sRGB diagnostics. Its current scientific verdict is **revise before journal submission**: the update wins on the frozen synthetic primary panel but loses to prior-only on the captured-data diagnostics. The conference manuscript and package described below are preserved as the frozen earlier release.
+
 The manuscript evaluates a censored imaging likelihood with competing replacement events. The method and tests operate on synthetic corruption of RGB imagery with a known blur or identity operator. The supplied real parking-lot example is a qualitative illustration with no clean reference.
 
 ## Included evidence

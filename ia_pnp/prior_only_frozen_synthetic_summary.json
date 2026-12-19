@@ -1,0 +1,35 @@
+{
+  "n_photos": 36,
+  "n_rows": 432,
+  "mean_psnr_db": {
+    "prior_only": 20.306876319426078,
+    "swad": 23.29387534768493,
+    "hqs": 22.08526157229035
+  },
+  "condition_effects": {
+    "salt": {
+      "swad_minus_prior_only_db": 4.67344946331448,
+      "positive_rows": 108
+    },
+    "uniform": {
+      "swad_minus_prior_only_db": 4.614882751747414,
+      "positive_rows": 108
+    },
+    "motion_salt": {
+      "swad_minus_prior_only_db": 1.2219762978730377,
+      "positive_rows": 108
+    },
+    "motion_uniform": {
+      "swad_minus_prior_only_db": 1.437687600100482,
+      "positive_rows": 108
+    }
+  },
+  "swad_minus_prior_only": {
+    "mean_db": 2.9869990282588534,
+    "photo_bootstrap_ci95": [
+      2.8147040387546576,
+      3.164521939114288
+    ],
+    "positive_photos": 36
+  }
+}
