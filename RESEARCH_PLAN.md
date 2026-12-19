@@ -1,5 +1,7 @@
 # SWaD-PnP — International Conference Research Development and Validation
 
+For the current journal investigation, start with the [16 December single-question research plan](SWAD_PNP_RESEARCH_RESET.md). This file documents the original conference program.
+
 ## 1. Role and objective
 
 Act as a senior digital image processing researcher, statistical modelling expert, numerical optimization specialist, PyTorch engineer and critical IEEE ICIP reviewer.

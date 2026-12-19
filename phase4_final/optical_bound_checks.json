@@ -1,0 +1,866 @@
+[
+  {
+    "entry": 0,
+    "label": "native",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 0,
+    "label": "native",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 0,
+    "label": "native",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 0,
+    "label": "native",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 0,
+    "label": "native",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 0,
+    "label": "native",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 0,
+    "label": "native",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 0,
+    "label": "native",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 0,
+    "label": "injected",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 0,
+    "label": "injected",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 0,
+    "label": "injected",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 0,
+    "label": "injected",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 0,
+    "label": "injected",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 0,
+    "label": "injected",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 0,
+    "label": "injected",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 0,
+    "label": "injected",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 10,
+    "label": "native",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 10,
+    "label": "native",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 10,
+    "label": "native",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 10,
+    "label": "native",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 10,
+    "label": "native",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 10,
+    "label": "native",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 10,
+    "label": "native",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 10,
+    "label": "native",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 10,
+    "label": "injected",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.008743210222389379,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 10,
+    "label": "injected",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.008743210222389379,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 10,
+    "label": "injected",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.00799074332809104,
+    "left_optimum": 0.008743210222389379,
+    "bound": 0.023341856330291545
+  },
+  {
+    "entry": 10,
+    "label": "injected",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.008735840084052164,
+    "left_optimum": 0.008743210222389379,
+    "bound": 0.008890710105683456
+  },
+  {
+    "entry": 10,
+    "label": "injected",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 10,
+    "label": "injected",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 10,
+    "label": "injected",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 10,
+    "label": "injected",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 11,
+    "label": "native",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 11,
+    "label": "native",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 11,
+    "label": "native",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 11,
+    "label": "native",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 11,
+    "label": "native",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 11,
+    "label": "native",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 11,
+    "label": "native",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 11,
+    "label": "native",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 11,
+    "label": "injected",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.02915379817569573,
+    "left_optimum": 0.0819819204699086,
+    "bound": 0.9488913791641573
+  },
+  {
+    "entry": 11,
+    "label": "injected",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.07188280607667777,
+    "left_optimum": 0.0819819204699086,
+    "bound": 0.5453671403788474
+  },
+  {
+    "entry": 11,
+    "label": "injected",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.0817777945724618,
+    "left_optimum": 0.0819819204699086,
+    "bound": 0.09598707008258926
+  },
+  {
+    "entry": 11,
+    "label": "injected",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.0819798807670262,
+    "left_optimum": 0.0819819204699086,
+    "bound": 0.08212330751589163
+  },
+  {
+    "entry": 11,
+    "label": "injected",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.011826259283827351,
+    "bound": 0.7655906088028652
+  },
+  {
+    "entry": 11,
+    "label": "injected",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.011826259283827351,
+    "bound": 0.4122739527929255
+  },
+  {
+    "entry": 11,
+    "label": "injected",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.010601631153478992,
+    "left_optimum": 0.011826259283827351,
+    "bound": 0.0229432514530681
+  },
+  {
+    "entry": 11,
+    "label": "injected",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.011814000117256952,
+    "left_optimum": 0.011826259283827351,
+    "bound": 0.011938412983691624
+  },
+  {
+    "entry": 12,
+    "label": "native",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.04868534135433528,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 12,
+    "label": "native",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.010806879282206883,
+    "left_optimum": 0.04868534135433528,
+    "bound": 0.5154494495587842
+  },
+  {
+    "entry": 12,
+    "label": "native",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.04780163537995232,
+    "left_optimum": 0.04868534135433528,
+    "bound": 0.0625366840677362
+  },
+  {
+    "entry": 12,
+    "label": "native",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.0486764932109086,
+    "left_optimum": 0.04868534135433528,
+    "bound": 0.04882512311001367
+  },
+  {
+    "entry": 12,
+    "label": "native",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.048685341354335256,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 12,
+    "label": "native",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.010806879282198555,
+    "left_optimum": 0.048685341354335256,
+    "bound": 0.5154494495587801
+  },
+  {
+    "entry": 12,
+    "label": "native",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.047801635379951704,
+    "left_optimum": 0.048685341354335256,
+    "bound": 0.06253668406773559
+  },
+  {
+    "entry": 12,
+    "label": "native",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.04867649321090858,
+    "left_optimum": 0.048685341354335256,
+    "bound": 0.04882512311001365
+  },
+  {
+    "entry": 12,
+    "label": "injected",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.05486413842141861,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 12,
+    "label": "injected",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.02915377151164462,
+    "left_optimum": 0.05486413842141861,
+    "bound": 0.5244365690023655
+  },
+  {
+    "entry": 12,
+    "label": "injected",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.054259594632840996,
+    "left_optimum": 0.05486413842141861,
+    "bound": 0.06889470790007518
+  },
+  {
+    "entry": 12,
+    "label": "injected",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.054858072914704785,
+    "left_optimum": 0.05486413842141861,
+    "bound": 0.05500573703554292
+  },
+  {
+    "entry": 12,
+    "label": "injected",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.05486413842141861,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 12,
+    "label": "injected",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.02915377151164462,
+    "left_optimum": 0.05486413842141861,
+    "bound": 0.5244365690023655
+  },
+  {
+    "entry": 12,
+    "label": "injected",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.054259594632840996,
+    "left_optimum": 0.05486413842141861,
+    "bound": 0.06889470790007518
+  },
+  {
+    "entry": 12,
+    "label": "injected",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.054858072914704785,
+    "left_optimum": 0.05486413842141861,
+    "bound": 0.05500573703554292
+  },
+  {
+    "entry": 17,
+    "label": "native",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 17,
+    "label": "native",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 17,
+    "label": "native",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 17,
+    "label": "native",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 17,
+    "label": "native",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 17,
+    "label": "native",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 17,
+    "label": "native",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 17,
+    "label": "native",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 17,
+    "label": "injected",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.018561615842268186,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 17,
+    "label": "injected",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.018561615842268186,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 17,
+    "label": "injected",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.017716212120515693,
+    "left_optimum": 0.018561615842268186,
+    "bound": 0.032916825750429334
+  },
+  {
+    "entry": 17,
+    "label": "injected",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.018553151086113353,
+    "left_optimum": 0.018561615842268186,
+    "bound": 0.018706487301491246
+  },
+  {
+    "entry": 17,
+    "label": "injected",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.7082947638046097
+  },
+  {
+    "entry": 17,
+    "label": "injected",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.3814198850647723
+  },
+  {
+    "entry": 17,
+    "label": "injected",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.011569768752112785
+  },
+  {
+    "entry": 17,
+    "label": "injected",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00011680958732314315
+  },
+  {
+    "entry": 4,
+    "label": "native",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 4,
+    "label": "native",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 4,
+    "label": "native",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 4,
+    "label": "native",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 4,
+    "label": "native",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 4,
+    "label": "native",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 4,
+    "label": "native",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 4,
+    "label": "native",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 4,
+    "label": "injected",
+    "context": false,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 4,
+    "label": "injected",
+    "context": false,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 4,
+    "label": "injected",
+    "context": false,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 4,
+    "label": "injected",
+    "context": false,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  },
+  {
+    "entry": 4,
+    "label": "injected",
+    "context": true,
+    "right": 1.1,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.9473566248291386
+  },
+  {
+    "entry": 4,
+    "label": "injected",
+    "context": true,
+    "right": 0.85,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.5101557620117607
+  },
+  {
+    "entry": 4,
+    "label": "injected",
+    "context": true,
+    "right": 0.801,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.015474767900555629
+  },
+  {
+    "entry": 4,
+    "label": "injected",
+    "context": true,
+    "right": 0.80001,
+    "relaxed": 0.0,
+    "left_optimum": 0.0,
+    "bound": 0.00015623486442244012
+  }
+]

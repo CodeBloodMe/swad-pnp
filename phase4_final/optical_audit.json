@@ -1,0 +1,76 @@
+{
+  "relative_reduction_percent": {
+    "directional_flag": {
+      "mean": 0.8042212880946309,
+      "ci": [
+        0.390984132289903,
+        1.2985874124013148
+      ],
+      "wins": 30
+    },
+    "upper": {
+      "mean": 1.0194184822609365,
+      "ci": [
+        0.6489992750389926,
+        1.4073182645058577
+      ],
+      "wins": 42
+    },
+    "all_keep": {
+      "mean": 3.0785729951184893,
+      "ci": [
+        2.4112601520695116,
+        3.7765441398023913
+      ],
+      "wins": 59
+    },
+    "oracle": {
+      "mean": 2.204461402384439,
+      "ci": [
+        1.5668675703216612,
+        2.8858461113871816
+      ],
+      "wins": 54
+    },
+    "lap_flag": {
+      "mean": 1.3348335751533824,
+      "ci": [
+        0.7161334780324045,
+        2.035735443666723
+      ],
+      "wins": 32
+    }
+  },
+  "test_tuned_zero_fp_counts": {
+    "directional": 159,
+    "psf": 69,
+    "lap": 151
+  },
+  "0": {
+    "interval": 56,
+    "upper": 47,
+    "directional_flag": 56
+  },
+  "1": {
+    "interval": 49,
+    "upper": 33,
+    "directional_flag": 42
+  },
+  "2": {
+    "interval": 23,
+    "upper": 15,
+    "directional_flag": 15
+  },
+  "3": {
+    "interval": 45,
+    "upper": 5,
+    "directional_flag": 25
+  },
+  "false_rejection_example": {
+    "true_width": 0.8,
+    "assumed_width": 0.95,
+    "actual_center": 1.001,
+    "upper": 0.8239739192033703,
+    "limit": 0.9848778998778999
+  }
+}

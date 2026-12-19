@@ -1,0 +1,20 @@
+{
+  "domain": "raw_saturated",
+  "n_blocks": 29,
+  "n_entries": 4,
+  "mean_psnr_db": 34.261698176329304,
+  "original_minus_prior_only": {
+    "hqs": {
+      "mean_db": -3.6839631676778692,
+      "positive_blocks": 9
+    },
+    "observed_target": {
+      "mean_db": -3.0297524324292184,
+      "positive_blocks": 11
+    },
+    "swad": {
+      "mean_db": -3.098357400107507,
+      "positive_blocks": 11
+    }
+  }
+}

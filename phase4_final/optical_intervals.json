@@ -1,0 +1,50 @@
+{
+  "thresholds": {
+    "psf": 0.3668407278903061,
+    "lap": 0.2775946275946276,
+    "directional": 0.3702075702075702
+  },
+  "empty_rings": 0,
+  "methods": {
+    "all_keep": {
+      "tp": 0,
+      "fp": 0,
+      "mean_ring_mse": 0.05375781455434168
+    },
+    "all_delete": {
+      "tp": 272,
+      "fp": 272,
+      "mean_ring_mse": 0.056560732909830796
+    },
+    "oracle": {
+      "tp": 272,
+      "fp": 0,
+      "mean_ring_mse": 0.053277318924624444
+    },
+    "psf_flag": {
+      "tp": 102,
+      "fp": 4,
+      "mean_ring_mse": 0.05284597672706498
+    },
+    "lap_flag": {
+      "tp": 186,
+      "fp": 7,
+      "mean_ring_mse": 0.05280773638829529
+    },
+    "directional_flag": {
+      "tp": 138,
+      "fp": 0,
+      "mean_ring_mse": 0.052525260317808777
+    },
+    "upper": {
+      "tp": 100,
+      "fp": 0,
+      "mean_ring_mse": 0.052639457349892504
+    },
+    "interval": {
+      "tp": 173,
+      "fp": 0,
+      "mean_ring_mse": 0.05210284099270584
+    }
+  }
+}

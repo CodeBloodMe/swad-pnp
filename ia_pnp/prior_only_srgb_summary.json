@@ -1,0 +1,20 @@
+{
+  "domain": "srgb",
+  "n_blocks": 87,
+  "n_entries": 29,
+  "mean_psnr_db": 35.2882837070513,
+  "original_minus_prior_only": {
+    "hqs": {
+      "mean_db": -7.401076134673079,
+      "positive_blocks": 1
+    },
+    "observed_target": {
+      "mean_db": -0.5176049025233961,
+      "positive_blocks": 38
+    },
+    "swad": {
+      "mean_db": -0.5230293846326013,
+      "positive_blocks": 38
+    }
+  }
+}

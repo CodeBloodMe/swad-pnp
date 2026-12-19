@@ -1,0 +1,19 @@
+{
+  "n_blocks": 29,
+  "n_entries": 4,
+  "mean_psnr_db": 30.719375795274452,
+  "original_minus_endpoint_mask": {
+    "hqs": {
+      "mean_db": -0.14164078662301044,
+      "positive_blocks": 1
+    },
+    "observed_target": {
+      "mean_db": 0.5125699486256408,
+      "positive_blocks": 24
+    },
+    "swad": {
+      "mean_db": 0.4439649809473515,
+      "positive_blocks": 24
+    }
+  }
+}

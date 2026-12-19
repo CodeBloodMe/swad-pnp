@@ -1,0 +1,30 @@
+{
+  "mean_psnr": {
+    "hqs": 30.57773500865144,
+    "observed_target": 31.231945743900088,
+    "upper_target": 31.19995597745386,
+    "lower_target": 31.195143283105093,
+    "swad": 31.163340776221798
+  },
+  "mean_upper_mse": {
+    "hqs": 0.0007204338171818406,
+    "observed_target": 0.0005338468161363412,
+    "upper_target": 0.000661264476015088,
+    "lower_target": 0.0005341890826394806,
+    "swad": 0.0006617348740135264
+  },
+  "vs_observed_target": {
+    "upper_target": {
+      "mean_psnr_db": -0.03198976644622712,
+      "positive_blocks": 0
+    },
+    "lower_target": {
+      "mean_psnr_db": -0.03680246079499189,
+      "positive_blocks": 9
+    },
+    "swad": {
+      "mean_psnr_db": -0.06860496767828932,
+      "positive_blocks": 0
+    }
+  }
+}
