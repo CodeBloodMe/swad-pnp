@@ -5,7 +5,7 @@ positions. Six other M45 frames are used for evaluation. Detection uses
 one frame at a time, with calibration fixed from the reference set.
 The split is exploratory. We inspected frame statistics during development.
 
-\paragraph{Independent checks of detector coordinates.}
+\topic{Independent checks of detector coordinates.}
 The star field moves by tens of pixels across exposures. In contrast,
 1,459 interior coordinates reached at least 10,000 codes in every
 reference frame. We retained all six test measurements at each site.
@@ -20,7 +20,7 @@ maximum in all four external images. These data establish persistent
 bright detector signals. They cannot distinguish elevated dark current
 from electronic faults.
 
-\paragraph{Stellar controls.}
+\topic{Stellar controls.}
 We track 25 bright sources seen in at least five reference frames.
 A translation estimated from bright components transfers their locations
 to each test frame with sufficient matches. We select plateau samples
@@ -32,7 +32,7 @@ Thirty-three other plateau samples remain unassigned. The final frame
 contributes only detector sites. The labels describe recorded saturation
 near tracked stars, without independent full-well measurements.
 
-\paragraph{Operating points.}
+\topic{Operating points.}
 We process each Bayer phase separately. On the first reference image,
 125 accepted elliptical Gaussian fits give a fifth percentile minor
 width of 0.569 same-phase spacings. Each error allowance is five times
@@ -43,10 +43,10 @@ four iterations, phase noise and saturation settings. The PSF mode
 uses convolution with the measured Gaussian width. Cosmic-ray
 identification and persistent defect detection have distinct targets.
 
-\begin{center}\small
+\resulttable{M45 detections by sample group}{tab:stars}
 \begin{tabular}{lrrr}
 \toprule
-& All fixed sites & Stable subset & Stellar samples\\
+& Fixed & Stable & Stars\\
 Method & /8754 & /132 & /5894\\
 \midrule
 Optical envelope &7390&132&0\\
@@ -58,13 +58,13 @@ Median comparison &8754&132&2237\\
 L.A.Cosmic, median &8743&131&39\\
 L.A.Cosmic, PSF &1&0&0\\
 \midrule
-Reference maximum, $T$ &8533&132&9\\
-Reference maximum, Gaussian ratio &8730&132&5\\
-Reference maximum, axial mean ratio &8746&132&7\\
+Calibrated $T$ &8533&132&9\\
+Calibrated Gaussian ratio &8730&132&5\\
+Calibrated axial ratio &8746&132&7\\
 \bottomrule
 \end{tabular}
-\end{center}
-Entries count flags. The stable subset uses the 22 reference-selected
+\end{table}
+Table~\ref{tab:stars} reports flags. The stable subset uses the 22 reference-selected
 sites, including one test reading below the plateau. Restricting
 instead to \emph{all} plateau readings at persistent sites changes
 membership by one observation. The envelope then flags 131 of 132
@@ -75,7 +75,7 @@ neighbors plus the allowance. These baselines retain finite clipped
 values. The calibrated axial ratio outperforms calibrated $T$ on both
 counts. The PSF variant almost never fires at this sampling and setting.
 
-\paragraph{Why the tie matters.}
+\topic{Why the tie matters.}
 The sharp pair condition certifies equality on 8,742 of 8,754
 persistent-site observations. Actual fixed-width decisions agree on
 every tested observation. Reducing the stellar radius to four pixels
@@ -86,6 +86,7 @@ and median L.A.Cosmic flags 12. These are correlated measurements of
 one field. Pixel counts cannot be interpreted as independent replications.
 
 \input{optical_high.tex}
+\balance
 \section{Conclusion}
 For a one-sided continuous Gaussian model the largest attainable
 central intensity has a single-source witness. A sharp contrast

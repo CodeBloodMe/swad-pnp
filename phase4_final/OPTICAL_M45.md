@@ -4,7 +4,7 @@ Data from Parisot, Hitzelberger, Bruneau, Krebs, Destruel and Vandame, [MILAN Sk
 
 ## Reproduce from the project root
 
-Use Python 3.12 with NumPy, SciPy, Pillow and Astro-SCRAPPY 1.3.0. The executed environment used Astropy 8.0.3. The download scripts need curl with HTTP byte ranges. A virtual environment with these packages is sufficient. The scripts can also import the optional local data/second/deps directory.
+Use Python 3.12 with NumPy, SciPy, Pillow and Astro-SCRAPPY 1.3.0. The executed environment used Astropy 8.0.3. The download scripts need curl with HTTP byte ranges. A virtual environment with these packages is sufficient. The root lock file pins the analysis environment.
 
 ~~~powershell
 python scripts/optical_m45_fetch.py

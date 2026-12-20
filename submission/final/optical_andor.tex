@@ -11,7 +11,7 @@ intensities. No defects are injected. Only two sites reach code 65535
 in each exposure, the same two hot sites. There are no remaining white
 sites for testing protection of genuine saturation.
 
-\paragraph{Calibration.}
+\topic{Calibration.}
 We fit elliptical Gaussian profiles plus constant background on
 $13\times13$ patches of isolated local maxima away from elevated dark
 current. We require at least five samples above half height and
@@ -26,7 +26,7 @@ term. The original truncated LP uses the largest patch allowance and
 the same fixed width. The continuous envelope uses individual allowances.
 The comparison therefore changes both optics and error treatment.
 
-\begin{center}\small
+\resulttable{Dark-confirmed sites flagged in two Andor exposures}{tab:ccd}
 \begin{tabular}{lrr}
 \toprule
 Flagged hot sites & C084 & C125\\
@@ -41,8 +41,8 @@ Original truncated LP / 128 & 123 & 33\\
 Envelope on same sample / 128 & 127 & 122\\
 \bottomrule
 \end{tabular}
-\end{center}
-The repeated exposures share detector sites. Neither approach flagged
+\end{table}
+In Table~\ref{tab:ccd}, the repeated exposures share detector sites. Neither approach flagged
 any of the 74 held-out fitted peaks or the 128 sampled background
 controls per exposure. Both flagged both saturated sites each time.
 Among all 174 eligible local maxima before profile selection, including

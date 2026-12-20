@@ -8,6 +8,7 @@ def unpack(path):
         for m in tf:
             if not m.name.endswith('.fit') or m.size < 50000: continue
             name=Path(m.name).stem
+            if not name.startswith(('Bias-','Dark-','kelt-')): continue
             f=tf.extractfile(m)
             h={}
             while True:
