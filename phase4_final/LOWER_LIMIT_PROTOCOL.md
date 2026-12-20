@@ -1,0 +1,7 @@
+# Test of whether lower limits change the optical ceiling
+
+Exploratory plan written before running the new estimator. Reuse measured widths and recorded noise allowances unchanged. Compare against the full upper-only envelope, not just a pair. Work on the same 5 by 5 stencil. For each oriented pair p and -p use any noncollinear same-parity neighbor r. Keep the lower limit at (p+r)/2 and the upper limit at (r-p)/2, plus the three endpoint caps. Compare exact fragment bounds, flag failed fragments separately, and count the effect of discounting any one unreliable lower limit. No guarantee is claimed for the intersection of all fragment tests beyond necessary conditions.
+
+1. Construct attaining Gaussian scenes and verify against the closed form. Exhibit a compatible context where upper limits alone cannot decide.
+2. Examine the nine previously reported extra Andor detections individually. Evaluate new detections and model contradictions on all Andor hot sites, held-out peaks and M45 persistent/star rows. Existing labels are proxies. Report conditional narrowing separately from label disagreements.
+3. Use randomly generated two-spot optical scenes with continuous centers as a controlled stress test. Include differing width, quantization and clipped neighbors. Report detection, conditional gains and failures. The operating question is whether a real improvement remains with the previously used allowances. Avoid any new detector claim unless the result survives independent testing.

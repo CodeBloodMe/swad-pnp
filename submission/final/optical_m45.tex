@@ -86,12 +86,23 @@ and median L.A.Cosmic flags 12. These are correlated measurements of
 one field. Pixel counts cannot be interpreted as independent replications.
 
 \input{optical_high.tex}
+\input{optical_validation.tex}
+\input{optical_lco.tex}
+\input{optical_stability_results.tex}
 \balance
 \section{Conclusion}
-For a one-sided continuous Gaussian model the largest attainable
-central intensity has a single-source witness. A sharp contrast
-condition explains when just two axial comparisons suffice. The
-two cameras show the tradeoff between protecting recorded highlights
-and detecting weaker defects. The tests support a conditional limit on
-local discrimination. They do not establish detector superiority,
-universal blur calibration or recovery of the underlying intensities.
+The information retained from neighboring pixels determines which
+bright centers can be ruled out. With upper limits alone the
+extremizer is one Gaussian spot. Adding one lower limit on a
+five-neighbor configuration admits an exact two-spot extremizer.
+For two spots at the width floor we quantify the exact worst-case
+loss as a function of window radius, blur and central intensity.
+The inner eight neighbors suffice for the exact ceiling with one
+lower deletion. Under interval perturbations the larger window
+admits a uniformly bounded secant and improves the worst-case
+rate for the one-deletion rule. Aperture averaging and blur
+uncertainty can still dominate the excess. In real frames the extra
+decisions were rare and sensitive to calibration. The practical
+evidence favors simple rules for fixed inspection budgets. The
+open question is how to obtain reliable lower limits in clustered
+defects without relying on a pre-existing defect map.

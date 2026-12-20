@@ -1,0 +1,86 @@
+\section{Sensitivity and falsification}
+\subsection{Inspection budgets across entire frames}
+The earlier controls sample bright peaks and background. To measure
+the burden of inspecting an image, we evaluated all 70,387,712
+interior readings across two Andor and six M45 frames. We joined the
+masks only after scoring. For a nonpositive center lower limit, or
+one no greater than the smallest neighboring cap, no positive
+precision score is possible. This screen left 61,003 and 57,543
+candidates, respectively. For equal budgets we ranked by critical
+precision $T$ using the indicated supports, or by the ratio of the
+center lower limit to the median or axial mean of the caps.
+Only positive precision or ratios above one qualify. Ties use
+detector index. The reference-sized budget is retrospective.
+
+\resulttable{Reference hits at equal inspection budgets per frame}{tab:budget}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Andor, 2 frames}&\multicolumn{2}{c}{M45, 6 frames}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Budget & 1,000 & 4,054 & 1,000 & 1,459\\
+\midrule
+Axial precision &1988&7531&5994&8153\\
+All two-point &1988&7529&5994&8153\\
+Full precision &1988&7530&5994&8153\\
+Median ratio &1982&7596&5699&7631\\
+Axial mean ratio &1991&7558&5998&8154\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:budget} shows that more constraints do not imply a
+better ranking. At the original fixed thresholds, the Andor envelope
+raised 11,254 alerts, including 8,028 dark-confirmed readings.
+Relative to all two-point supports, it added nine confirmed readings
+and 82 outside the reference mask. All 82 had both dark medians
+above 120 ADU. At least one group was at or below 240 ADU for each site. Their median smaller dark signal was
+191.25 ADU. Counting them as optical false alarms would be unjustified.
+In M45, 7,390 of 7,795 alerts matched the persistence mask.
+
+The nine additional Andor hits are fragile. Holding the same sites
+fixed, six, three and two remain excluded when the assumed width
+falls by 1, 5 and 10 percent, respectively. Increasing allowances
+at the center and all neighbors by one ADU leaves three. An increase
+of five leaves one. These stress settings do not estimate a
+probability of calibration error.
+
+\subsection{Does a lower limit help in practice?}
+We generated 4,000 two-source scenes for each width floor
+$s\in\{0.57,0.95,1.5,2.1\}$. Centers are uniform on $[-2,2]^2$,
+widths uniform on $[s,1.15s]$, and the first source contributes a
+uniform fraction between 0.1 and 0.9 at the origin. We set the
+central level uniformly in $[0.55,0.999]$ before a forced white
+write or in $[1.02,1.25]$ for optical controls. We added bounded
+uniform noise and rounded to 12 bits. The same scenes and noise
+directions recur across noise levels. We allowed half a bin in
+addition to the noise bound.
+
+\resulttable{Detections among 16,000 forced white writes per setting}{tab:lower}
+\begin{tabular}{lrrr}
+\toprule
+Noise bound & Upper only & All lower sites & One deletion\\
+\midrule
+0 &10268&10739&10408\\
+0.001 &10144&10507&10239\\
+0.015 &9024&9171&9055\\
+\bottomrule
+\end{tabular}
+\end{table}
+The gain declines with noise (Table~\ref{tab:lower}). No test
+rejected an optical control. In a separate stress test with three
+spots we forced one random inner-ring site to white. Of 24,000
+trials, 12,532 changed a code. Trusting all lower limits yielded
+7,740 context contradictions and six false center rejections.
+Allowing one lower deletion yielded neither. We verified the
+two-spot construction on 1,352 instances and the deletion rule
+by exhaustive omission on 200 patches.
+
+In the 44,903 high-contrast Stellina overwrite trials, the
+one-deletion rule recovered eight additional events. Trusting every
+lower limit produced 6,278 contradictory contexts among 44,939
+neighborhoods. In the fixed-site panels the one-deletion rule added
+no detections on either camera. Of 67 Andor and 26 M45 contradictory
+fixed-site contexts before deletion, 52 and 26 respectively contained
+another mapped defect. This association does not identify its cause.
+The same upper limits can remain useful when the lower measurements
+are unreliable. These analyses reused existing exposures and are
+exploratory.

@@ -18,20 +18,20 @@
 \markboth{Image Processing \textperiodcentered\ Manuscript for Review}{Local Optical Feasibility Under Blur Uncertainty}
 \maketitle
 \begin{abstract}
-A saturated pixel may record a genuine highlight or a detector fault.
-We ask when its neighbors alone rule out every admissible optical
-explanation. For a truncated Gaussian point spread function, we bound
-the error of a continuous search over uncertain blur widths. For
-continuous Gaussian mixtures, we derive the exact worst-case gap
-between an axial test and the full neighborhood bound, and a decision
-rule that often avoids the full search. On a stellar field, both tests
-flagged 131 of 132 saturated readings at persistent bright sites and
-none of 5,894 saturated samples near tracked stars. On a separate
-detector, the full bound identified nine additional dark-confirmed
-readings over all two-point tests among 8,097 high-contrast observations.
-The methods agreed on 44,903 simulated overwrites in three additional
-fields. These results quantify when the extra neighborhood information
-can change a decision and how strongly detection depends on calibration.
+A white pixel can record an optical highlight or a detector fault.
+We study the largest central intensity compatible with neighboring
+intervals under a Gaussian width floor. For two spots at the floor,
+eight exact neighbors determine this ceiling even after one lower
+limit is discarded. We quantify the worst loss from using upper
+limits alone. For the proposed one-deletion rule, worst-case excess scales with the two-thirds power of interval error on
+a three-by-three window and linearly on a five-by-five window,
+uniformly over source separations at bounded slopes. We extend the
+analysis to square pixel integration, uncertain blur and mixed
+Poisson--Gaussian noise. In 23 previously studied exposures,
+the tighter ceilings seldom improve detection. At one frame-wide
+setting the larger rule loses 297 of 1,733 labelled transient
+detections through abstention. Stability on compatible scenes
+and tolerance of clustered defects are separate requirements.
 \end{abstract}
 \begin{IEEEkeywords}
 Image sensors, saturation, hot pixels, convex envelopes, point spread functions.
@@ -51,10 +51,16 @@ white center for every allowed blur width.
 Korolev and Lellmann~\cite{korolev} formulate uncertain deblurring with
 operator and data intervals. Bungert et al.~\cite{bungert} develop this
 approach further. Fault detection through model invalidation is also
-established~\cite{fault}. We specialize these tools to a common width
-shared by all measurements of a patch, quantify the relaxation error,
-and measure the resulting ambiguity. The literature supports a narrow
-claim of application and analysis. Priority for the width bound remains open.
+established~\cite{fault}. We distinguish two questions.
+First, when can an optical explanation be rejected under uncertain
+blur? Second, how much does it cost to trust only the upper end of
+each measurement interval? We start with finite-support interval
+feasibility and then use a continuous Gaussian family to isolate the
+second question. Our main result in Section~\ref{sec:moment} separates
+log-convex interpolation from physical attainability. We evaluate this
+distinction with controlled mixtures, dark frames and tracked stars.
+Section~\ref{sec:stability} shows how the choice of window changes
+the conditioning of the resulting upper endpoint.
 
 \section{Two tolerances for local attribution}
 Let $x\geq0$ be radiance on a $9\times9$ support and $A_s$ the valid
@@ -148,6 +154,7 @@ replacing our finite search by a single width.
 
 \input{optical_sharp.tex}
 \input{optical_pairs.tex}
+\input{optical_lower.tex}
 \section{Controlled and captured experiments}
 In the simulation, 24 Kodak images supplied development textures and
 68 CBSD68 images supplied evaluation textures. Both collections have
@@ -251,11 +258,20 @@ do not estimate deployment prevalence or independent camera error rates.
 \bibitem{cct} K. Zhang, E. Crooks and A. Orlando. \href{https://arxiv.org/abs/1609.09015}{Compensated Convexity Methods for Approximations and Interpolations of Sampled Functions in Euclidean Spaces: Theoretical Foundations}. 2016 preprint, Eq.~(1.1).
 \bibitem{mirebeau} J.-M. Mirebeau. \href{https://arxiv.org/abs/1402.1561}{Adaptive, Anisotropic and Hierarchical Cones of Discrete Convex Functions}. 2014 preprint, Definition 1.3 and Theorem 1.4.
 \bibitem{midpoint} S. Moriguchi et al. \href{https://arxiv.org/abs/1708.04579}{Discrete Midpoint Convexity}. 2017 preprint.
+\bibitem{prony} G. Plonka, K. Stampfer and I. Keller. \href{https://num.math.uni-goettingen.de/plonka/pdfs/general-Prony-revised-sw.pdf}{Reconstruction of Stationary and Non-stationary Signals by the Generalized Prony Method}. 2018 manuscript.
+\bibitem{mixtures} P. J. di Dio. \href{https://arxiv.org/abs/1804.07058}{The Multidimensional Truncated Moment Problem: Gaussian and Log-Normal Mixtures, Their Carath\'eodory Numbers, and Set of Atoms}. 2018 preprint.
+\bibitem{angle} D. Castano, V. E. Paksoy and F. Zhang. \href{https://arxiv.org/abs/1407.2800}{Angles, Triangle Inequalities, Correlation Matrices and Metric-Preserving and Subadditive Functions}. 2014 preprint, Proposition 1.
 \bibitem{sidd} A. Abdelhamed, S. Lin and M. Brown. \href{https://abdokamel.github.io/sidd/}{A High-Quality Denoising Dataset for Smartphone Cameras}. CVPR, 2018.
 \bibitem{siddcc} M. Mohammadi et al. \href{https://arxiv.org/abs/2607.11090}{Why Low-Light Cameras Go Color Blind: Removing Color Bias in Raw Denoising}. 2026 preprint.
 \bibitem{andor} M. Craig. \href{https://doi.org/10.5281/zenodo.3245296}{Feder Observatory Andor Aspen CG16M observations}. Zenodo, 2019.
 \bibitem{guide} Astropy CCD Data Reduction Guide. \href{https://www.astropy.org/ccd-reduction-and-photometry-guide/notebooks/08-01-Identifying-hot-pixels.html}{Identifying hot pixels}.
 \bibitem{milan} O. Parisot et al. \href{https://www.sciencedirect.com/science/article/pii/S2352340923002524}{MILAN Sky Survey, a dataset of raw deep sky images captured during one year with a Stellina automated telescope}. Data in Brief 48, 109133, 2023. \href{https://doi.org/10.5281/zenodo.7399412}{November archive}.
 \bibitem{scrappy} Astro-SCRAPPY developers. \href{https://astroscrappy.readthedocs.io/en/latest/api/astroscrappy.detect_cosmics.html}{Cosmic ray detection implementation and parameters}.
+\bibitem{cp} W. So and C. Xu. \href{https://arxiv.org/abs/1308.3193}{When does cp-rank equal rank?} 2013 preprint, Corollary 2.4.
+\bibitem{ebt} A. Eftekhari, T. Bendory and G. Tang. \href{https://arxiv.org/abs/1805.09513}{Stable Super-Resolution of Images: A Theoretical Study}. Preprint.
+\bibitem{multi} B. Kurmanbek and E. Robeva. \href{https://arxiv.org/abs/2210.09979}{Multivariate Super-Resolution without Separation}. 2022 preprint.
+\bibitem{lco} C. Xu et al. \href{https://arxiv.org/abs/2106.14922}{Cosmic-CoNN: A Cosmic Ray Detection Deep-Learning Framework, Dataset, and Toolkit}. \href{https://doi.org/10.5281/zenodo.5034763}{LCO CR dataset}, 2021.
+\bibitem{collision} P. Liu and H. Ammari. \href{https://arxiv.org/abs/2212.00536}{Super-resolution of positive near-colliding point sources}. 2022 preprint.
+\bibitem{truncated} M. Barreto, O. Marchal and J. Arbel. \href{https://arxiv.org/abs/2403.08628}{Optimal sub-Gaussian variance proxy for truncated Gaussian and exponential random variables}. 2024 preprint.
 \end{thebibliography}
 \end{document}

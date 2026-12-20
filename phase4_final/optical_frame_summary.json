@@ -1,0 +1,314 @@
+{
+  "off_mask_extra": {
+    "n": 82,
+    "quartiles": [
+      176.625,
+      191.25,
+      211.375
+    ],
+    "above120": 82,
+    "above200": 31
+  },
+  "survive_1_0": 9,
+  "survive_0.99_0": 6,
+  "survive_0.95_0": 3,
+  "survive_0.9_0": 2,
+  "survive_1_1": 3,
+  "survive_1_5": 1,
+  "Cconflicts": {
+    "n": 67,
+    "with_mapped_neighbor": 52
+  },
+  "M45-conflicts": {
+    "n": 26,
+    "with_mapped_neighbor": 26
+  },
+  "C": {
+    "1000_axial": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 2000,
+      "hits": 1988,
+      "outside": 12,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "1000_full": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 2000,
+      "hits": 1988,
+      "outside": 12,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "1000_mean": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 2000,
+      "hits": 1991,
+      "outside": 9,
+      "full_only_hits": 36,
+      "method_only_hits": 39
+    },
+    "1000_median": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 2000,
+      "hits": 1982,
+      "outside": 18,
+      "full_only_hits": 53,
+      "method_only_hits": 47
+    },
+    "1000_pair": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 2000,
+      "hits": 1988,
+      "outside": 12,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "4054_axial": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 8108,
+      "hits": 7531,
+      "outside": 577,
+      "full_only_hits": 4,
+      "method_only_hits": 5
+    },
+    "4054_full": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 8108,
+      "hits": 7530,
+      "outside": 578,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "4054_mean": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 8108,
+      "hits": 7558,
+      "outside": 550,
+      "full_only_hits": 74,
+      "method_only_hits": 102
+    },
+    "4054_median": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 8108,
+      "hits": 7596,
+      "outside": 512,
+      "full_only_hits": 102,
+      "method_only_hits": 168
+    },
+    "4054_pair": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 8108,
+      "hits": 7529,
+      "outside": 579,
+      "full_only_hits": 5,
+      "method_only_hits": 4
+    },
+    "fixed_axial": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 11095,
+      "hits": 8011,
+      "outside": 3084,
+      "full_only_hits": 17,
+      "method_only_hits": 0
+    },
+    "fixed_full": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 11254,
+      "hits": 8028,
+      "outside": 3226,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "fixed_pair": {
+      "area": 33032192,
+      "candidates": 61003,
+      "reference": 8108,
+      "alerts": 11163,
+      "hits": 8019,
+      "outside": 3144,
+      "full_only_hits": 9,
+      "method_only_hits": 0
+    }
+  },
+  "M45-": {
+    "1000_axial": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 6000,
+      "hits": 5994,
+      "outside": 6,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "1000_full": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 6000,
+      "hits": 5994,
+      "outside": 6,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "1000_mean": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 6000,
+      "hits": 5998,
+      "outside": 2,
+      "full_only_hits": 46,
+      "method_only_hits": 50
+    },
+    "1000_median": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 6000,
+      "hits": 5699,
+      "outside": 301,
+      "full_only_hits": 328,
+      "method_only_hits": 33
+    },
+    "1000_pair": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 6000,
+      "hits": 5994,
+      "outside": 6,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "1459_axial": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 8754,
+      "hits": 8153,
+      "outside": 601,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "1459_full": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 8754,
+      "hits": 8153,
+      "outside": 601,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "1459_mean": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 8754,
+      "hits": 8154,
+      "outside": 600,
+      "full_only_hits": 38,
+      "method_only_hits": 39
+    },
+    "1459_median": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 8754,
+      "hits": 7631,
+      "outside": 1123,
+      "full_only_hits": 530,
+      "method_only_hits": 8
+    },
+    "1459_pair": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 8754,
+      "hits": 8153,
+      "outside": 601,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "fixed_axial": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 7795,
+      "hits": 7390,
+      "outside": 405,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "fixed_full": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 7795,
+      "hits": 7390,
+      "outside": 405,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    },
+    "fixed_pair": {
+      "area": 37355520,
+      "candidates": 57543,
+      "reference": 8754,
+      "alerts": 7795,
+      "hits": 7390,
+      "outside": 405,
+      "full_only_hits": 0,
+      "method_only_hits": 0
+    }
+  },
+  "sim_0": {
+    "n": 16000,
+    "base": 10268,
+    "lower": 10739,
+    "robust": 10408,
+    "lower_extra": 471,
+    "robust_extra": 140
+  },
+  "sim_0.001": {
+    "n": 16000,
+    "base": 10144,
+    "lower": 10507,
+    "robust": 10239,
+    "lower_extra": 363,
+    "robust_extra": 95
+  },
+  "sim_0.015": {
+    "n": 16000,
+    "base": 9024,
+    "lower": 9171,
+    "robust": 9055,
+    "lower_extra": 147,
+    "robust_extra": 31
+  }
+}
