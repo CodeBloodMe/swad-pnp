@@ -13,10 +13,10 @@ Up to $k$ other caps may be arbitrarily wrong.
 \begin{proposition}[Exact maximum under cap failures]
 Set $b_i=\log U_i+\|p_i\|^2/(2s^2)$. For retained indices $J$, let
 \[
- H(J)=\min\{\textstyle\sum_{i\in J}\lambda_i b_i :
- \lambda\ge0,\ \sum_{i\in J}\lambda_i=1,\
- \sum_{i\in J}\lambda_i p_i=0\},
+ H(J)=\min_{\lambda\in\Lambda_J}\sum_{i\in J}\lambda_i b_i ,
 \]
+where $\Lambda_J$ consists of nonnegative weights on $J$ with
+$\sum_i\lambda_i=1$ and $\sum_i\lambda_i p_i=0$,
 with empty minimum $+\infty$. The largest possible log intensity at
 the center, in the supremum sense, is
 $H_k=\max_{|D|\le k} H(J\setminus D)$.
@@ -25,7 +25,7 @@ the origin in the convex hull. Every finite optimum is achieved by a
 single isotropic spot. A center lower edge $q>0$ rules out optical
 origin exactly when $\log q>H_k$ under these one-sided observations.
 \end{proposition}
-\begin{proof}
+\begin{IEEEproof}
 For nonzero intensity $f$, $g(p)=\log f(p)+\|p\|^2/(2s^2)$ is convex.
 Indeed the adjusted logarithm of each component has Hessian
 $s^{-2}I-\Sigma^{-1}\succeq0$, and H\"older's inequality preserves
@@ -38,9 +38,9 @@ affine minorant yields the physical spot
 $f(p)=\exp(t+v^\top p-\|p\|^2/(2s^2))$, centered at $s^2v$ with
 unrestricted amplitude. LP duality and taking the union over deletions
 give the result. Scaling down attains every smaller positive value.
-\end{proof}
+\end{IEEEproof}
 
-\paragraph{Exact search and interpretation.}
+\topic{Exact search and interpretation.}
 An optimal basic combination has at most three positive weights in two
 dimensions. Any deletion improving the bound must hit this particular
 support, since otherwise its certificate survives. Thus recursively

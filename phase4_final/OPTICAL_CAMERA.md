@@ -15,7 +15,7 @@ The explicit tap-radius slack enclosure in Proposition 2 specializes these ideas
 
 ## Data and replay
 
-Use the original SIDD-CC RAW test matrices under data/SIDD-CC and the hashes in [the RAW summary](../ia_pnp/real_raw_summary.json). The loader accepts the complete local .mat.resume files or the original .mat names. Download the [capture index](https://huggingface.co/datasets/MhdMohammadi/SIDD-CC/resolve/main/Raw/test/test_scenes_info.txt) into that folder. Index entries 0, 4, 10, 11, 12 and 17 correspond to instances 0020, 0036, 0074, 0079, 0085 and 0123. These are capture instances, with no independent camera count assumed. [SIDD-CC](https://huggingface.co/datasets/MhdMohammadi/SIDD-CC) · [Original SIDD](https://abdokamel.github.io/sidd/)
+Use the original SIDD-CC RAW test matrices under data/SIDD-CC and the hashes in [the RAW checksums](optical_sidd_hashes.json). The loader accepts the complete local .mat.resume files or the original .mat names. Download the [capture index](https://huggingface.co/datasets/MhdMohammadi/SIDD-CC/resolve/main/Raw/test/test_scenes_info.txt) into that folder. Index entries 0, 4, 10, 11, 12 and 17 correspond to instances 0020, 0036, 0074, 0079, 0085 and 0123. These are capture instances, with no independent camera count assumed. [SIDD-CC](https://huggingface.co/datasets/MhdMohammadi/SIDD-CC) · [Original SIDD](https://abdokamel.github.io/sidd/)
 
 Run from the root with the project environment.
 

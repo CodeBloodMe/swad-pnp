@@ -1,9 +1,9 @@
 """M45 Bayer validation. Reference frames supply positions, never detector inputs."""
-import os,sys,csv,json
+import os,csv,json
 os.environ['OMP_NUM_THREADS']='2'
 os.environ['OPENBLAS_NUM_THREADS']='1'
 from optical_m45_fetch import P,IDS
-sys.path.insert(0,str(P/'deps'))
+
 import astroscrappy
 import numpy as np
 from scipy.ndimage import maximum_filter,label,center_of_mass

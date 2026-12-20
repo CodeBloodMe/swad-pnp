@@ -53,7 +53,7 @@ def compare(obs):
 
 
 def main():
-    hashes = json.loads((ROOT/'ia_pnp/real_raw_summary.json').read_text())
+    hashes = json.loads((OUT/'optical_sidd_hashes.json').read_text())
     noisy = load('Noisy',hashes['noisy_sha256'])
     ref = load('Gt',hashes['truth_sha256'])
     rng = np.random.default_rng(48314)
@@ -99,4 +99,3 @@ def main():
 
 if __name__=='__main__':
     main()
-

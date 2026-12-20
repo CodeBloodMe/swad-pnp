@@ -14,7 +14,7 @@ def main():
         assert a['entry']==b['entry'] and a['block']==b['block']
         assert all((int(a[k])-int(b[k]))%2==0 for k in ('row','col'))
     info=(ROOT/'data/SIDD-CC/test_scenes_info.txt').read_text().splitlines()[1:]
-    hashes=json.loads((ROOT/'ia_pnp/real_raw_summary.json').read_text())
+    hashes=json.loads((OUT/'optical_sidd_hashes.json').read_text())
     noisy=load('Noisy',hashes['noisy_sha256'])
     assert len(info)==len(noisy)==29
     native_max=max(float(r['directional']) for r in rows if r['label']=='native')

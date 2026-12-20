@@ -6,7 +6,7 @@ from optical_camera import distance, load, OUT, ROOT
 
 
 def main():
-    digest=json.loads((ROOT/'ia_pnp/real_raw_summary.json').read_text())['noisy_sha256']
+    digest=json.loads((OUT/'optical_sidd_hashes.json').read_text())['noisy_sha256']
     raw=load('Noisy',digest)
     with (OUT/'optical_camera_decisions.csv').open() as f:
         rows=list(csv.DictReader(f))

@@ -1,17 +1,28 @@
-# SWaD-PnP
+# When Can a White Pixel Be Ruled Out as an Optical Highlight?
 
-Current focus — [ten-page paper](submission/final/optical_limits.pdf), [high-contrast test and novelty review](phase4_final/OPTICAL_HIGH.md), [second detector study](phase4_final/OPTICAL_M45.md) and [Andor validation](phase4_final/OPTICAL_CCD.md). Earlier restoration work is preserved below.
+[Read the paper](submission/final/optical_limits.pdf) · [LaTeX source](submission/final/optical_limits.tex) · [Research status](RESEARCH_PROGRESS.md)
 
-Plug-and-play image restoration with a censored likelihood that models clipping and replacement at the same recorded endpoints.
+All commands run from the project root with Python 3.12. Use the local virtual environment or run `uv sync --frozen` to install the locked dependencies. The anonymous six-page manuscript uses the IEEEtran two-column journal class. Rebuild it with Tectonic from the manuscript directory. The first build may download the class and TeX Gyre Termes fonts.
 
-The fixed evaluation has 864 corrupted observations and 4,344 method scores. On four standard replacement conditions, SWaD-PnP gained 1.21 dB over matched HQS. The paired difference against tuned Cho on the masked blur panel was +0.12 dB, with a 95% interval of -0.57 to +0.95 dB.
+~~~powershell
+Set-Location submission/final
+tectonic optical_limits.tex
+~~~
 
-- [Review manuscript](submission/final/swad_pnp.pdf)
-- [Supplement](submission/final/supplement.pdf)
-- [Reproduction instructions](submission/final/README.md)
-- [Reproducibility ZIP](submission/final/SWaD-PnP-reproducibility.zip)
-- [Raw results](submission/final/expanded_raw.csv)
-- [Research progress](RESEARCH_PROGRESS.md)
-- [Submission readiness](submission/final/SUBMISSION_READINESS.md)
+## Reproducing the experiments
 
-This private repository holds an anonymous-review package. Obtain the datasets and frozen denoiser checkpoint from the sources listed in the reproduction instructions.
+The scripts use the existing data and phase4_final paths. Keep the manuscript inputs together. The data directory holds the local camera files and image sets, which are excluded from Git.
+
+1. For the controlled cases, use the 24 Kodak PNGs in data/Kodak24 and 68 CBSD68 PNGs in data/CBSD68/CBSD68/0. Run scripts/optical_intervals.py, scripts/optical_audit.py and scripts/optical_width.py in order. The shared Gaussian design and witness are in scripts/psf_patch_study.py.
+2. Follow the [SIDD-CC instructions](phase4_final/OPTICAL_CAMERA.md) for captured smartphone patches and the width enclosure.
+3. Follow the [Andor instructions](phase4_final/OPTICAL_CCD.md) for dark-frame labels and measured stellar profiles. The original archive and the extracted frames used in the paper are present locally.
+4. Follow the [M45 instructions](phase4_final/OPTICAL_M45.md) for Bayer saturation, stellar controls and cross-field checks.
+5. Follow the [high-contrast protocol and results](phase4_final/OPTICAL_HIGH.md) for the additional fields and mathematical checks.
+
+## Checking the saved results
+
+~~~powershell
+uv run --frozen python scripts/optical_ccd_check.py
+uv run --frozen python scripts/optical_m45_check.py
+uv run --frozen python scripts/optical_high_check.py
+~~~
