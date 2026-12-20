@@ -1,0 +1,42 @@
+[
+  {
+    "radius": 4,
+    "n": 2700,
+    "tracks": 25,
+    "envelope": 0,
+    "pair": 0,
+    "direction": 683,
+    "median": 1411,
+    "lacosmic": 39
+  },
+  {
+    "radius": 8,
+    "n": 4958,
+    "tracks": 25,
+    "envelope": 0,
+    "pair": 0,
+    "direction": 814,
+    "median": 2026,
+    "lacosmic": 39
+  },
+  {
+    "radius": 12,
+    "n": 5778,
+    "tracks": 25,
+    "envelope": 0,
+    "pair": 0,
+    "direction": 826,
+    "median": 2210,
+    "lacosmic": 39
+  },
+  {
+    "radius": 16,
+    "n": 5894,
+    "tracks": 25,
+    "envelope": 0,
+    "pair": 0,
+    "direction": 828,
+    "median": 2237,
+    "lacosmic": 39
+  }
+]

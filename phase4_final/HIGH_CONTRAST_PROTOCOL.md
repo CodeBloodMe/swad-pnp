@@ -1,0 +1,5 @@
+# High-contrast protocol (fixed before the new analysis)
+
+Use the previously unseen MILAN targets NGC7209, NGC7293 and NGC7640, first and middle FITS members per target. Freeze M45 calibration, phase thresholds, detector mask and 16-pixel border. Check device identity and Bayer orientation. Include only matching hardware for mask transfer. Also stratify existing Andor C084/C125 dark-confirmed positions as retrospective evidence.
+
+For sites with four finite axial caps split by L > 2 rho / 3. Keep missing axial caps separate. Compare the axial, 12 symmetric, all two-point, and full envelopes on identical patches. Count strict envelope improvements and changes in natural defect decisions separately. Include denominators. For a secondary stress test use all same-phase neighborhoods above the threshold on the new fields, excluding any within two phase steps of mapped persistent sites. Record native flags as unlabeled, and detection after a hypothetical center-only overwrite to the phase ceiling at originally unsaturated centers. Never count these as natural defects. Report results even if no gain occurs. Numerical log tolerance 1e-8.

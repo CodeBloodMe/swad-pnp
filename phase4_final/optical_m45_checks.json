@@ -1,0 +1,23 @@
+{
+  "persistent": {
+    "n": 8754,
+    "psf_cr": 1,
+    "tracks_or_sites": 1459
+  },
+  "stable_top": {
+    "n": 132,
+    "psf_cr": 0,
+    "tracks_or_sites": 22
+  },
+  "top": {
+    "n": 132,
+    "psf_cr": 0,
+    "tracks_or_sites": 23
+  },
+  "star": {
+    "n": 5894,
+    "psf_cr": 0,
+    "tracks_or_sites": 25
+  },
+  "star_tracks_flagged_by_lacosmic": 11
+}

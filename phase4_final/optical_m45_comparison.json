@@ -1,0 +1,103 @@
+{
+  "n_reference": 10758,
+  "thresholds": {
+    "critical": 1.1367783795357786,
+    "pair_precision": 1.1367783795357786,
+    "direction_ratio": 5.919858504609959,
+    "median_ratio": 11.797707112963547,
+    "gaussian_ratio": 2.418199865683571,
+    "laplace_ratio": 2.1950089273164206
+  },
+  "groups": {
+    "persistent": {
+      "n": 8754,
+      "certified": 8742,
+      "fixed": {
+        "envelope": 7390,
+        "pair": 7390,
+        "robust": 7069,
+        "narrow": 251,
+        "direction": 8754,
+        "median": 8754,
+        "lacosmic": 8743
+      },
+      "reference": {
+        "critical": 8533,
+        "pair_precision": 8533,
+        "direction_ratio": 5848,
+        "median_ratio": 449,
+        "gaussian_ratio": 8730,
+        "laplace_ratio": 8746
+      }
+    },
+    "stable_top": {
+      "n": 132,
+      "certified": 132,
+      "fixed": {
+        "envelope": 132,
+        "pair": 132,
+        "robust": 132,
+        "narrow": 121,
+        "direction": 132,
+        "median": 132,
+        "lacosmic": 131
+      },
+      "reference": {
+        "critical": 132,
+        "pair_precision": 132,
+        "direction_ratio": 132,
+        "median_ratio": 132,
+        "gaussian_ratio": 132,
+        "laplace_ratio": 132
+      }
+    },
+    "top": {
+      "n": 132,
+      "certified": 131,
+      "fixed": {
+        "envelope": 131,
+        "pair": 131,
+        "robust": 131,
+        "narrow": 120,
+        "direction": 132,
+        "median": 132,
+        "lacosmic": 130
+      },
+      "reference": {
+        "critical": 131,
+        "pair_precision": 131,
+        "direction_ratio": 131,
+        "median_ratio": 131,
+        "gaussian_ratio": 131,
+        "laplace_ratio": 131
+      }
+    },
+    "star": {
+      "n": 5894,
+      "certified": 0,
+      "fixed": {
+        "envelope": 0,
+        "pair": 0,
+        "robust": 0,
+        "narrow": 0,
+        "direction": 828,
+        "median": 2237,
+        "lacosmic": 39
+      },
+      "reference": {
+        "critical": 9,
+        "pair_precision": 9,
+        "direction_ratio": 6,
+        "median_ratio": 3,
+        "gaussian_ratio": 5,
+        "laplace_ratio": 7
+      }
+    }
+  },
+  "star_tracks": 25,
+  "stable_top_all_frames": 131,
+  "min_test_bright": 8272,
+  "unique_sites_above_5000_in_all_tests": 1459,
+  "max_star_precision": 1.4344626020293367,
+  "min_stable_precision": 2.476415212974438
+}

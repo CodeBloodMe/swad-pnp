@@ -1,0 +1,43 @@
+\section{Testing beyond the guaranteed pair regime}
+We fixed a contrast protocol before evaluating the first and middle
+exposures of each of three additional MILAN fields, NGC7209, NGC7293
+and NGC7640. They share the Stellina detector. We retained the M45 mask,
+width, error rule and plateau levels, rotating RGGB files to the
+reference orientation. All 1,459 mapped sites exceeded 5,000 codes
+in every frame. Only 11 of the 8,754 mapped observations had finite
+axial limits and $L>2\rho/3$. All methods flagged all 11.
+This is too small a sample for a general comparison.
+
+Outside a two-step same-phase margin around mapped sites we found
+44,939 such high-contrast neighborhoods. The full envelope strictly
+improved on all two-point bounds in only two. No native centers were
+flagged. These centers lack independent labels. In a separate
+counterfactual test we changed only the central code of 44,903
+unsaturated neighborhoods to its phase maximum. Every method flagged
+44,585. Another 726 neighborhoods lacked a finite axial cap. They are
+outside the theorem's assumptions and were analyzed separately.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{2}{c}{Andor high contrast, 8,097 readings}
+ & Stellina, 44,903\\
+Rule & Looser than full & Hot flags & Injected flags\\
+\midrule
+Axial unit pairs &2967&8000&44585\\
+12 symmetric pairs &2580&8006&44585\\
+All two-point supports &2408&8008&44585\\
+Full envelope &0&8017&44585\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Andor analysis stratifies previously observed dark-confirmed
+sites retrospectively. Its nine additional flags over all two-point
+supports occurred in C125. A strict change of bound seldom changes
+the decision. For the Andor readings, the interval $[B,A]$ resolved
+8,032 decisions without a full search. For Stellina overwrites it
+resolved 44,623. The uniform interval $[A-G,A]$ resolved 8,012 and
+44,586 respectively. These are counts of avoidable searches, not
+measured speedups. Contrast here includes sensor noise and other
+defects as well as scene structure. The lower endpoint analysis was
+developed after the main comparison.
