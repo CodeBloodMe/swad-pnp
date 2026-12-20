@@ -1,0 +1,242 @@
+[
+  {
+    "frame": 78,
+    "step": 1,
+    "group": "stable",
+    "n": 22,
+    "isolated": 22,
+    "envelope": 22,
+    "pair": 22,
+    "lacosmic": 21
+  },
+  {
+    "frame": 78,
+    "step": 1,
+    "group": "star",
+    "n": 1729,
+    "isolated": 269,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 0
+  },
+  {
+    "frame": 78,
+    "step": 2,
+    "group": "stable",
+    "n": 22,
+    "isolated": 22,
+    "envelope": 22,
+    "pair": 22,
+    "lacosmic": 21
+  },
+  {
+    "frame": 78,
+    "step": 2,
+    "group": "star",
+    "n": 1729,
+    "isolated": 6,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 3
+  },
+  {
+    "frame": 91,
+    "step": 1,
+    "group": "stable",
+    "n": 21,
+    "isolated": 21,
+    "envelope": 21,
+    "pair": 21,
+    "lacosmic": 21
+  },
+  {
+    "frame": 91,
+    "step": 1,
+    "group": "star",
+    "n": 1864,
+    "isolated": 256,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 0
+  },
+  {
+    "frame": 91,
+    "step": 2,
+    "group": "stable",
+    "n": 21,
+    "isolated": 21,
+    "envelope": 21,
+    "pair": 21,
+    "lacosmic": 21
+  },
+  {
+    "frame": 91,
+    "step": 2,
+    "group": "star",
+    "n": 1864,
+    "isolated": 4,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 0
+  },
+  {
+    "frame": 104,
+    "step": 1,
+    "group": "stable",
+    "n": 22,
+    "isolated": 22,
+    "envelope": 22,
+    "pair": 22,
+    "lacosmic": 22
+  },
+  {
+    "frame": 104,
+    "step": 1,
+    "group": "star",
+    "n": 1717,
+    "isolated": 245,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 0
+  },
+  {
+    "frame": 104,
+    "step": 2,
+    "group": "stable",
+    "n": 22,
+    "isolated": 22,
+    "envelope": 22,
+    "pair": 22,
+    "lacosmic": 22
+  },
+  {
+    "frame": 104,
+    "step": 2,
+    "group": "star",
+    "n": 1717,
+    "isolated": 4,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 1
+  },
+  {
+    "frame": 117,
+    "step": 1,
+    "group": "stable",
+    "n": 22,
+    "isolated": 22,
+    "envelope": 22,
+    "pair": 22,
+    "lacosmic": 22
+  },
+  {
+    "frame": 117,
+    "step": 1,
+    "group": "star",
+    "n": 532,
+    "isolated": 35,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 1
+  },
+  {
+    "frame": 117,
+    "step": 2,
+    "group": "stable",
+    "n": 22,
+    "isolated": 22,
+    "envelope": 22,
+    "pair": 22,
+    "lacosmic": 22
+  },
+  {
+    "frame": 117,
+    "step": 2,
+    "group": "star",
+    "n": 532,
+    "isolated": 12,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 8
+  },
+  {
+    "frame": 130,
+    "step": 1,
+    "group": "stable",
+    "n": 22,
+    "isolated": 22,
+    "envelope": 22,
+    "pair": 22,
+    "lacosmic": 22
+  },
+  {
+    "frame": 130,
+    "step": 1,
+    "group": "star",
+    "n": 52,
+    "isolated": 0,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 0
+  },
+  {
+    "frame": 130,
+    "step": 1,
+    "group": "other_hot",
+    "n": 1,
+    "isolated": 0,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 0
+  },
+  {
+    "frame": 130,
+    "step": 2,
+    "group": "stable",
+    "n": 22,
+    "isolated": 22,
+    "envelope": 22,
+    "pair": 22,
+    "lacosmic": 22
+  },
+  {
+    "frame": 130,
+    "step": 2,
+    "group": "star",
+    "n": 52,
+    "isolated": 3,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 0
+  },
+  {
+    "frame": 130,
+    "step": 2,
+    "group": "other_hot",
+    "n": 1,
+    "isolated": 0,
+    "envelope": 0,
+    "pair": 0,
+    "lacosmic": 0
+  },
+  {
+    "frame": 147,
+    "step": 1,
+    "group": "stable",
+    "n": 22,
+    "isolated": 22,
+    "envelope": 22,
+    "pair": 22,
+    "lacosmic": 22
+  },
+  {
+    "frame": 147,
+    "step": 2,
+    "group": "stable",
+    "n": 22,
+    "isolated": 22,
+    "envelope": 22,
+    "pair": 22,
+    "lacosmic": 22
+  }
+]

@@ -17,10 +17,10 @@ def matrix(width):
     return a / a[12, 40]
 
 
-def distance(y, left, right, omit=False):
+def distance(y, left, right, omit=False, saturated=None):
     keep = np.ones(25, bool)
     keep[12] = not omit
-    finite = keep & (y < 1)
+    finite = keep & ((y < 1) if saturated is None else ~saturated)
     rows = np.vstack([matrix(left)[finite], -matrix(right)[keep]])
     rhs = np.r_[y[finite], -y[keep]]
     result = linprog(np.r_[np.zeros(81), 1.],
@@ -99,3 +99,4 @@ def main():
 
 if __name__=='__main__':
     main()
+

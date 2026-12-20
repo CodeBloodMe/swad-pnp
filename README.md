@@ -1,6 +1,6 @@
 # SWaD-PnP
 
-Current investigation on this branch — [optical feasibility draft](submission/final/optical_limits.pdf) and [camera evidence](phase4_final/OPTICAL_CAMERA.md). Earlier restoration results follow.
+Current focus — [ten-page paper](submission/final/optical_limits.pdf), [high-contrast test and novelty review](phase4_final/OPTICAL_HIGH.md), [second detector study](phase4_final/OPTICAL_M45.md) and [Andor validation](phase4_final/OPTICAL_CCD.md). Earlier restoration work is preserved below.
 
 Plug-and-play image restoration with a censored likelihood that models clipping and replacement at the same recorded endpoints.
 
@@ -15,4 +15,3 @@ The fixed evaluation has 864 corrupted observations and 4,344 method scores. On 
 - [Submission readiness](submission/final/SUBMISSION_READINESS.md)
 
 This private repository holds an anonymous-review package. Obtain the datasets and frozen denoiser checkpoint from the sources listed in the reproduction instructions.
-

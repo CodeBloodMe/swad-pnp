@@ -21,7 +21,7 @@ over a width interval. On 247 overwrites injected into captured smartphone
 RAW data, one plausible-model sensitivity test excludes 59. Expanding
 the admissible family to include a narrower blur at a larger error budget
 admits all 247. The experiment shows how strongly local guarantees depend
-on externally justified optical constraints.
+on externally justified optical constraints. For continuous Gaussian mixtures we derive a sharp upper envelope from neighbor caps. On two real CCD exposures it flags 4049 and 3979 of 4054 persistent hot sites. On another sensor, the test flags 131 of 132 saturated readings at persistent defect sites and none of 5,894 saturated samples near tracked stars. We quantify the exact worst-case gap between axial and full bounds. Across three further fields, all two-point tests combined matched full-envelope decisions on 44,903 high-contrast simulated overwrites.
 \end{abstract}
 
 \section{Question and prior work}
@@ -134,6 +134,8 @@ Sampling, finite truncation and the local halo require a separate
 factorization check. The continuous argument alone cannot justify
 replacing our finite search by a single width.
 
+\input{optical_sharp.tex}
+\input{optical_pairs.tex}
 \section{Controlled and captured experiments}
 In the simulation, 24 Kodak images supplied development textures and
 68 CBSD68 images supplied evaluation textures. Both collections have
@@ -219,15 +221,8 @@ These are center errors pooled over selected sites. Neighboring patches
 can overlap and the capture instances contribute unevenly. The results
 do not estimate deployment prevalence or independent camera error rates.
 
-\section{Conclusion}
-The mathematical distinction between incompatible surroundings and a
-center-specific contradiction matters on captured RAW. A wider family of
-plausible explanations can eliminate every guaranteed rejection. A simple
-directional score also competes closely at equal observed highlight
-protection. The evidence favors an analysis of conditional detectability.
-Claims of superior natural-defect repair require independently labeled
-faults and measured optical uncertainty.
-
+\input{optical_andor.tex}
+\input{optical_m45.tex}
 \begin{thebibliography}{10}
 \bibitem{rhoads} J. Rhoads. \href{https://arxiv.org/abs/astro-ph/0002041}{Cosmic Ray Rejection by Linear Filtering of Single Images}. PASP, 2000.
 \bibitem{lap} P. van Dokkum. \href{https://arxiv.org/abs/astro-ph/0108003}{Cosmic-Ray Rejection by Laplacian Edge Detection}. PASP, 2001.
@@ -239,5 +234,14 @@ faults and measured optical uncertainty.
 \bibitem{scale} T. Lindeberg. \href{https://www.csc.kth.se/~tony/book-ch4.html}{Scale-Space Theory in Computer Vision}, ch. 4.
 \bibitem{sidd} A. Abdelhamed, S. Lin and M. Brown. \href{https://abdokamel.github.io/sidd/}{A High-Quality Denoising Dataset for Smartphone Cameras}. CVPR, 2018.
 \bibitem{siddcc} M. Mohammadi et al. \href{https://arxiv.org/abs/2607.11090}{Why Low-Light Cameras Go Color Blind: Removing Color Bias in Raw Denoising}. 2026 preprint.
+\bibitem{loghessian} N. Gozlan et al. \href{https://arxiv.org/abs/1907.10896}{Log-Hessian and Deviation Bounds for Markov Semi-Groups, and Regularization Effect in $L^1$}. 2019 preprint.
+\bibitem{violations} J. Matou\v{s}ek. \href{https://doi.org/10.1007/BF02570713}{On geometric optimization with few violated constraints}. Discrete Comput. Geom. 14, 365--384, 1995.
+\bibitem{andor} M. Craig. \href{https://doi.org/10.5281/zenodo.3245296}{Feder Observatory Andor Aspen CG16M observations}. Zenodo, 2019.
+\bibitem{guide} Astropy CCD Data Reduction Guide. \href{https://www.astropy.org/ccd-reduction-and-photometry-guide/notebooks/08-01-Identifying-hot-pixels.html}{Identifying hot pixels}.
+\bibitem{milan} O. Parisot et al. \href{https://www.sciencedirect.com/science/article/pii/S2352340923002524}{MILAN Sky Survey, a dataset of raw deep sky images captured during one year with a Stellina automated telescope}. Data in Brief 48, 109133, 2023. \href{https://doi.org/10.5281/zenodo.7399412}{November archive}.
+\bibitem{scrappy} Astro-SCRAPPY developers. \href{https://astroscrappy.readthedocs.io/en/latest/api/astroscrappy.detect_cosmics.html}{Cosmic ray detection implementation and parameters}.
+\bibitem{cct} K. Zhang, E. Crooks and A. Orlando. \href{https://arxiv.org/abs/1609.09015}{Compensated Convexity Methods for Approximations and Interpolations of Sampled Functions in Euclidean Spaces: Theoretical Foundations}. 2016 preprint, Eq.~(1.1).
+\bibitem{mirebeau} J.-M. Mirebeau. \href{https://arxiv.org/abs/1402.1561}{Adaptive, Anisotropic and Hierarchical Cones of Discrete Convex Functions}. 2014 preprint, Definition 1.3 and Theorem 1.4.
+\bibitem{midpoint} S. Moriguchi et al. \href{https://arxiv.org/abs/1708.04579}{Discrete Midpoint Convexity}. 2017 preprint.
 \end{thebibliography}
 \end{document}
