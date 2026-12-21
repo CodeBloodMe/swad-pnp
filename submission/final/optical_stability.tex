@@ -1,8 +1,11 @@
 \section{Stability of a missing-center ceiling}
 \label{sec:stability}
 The preceding exactness result leaves a conditioning question.
-Let $T_3,T_5$ be the preceding one-deletion tests, including the
-upper-only bound, restricted to the indicated square side lengths.
+Let $T_3,T_5$ denote intensity ceilings, each the result of
+allowing one lower-limit deletion in a square of the indicated
+side length, including its upper-only bound. Unlike $\tau$,
+these are intensities, not inverse width thresholds. If the
+rule abstains it returns no ceiling.
 Here we measure excess above the true center, not source location
 error. These objectives differ from stable measure recovery
 \cite{ebt,multi} and Fourier recovery of near-colliding sources
@@ -20,6 +23,8 @@ Assume there is a reference lift
 \]
 such that both endpoints at each neighbor are within $\delta$
 of $P(u)$. The reference need not lie in the intervals.
+The true lift must satisfy them. Thus $\delta$ includes model
+mismatch as well as measurement error.
 
 \begin{proposition}[Sharp rates for the fragment rule]
 \label{prop:rate}
@@ -28,11 +33,8 @@ For $0<\delta\le1$, uniformly over weights and separations,
  0\le T_3-1\le C_K\delta^{2/3},\qquad
  0\le T_5-1\le C'_K\delta .
 \]
-Both exponents are attained in order for $K\ge1$. The precision
-claim requires valid intervals before allowing one deletion.
-If one lower measurement is actually arbitrary, only protection
-against false exclusion is asserted, conditional on all other
-bounds being valid.
+Both exponents are attained in order for $K\ge1$. Here all intervals must be valid before deletion.
+Section~\ref{sec:faults} treats actual faults.
 \end{proposition}
 \begin{IEEEproof}
 Validity gives the lower bounds. Orient the slope difference as
@@ -171,18 +173,19 @@ but finite excess is then not guaranteed by this proposition.
 \subsection{From counts to simultaneous intervals}
 Assume independent shot and read contributions
 $Y\sim{\rm Pois}(\mu)+\mathcal N(0,R^2)$ in electrons, with
-rounding step $q$. For either sign and $0<z<3$ the centered
+rounding step $\Delta$. For either sign and $0<z<3$ the centered
 log moment generating function is bounded by
 $(\mu+R^2)z^2/[2(1-z/3)]$, by the exponential series.
 Chernoff's bound and a union bound over $N$ readings give
 simultaneous coverage at least $1-\alpha$ by inverting
 \[
- |y-\mu|\le\sqrt{2t(\mu+R^2)}+t/3+q/2,\quad
+ |y-\mu|\le\sqrt{2t(\mu+R^2)}+t/3+\Delta/2,\quad
  t=\log(2N/\alpha).
 \]
-At clipping retain only the inequality supported by the code.
+At an upper clip keep the lower bound on $\mu$, and at
+a lower clip keep the upper bound.
 For an additional ten-frame median bias estimate, allocate half
-the failure budget to each stage. Add $q/2+R\Phi^{-1}(1-p)$
+the failure budget to each stage. Add $\Delta/2+R\Phi^{-1}(1-p)$
 for bias error, where $\Pr\{{\rm Bin}(10,p)\ge5\}=\alpha/(4N)$,
 assuming independent Gaussian bias frames. These are simultaneous
 statements for the specified population. Selecting peaks after

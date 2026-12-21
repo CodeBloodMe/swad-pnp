@@ -1,4 +1,5 @@
-\subsection{Testing the stability predictions}
+\section{Testing the stability predictions}
+\subsection{Controlled measurements}
 We used $h=2^{-3},\ldots,2^{-13}$ in the sharpness family.
 Regressing log excess on log $\delta$ over the last six points
 gave slopes 0.667 and 1.001 for $T_3,T_5$. We disabled the
@@ -19,11 +20,13 @@ added Poisson and Gaussian noise ($R=7$ electrons), rounded
 to electrons and clipped to $[0,65535]$. With $N=25$ and
 $\alpha=0.05$, simultaneous coverage counts were 8,170, 8,157
 and 8,147 at 2,000, 20,000 and 70,000 electrons respectively.
+We reused the same underlying pairs at the three signal levels.
 Neither test rejected an optical center at either floor.
 All centers at the highest level clipped. Only 1,189 of those
 patches had both coverage and finite neighbor caps.
 
-\resulttable{Sensitivity at 80\% of aperture-adjusted width}{tab:sensor}
+\subsection{Rescoring the same camera panels}
+\resulttable{Flags at 80\% of aperture-adjusted width}{tab:sensor}
 \begin{tabular}{llrrrr}
 \toprule
 Scope & Rule & Hot & CR & Repeat & CR skips\\
@@ -34,13 +37,17 @@ Patch & Upper only &7921&2391&426&0\\
 &Fallback &7921&2393&436&0\\
 Frame & Upper only &3498&1733&397&0\\
 &$T_3$ &3498&1619&213&97\\
-&$T_5$ &3498&1436&199&298\\
+&$T_5$ &3498&1436&173&298\\
 &Fallback &3498&1733&409&0\\
 \bottomrule
 \end{tabular}
 \end{table}
-We rescored the same two Andor and 21 LCO exposures
-(Table~\ref{tab:sensor}). We used $\alpha=0.05$, with $N=25$
+Table~\ref{tab:sensor} uses the same two Andor and 21 LCO
+exposures and candidate lists as before. It changes the noise
+intervals and the width floor. Table~\ref{tab:lco} used five
+noise units at 80\% of the fitted width. Here the upper-only
+baseline uses a $5\times5$ window, and fallback reverts to it
+when $T_5$ abstains. We used $\alpha=0.05$, with $N=25$
 or the full frame area per exposure. Andor used 1.5 electrons
 per ADU, $R=22.5$ electrons and the ten-frame bias allowance.
 For LCO we used the header read noise and unit gain, with no
@@ -55,9 +62,13 @@ law is independently certified on these processed observations.
 Columns count flags among 8,108 dark-confirmed readings, 2,910
 labelled transient peaks and 22,914 repeated-source proxies.
 No rule flagged any of the 74 Andor stellar controls at the
-displayed settings. In the frame row $T_5$ tightened 31 transient
-ceilings relative to the upper-only rule but gained no detections
-and lost 297 through abstention. Across the four frame settings
+displayed settings. The patch setting is descriptive because peak selection
+uses the observed frame. In the frame setting $T_5$ tightened
+31 transient ceilings but gained no detections. Of 298 labelled
+abstentions, 297 were detections under the upper-only rule.
+Fallback recovered all 297 and flagged 12 additional repeated
+sources. Repeated-source flags are disagreements with a proxy,
+not confirmed optical errors. Across the four frame settings
 the fallback gained at most one labelled transient. The rate
 improvement on compatible scenes does not imply better decisions
 on clustered defects.

@@ -1,6 +1,19 @@
 # Current research status
 
-The [eleven-page paper](submission/final/optical_limits.pdf) studies which bright pixels are consistent with local optical measurements. **Revise as a theory paper.** The leading result is a sharp change in the stability of the one-deletion rule with window size. Priority remains open and general detector superiority is unsupported.
+The [14-page manuscript](submission/final/optical_limits.pdf) studies local optical upper bounds. **Revise as a theory paper.** The strongest candidate is the separation of two rules under three faulty lower measurements. Priority remains open.
+
+## Fault tolerance and independent camera checks
+
+- [Proofs](submission/final/optical_redundancy.tex) establish the single-site rate change from linear to a two-thirds power and the linear rate recovered by the paired rule. All upper limits must remain accurate for the precision claim.
+- [Evidence and priority review](phase4_final/OPTICAL_REDUNDANCY.md) include the [frozen protocol](phase4_final/REDUNDANCY_PROTOCOL.md), Hubble calibration split, four additional LCO sequences and separate exploratory paired comparison. All 448 held-out response stamps met the trained inequalities.
+- The paired rule flagged 2,093 of 2,212 labelled peaks, 137 more than the matched three-deletion rule and 87 fewer than caps alone. Repeated-source flags rose from 147 to 185. Two of four sequences required header fallback. No repeated source reached the header saturation threshold. Simple scores remain competitive.
+- The next independent test needs same-camera optical responses, bracketed close sources and dark-confirmed defects. Current proxies cannot establish superiority or physical fault attribution.
+
+## Manuscript consistency review
+
+- The [audit](phase4_final/MANUSCRIPT_AUDIT.md) identifies the corrected 173 repeat-source flags at the frame-wide 80% setting in Table VII, formerly Table IX. The 199 count belongs to the 100% setting.
+- The main argument treats the continuous Gaussian family. Appendix A keeps the finite-kernel model, synthetic textures and smartphone correction comparisons separate.
+- All [216 numerical table entries](phase4_final/optical_manuscript_check.json) match the saved measurements at printed precision. The original measurements were preserved. The mathematical priority and empirical limitations above remain open.
 
 ## Stability under measurement uncertainty
 

@@ -38,7 +38,7 @@ This analysis reuses the [Andor](OPTICAL_CCD.md) and [LCO](OPTICAL_EXTERNAL.md) 
 |---|---:|---:|---:|---:|---:|
 | Upper-only 5 by 5 | 3,498 | 1,733 | 397 | 71 | 0 |
 | One deletion 3 by 3 | 3,498 | 1,619 | 213 | 69 | 97 |
-| One deletion 5 by 5 | 3,498 | 1,436 | 199 | 69 | 298 |
+| One deletion 5 by 5 | 3,498 | 1,436 | 173 | 69 | 298 |
 | Upper fallback | 3,498 | 1,733 | 409 | 71 | 0 |
 
 All four methods flagged all four clipped Andor defect readings and none of the 74 Andor star controls at this setting. The 5 by 5 rule tightened 31 labelled LCO ceilings but gained no labelled detection. Of 298 labelled abstentions, 297 were positive under upper limits alone. Fallback recovered them with 12 more repeat flags. Across all four frame-wide width choices it gained at most one labelled detection. On the less conservative patch budget at the 80% floor, fallback gained two labelled peaks and ten repeat flags. There is no basis for claiming superior detection. A labelled transient can occur at multiple pixels and a repeat-source flag need not be an error. There are 23 exposures, with multiple observations per camera and field.
@@ -55,6 +55,5 @@ uv run --frozen python scripts/optical_stability_check.py
 
 The last command uses the saved tables and Python standard library only. It checks exposure counts, paired changes, skips and slopes, and rebuilds the grouped table. The camera script uses the raw Andor frames and the downloaded LCO FITS products. No camera data are distributed here.
 
-## Next falsification
-
-Test whether linear precision survives a single truly erroneous lower neighbor, with the faulty location unknown. Separate robust protection from accuracy conditional on correct bounds. Compare with the four-corner moment relaxation under identical deletion assumptions. For a new camera study measure the optical width and pixel response separately from the test fields, use bracketed close pairs and dark frames, and estimate frame-level optical rejections before deployment claims.
+## Follow-up
+The [opposite-pair study](OPTICAL_REDUNDANCY.md) resolves the lower-fault precision question and tests companion-frame width estimation. Same-camera response measurements with bracketed close pairs and dark-confirmed defects remain open.

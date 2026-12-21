@@ -1,9 +1,12 @@
 \section{A sharp one-sided test with unreliable neighbors}
-The finite halo is a modeling choice. Consider instead a nonnegative
+Consider a nonnegative
 mixture of untruncated Gaussian spots in the plane with arbitrary
 centers and covariance matrices $\Sigma\succeq s^2 I$, $s>0$.
 Assume finite intensities at the stencil. This family also includes
-integration over identical translated pixel apertures by mixing shifts.
+integration over identical translated nonnegative pixel apertures
+by mixing shifts. Our competing class allows arbitrary spot mixtures.
+A known nonzero aperture restricts that class, so an extremizer
+need not be realizable through that particular aperture.
 Here $s$ is a lower bound on the narrowest standard deviation, not the
 mean width. Retain only positive finite neighbor caps $U_i$ at offsets
 $p_i$ from the origin. Saturated neighbors supply no cap. Positive
@@ -46,7 +49,10 @@ dimensions. Any deletion improving the bound must hit this particular
 support, since otherwise its certificate survives. Thus recursively
 branching only on that support suffices, with at most $3^k$ leaves.
 For $k=1$ the $5\times5$ implementation enumerates 380 basic supports
-and re-evaluates at most three deletions. For the cross alone the
+and re-evaluates at most three deletions. Of these, 20 are two-point supports. Twelve are symmetric pairs
+$\{p,-p\}$. Eight pair an inner offset with the opposite offset
+at twice the distance. The other 360 are triangles.
+For the cross alone the
 zero-deletion bound is $\exp(1/(2s^2))$ times the smaller geometric
 mean across the two opposite pairs. A triangle can strictly improve on
 every pair. Give offsets $(1,0),(0,1),(-1,-1)$ adjusted caps $b_i=0$

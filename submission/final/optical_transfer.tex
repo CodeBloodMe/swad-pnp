@@ -1,0 +1,109 @@
+\section{Independent optical and exposure checks}
+\subsection{A response library without a Gaussian fit}
+One can check the actual inequalities instead of fitting a
+width. For a finite collection of positive $5\times5$ stamps,
+lift each stamp at $\rho$ and check every upper-only support
+inequality at the true center. Also require positive
+semidefiniteness of the exact moment matrices indexed by
+$p,-p,r$ for the fragment rule and $p,-p,r,-r$ for the paired
+rule. Entry $(u,v)$ equals $M((u+v)/2)$.
+
+\begin{proposition}[Transfer from a response library]
+These checks are monotone in $\rho$ and, at a common passing
+value, hold for all nonzero nonnegative combinations of the
+checked stamps. The associated rules protect the center of
+every such combination under valid caps and at most $k$ faulty
+lower limits with budget $k$.
+\end{proposition}
+\begin{IEEEproof}
+For an increase $\eta$ in precision the upper support products
+increase. Each diagonally normalized moment matrix is multiplied
+entrywise by the positive semidefinite Gaussian kernel
+$\exp(-\eta\|u-v\|^2/4)$. Apply the Schur product theorem.
+Before normalization the matrices add linearly. For each support
+the weighted geometric mean is concave and homogeneous, hence
+superadditive. Thus all tests hold for the sum. Enlarge the
+endpoints outward and delete the affected groups.
+\end{IEEEproof}
+
+We used the empirical Hubble WFC3/UVIS F606W library~\cite{hst}.
+At each of 56 positions we extracted native-spacing core stamps
+at all 16 quarter-pixel phases with indices $-2,-1,0,1$ on each
+axis. All 896 were positive. We normalized by the central value
+and split the $7\times8$ grid by checkerboard parity, with
+448 stamps per half. For each test family we took the maximum
+required precision on even positions plus $10^{-9}$.
+
+The equivalent width $(2\rho)^{-1/2}$ was 0.67130 pixels for
+380 upper supports alone and 0.66828 after adding 104 ordered
+three-vector tests. The upper calibration alone led $T_{5,2}$
+to flag one calibration stamp. Adding four-vector matrices in
+a subsequent check gave 0.66688. Two calibration stamps had
+failed this stronger matrix requirement at 0.66828, although
+$B_3$ flagged neither. All 448 odd-position stamps passed each
+family at its respective setting. We tested 2,000 positive sums
+for the three-vector calibration. The positions share library
+construction. This checks the sampled responses only, without
+certifying other phases, wings or another telescope's blur.
+
+\subsection{Transfer to four additional one-metre cameras}
+We froze a separate protocol for the first masked test sequence
+by filename at each 1~m LCO site~\cite{lco}. The paired test
+was added after this protocol and is exploratory. The first of
+each three aligned frames supplied the width estimate. We scored
+only the other two, with the original peak, mask, cutoff and
+five-noise-unit definitions of Section~\ref{sec:lco}.
+Temporal masks and repeated-source checks share the calibration
+exposure. Their labels are proxies.
+
+On each first frame we fit circular pixel-integrated Gaussians
+plus constant background to at most 300 bright peaks in
+$13\times13$ patches. The width reference was the fifth percentile
+among fits with RMS below 4\% of peak excess and width between
+0.5 and 6 pixels. CPT and LSC supplied 249 and 177 accepted fits.
+COJ and ELP supplied only one and seven, below the minimum of
+ten. We used their first-frame header widths as planned.
+The primary floor was 80\% of each reference. None is a certified
+minimum. Among 51,019 selected peaks there were 2,212 CR labels,
+7,934 unmarked peaks and 30,149 repeated-source proxies.
+No repeated proxy reached header saturation.
+
+\resulttable{Eight evaluation frames from four 1~m cameras}{tab:transfer}
+\begin{tabular}{lrrrr}
+\toprule
+Rule & Labelled & Unmarked & Repeated & Skipped\\
+\midrule
+Upper only &2180&1&292&0\\
+$T_{5,1}$ &1428&1&65&752\\
+$T_{5,2}$ &1725&1&107&455\\
+$T_{5,3}$ &1956&1&147&224\\
+$B_3$ &2093&1&185&87\\
+$T_{5,2}$ fallback &2180&1&293&0\\
+Axial mean &2161&5&510&0\\
+Neighbor median &2209&5&1912&0\\
+L.A.Cosmic &2199&218&207&0\\
+\bottomrule
+\multicolumn{5}{l}{Skipped counts abstentions among labelled peaks.}
+\end{tabular}
+\end{table}
+In Table~\ref{tab:transfer}, increasing the allowance from one to
+two reduced labelled abstentions by 297 and added 42 warnings
+at repeated sources. Neither rule added a labelled detection
+over upper limits alone. The exploratory paired rule gained
+137 labelled detections over $T_{5,3}$, losing none, with gains
+in all eight frames. Repeated-source warnings increased by 38.
+It still flagged 87 fewer labelled peaks than upper limits alone.
+The paired and single-site rules group contradictions differently.
+The gain cannot be attributed to the precision exponent.
+At fractions 0.6 and 1.0, $T_{5,2}$ flagged 1,811 and 1,619
+labelled peaks, respectively.
+
+For an inspection budget we sorted by center lower limit
+divided by ceiling, with abstentions last and ties in pixel
+order. At 100 inspections per exposure, upper limits alone
+returned 599 labelled peaks. The three fragment budgets returned
+664, 667 and 655. Dividing instead by the mean of the four axial
+caps or the median of all 24 caps returned 670 and 669.
+The simple scores remain competitive. With only four sequences,
+closely spaced counts are descriptive. These frames measure
+transient detection, not the two-spot precision exponent.

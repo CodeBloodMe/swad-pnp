@@ -1,6 +1,7 @@
 \section{What is lost by discarding lower limits?}
 \label{sec:moment}
-An upper limit survives a positive bright defect. A lower limit
+A valid upper limit remains conservative when a positive
+defect only raises the measured intensity. A lower limit
 can fail at exactly the same site. We now quantify the price of
 ignoring every lower limit in the continuous model. This comparison
 uses the full one-sided optimum, including triangles.
@@ -162,8 +163,9 @@ bounds 1.020 and 0.937, respectively (Fig.~\ref{fig:lower}).
 The latter value also holds for the full test after one lower deletion.
 
 \subsection{Combining overlapping tests}
-We enumerate 104 ordered choices with integer midpoints in the
-stencil. We use only choices with finite endpoint caps. An infinite
+We enumerate 104 ordered choices of linearly independent
+$p,r$ with integer midpoints in the $5\times5$ stencil. Eight
+of these choices fit within the inner $3\times3$ window. We use only choices with finite endpoint caps. An infinite
 $E$ gives no gain. Group tests by the site providing $D$. For each
 site take the minimum of its bounds and the full upper-only bound.
 If one lower site can be wrong, take the second smallest of these
@@ -171,8 +173,11 @@ site minima. This follows by maximizing the remaining minimum over
 one deletion. Counting tests instead of sites could count one faulty
 reading many times. A group with $x>1$ in any test must be discarded.
 If exactly one group is contradictory it consumes the deletion.
-More contradictions than allowed cause abstention. These rules give
-necessary bounds for the whole patch. The two-spot attainment proof
+More contradictions than allowed cause abstention. Each surviving bound is necessary for
+the whole patch. Passing all these tests does not establish
+joint feasibility. Conversely, failure of a center test excludes
+the model but cannot isolate a fault if the neighborhood is
+itself inconsistent in a way these checks miss. The two-spot attainment proof
 applies to a single five-neighbor problem. It does not give a joint
 witness for all overlapping constraints.
 

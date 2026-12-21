@@ -1,6 +1,8 @@
-\subsection{External test on bright transients}
-We froze a transfer test on the Las Cumbres Observatory (LCO)
-test set~\cite{lco}. For each site and telescope class (0.4 or 2~m),
+\section{Transfer to bright transients}
+\label{sec:lco}
+\subsection{Original peak comparison}
+We selected fields and thresholds before scoring the Las Cumbres
+Observatory (LCO) test set~\cite{lco}. For each site and telescope class (0.4 or 2~m),
 we took the alphabetically first masked sequence. The seven sequences
 contain 21 calibrated, aligned exposures at five sites. These test
 transient particle events. The temporal labels exclude astronomical
@@ -16,15 +18,15 @@ We capped readings at the lesser of linearity and saturation
 thresholds and removed their upper limits there.
 We set $s$ to 0.8 times the header FWHM in pixels divided by
 2.35482. Neither width nor error allowance is a coverage guarantee.
-The default Astro-SCRAPPY comparator used unit gain, the same
+We ran Astro-SCRAPPY at its default thresholds with unit gain, the same
 read noise and the same cutoff.
 
-Of 64,992 candidate peaks, 2,910 had cosmic-ray labels with
+Of 64,992 candidate peaks, 2,910 had cosmic-ray (CR) labels with
 zero ignore mask, and 25,626 were unmarked with zero ignore mask.
 We separately counted 22,914 source-mask peaks with a value above
 the selection threshold within one pixel in both other frames.
-Only three reached header saturation. These repeated sources are
-proxies. Unmarked peaks may include genuine unlabelled events.
+Only three reached header saturation. The remaining 13,542 peaks were outside the three reported groups.
+These repeated sources are proxies. Unmarked peaks may include genuine unlabelled events.
 
 \resulttable{LCO peak flags at the frozen settings}{tab:lco}
 \begin{tabular}{lrrrr}
@@ -34,7 +36,7 @@ Rule & Labelled & Unmarked & Repeated & Skipped\\
 Two-point &2139&107&421&0\\
 Upper only &2153&107&421&0\\
 All lower sites &1215&105&176&984\\
-One deletion &1701&105&186&452\\
+One lower deletion &1701&105&186&452\\
 Upper fallback &2153&107&428&0\\
 L.A.Cosmic &2700&19555&696&0\\
 \bottomrule

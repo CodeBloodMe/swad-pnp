@@ -1,8 +1,9 @@
 \section{Saturated stars and fixed defects on a second detector}
 We use unmodified MILAN Sky Survey exposures from a Stellina telescope
 with a Sony IMX178 sensor~\cite{milan}. Six M45 frames define reference
-positions. Six other M45 frames are used for evaluation. Detection uses
-one frame at a time, with calibration fixed from the reference set.
+positions. Six other M45 frames are used for evaluation. The width and
+comparison thresholds come from the reference frames. The noise
+allowance is re-estimated separately on each test frame and phase.
 The split is exploratory. We inspected frame statistics during development.
 
 \topic{Independent checks of detector coordinates.}
@@ -35,8 +36,13 @@ near tracked stars, without independent full-well measurements.
 \topic{Operating points.}
 We process each Bayer phase separately. On the first reference image,
 125 accepted elliptical Gaussian fits give a fifth percentile minor
-width of 0.569 same-phase spacings. Each error allowance is five times
-the phase median absolute deviation scaled by 1.4826. These empirical
+width of 0.569 same-phase spacings. For each frame, the error allowance is five times
+the phase median absolute deviation scaled by 1.4826. The center
+lower edge is the observed code minus this allowance. Finite
+neighbor caps add it to the code. The directional comparison
+takes the minimum of the larger cap in each of four opposite
+pairs in the inner ring. The median comparison uses the median
+of all 24 caps. Both flag if the center lower edge is larger. These empirical
 choices do not establish a physical guarantee. For L.A.Cosmic~\cite{lap}
 we use Astro-SCRAPPY 1.3.0~\cite{scrappy} with nominal unit gain,
 four iterations, phase noise and saturation settings. The PSF mode
@@ -50,15 +56,15 @@ identification and persistent defect detection have distinct targets.
 Method & /8754 & /132 & /5894\\
 \midrule
 Optical envelope &7390&132&0\\
-Opposite pairs &7390&132&0\\
-One unreliable cap &7069&132&0\\
+12 symmetric pairs &7390&132&0\\
+One upper deletion &7069&132&0\\
 Width reduced by 25\% &251&121&0\\
 Directional comparison &8754&132&828\\
 Median comparison &8754&132&2237\\
 L.A.Cosmic, median &8743&131&39\\
 L.A.Cosmic, PSF &1&0&0\\
 \midrule
-Calibrated $T$ &8533&132&9\\
+Calibrated $\tau$ &8533&132&9\\
 Calibrated Gaussian ratio &8730&132&5\\
 Calibrated axial ratio &8746&132&7\\
 \bottomrule
@@ -66,13 +72,16 @@ Calibrated axial ratio &8746&132&7\\
 \end{table}
 Table~\ref{tab:stars} reports flags. The stable subset uses the 22 reference-selected
 sites, including one test reading below the plateau. Restricting
-instead to \emph{all} plateau readings at persistent sites changes
-membership by one observation. The envelope then flags 131 of 132
+instead to \emph{all} plateau readings at persistent sites exchanges
+one sample for another. Of the 132 reference-selected readings,
+131 belong to both groups. The test-plateau group spans 23 sites. The envelope then flags 131 of 132
 and median L.A.Cosmic flags 130. The last three rows threshold each
 score at its maximum on 10,758 reference stellar samples. The ratios
-divide the center lower edge by a weighted or axial mean of observed
-neighbors plus the allowance. These baselines retain finite clipped
-values. The calibrated axial ratio outperforms calibrated $T$ on both
+divide the center lower edge by the Gaussian-weighted mean of 24
+neighbor codes or the arithmetic mean of the four axial codes,
+plus the allowance. Gaussian weights are proportional to
+$\exp(-\rho\|p_i\|^2)$. These baselines retain finite clipped
+values. The calibrated axial ratio outperforms calibrated $\tau$ on both
 counts. The PSF variant almost never fires at this sampling and setting.
 
 \topic{Why the tie matters.}
@@ -84,25 +93,3 @@ L.A.Cosmic flags across 11 tracks. Even among 29 stellar samples with
 no immediate same-phase saturated neighbor, the envelope flags zero
 and median L.A.Cosmic flags 12. These are correlated measurements of
 one field. Pixel counts cannot be interpreted as independent replications.
-
-\input{optical_high.tex}
-\input{optical_validation.tex}
-\input{optical_lco.tex}
-\input{optical_stability_results.tex}
-\balance
-\section{Conclusion}
-The information retained from neighboring pixels determines which
-bright centers can be ruled out. With upper limits alone the
-extremizer is one Gaussian spot. Adding one lower limit on a
-five-neighbor configuration admits an exact two-spot extremizer.
-For two spots at the width floor we quantify the exact worst-case
-loss as a function of window radius, blur and central intensity.
-The inner eight neighbors suffice for the exact ceiling with one
-lower deletion. Under interval perturbations the larger window
-admits a uniformly bounded secant and improves the worst-case
-rate for the one-deletion rule. Aperture averaging and blur
-uncertainty can still dominate the excess. In real frames the extra
-decisions were rare and sensitive to calibration. The practical
-evidence favors simple rules for fixed inspection budgets. The
-open question is how to obtain reliable lower limits in clustered
-defects without relying on a pre-existing defect map.

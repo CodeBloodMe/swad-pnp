@@ -3,11 +3,11 @@ For $k=0$ write $\rho=1/(2s^2)$, and let $\mathcal B$ be the basic
 barycentric combinations using finite caps. For a positive center lower
 limit $q$ define the critical precision
 \[
- T=\max\left(0,\ \max_{\lambda\in\mathcal B}
+ \tau=\max\left(0,\ \max_{\lambda\in\mathcal B}
  \frac{\log q-\sum_i\lambda_i\log U_i}{\sum_i\lambda_i\|p_i\|^2}\right)
 \]
 with empty inner maximum $-\infty$. By rearranging the envelope,
-exclusion holds exactly for $T>\rho$. A known optical sample therefore
+exclusion holds exactly for $\tau>\rho$. A known optical sample therefore
 gives a \emph{lower} bound on admissible precision. Even many such
 one-sided examples cannot certify an upper bound on precision without
 another assumption. Taking their maximum is an empirical operating
@@ -45,7 +45,7 @@ $\rho(R-1)\ge\rho/3$ pays for this saving. For $p<1/2$ use
 $\rho(R-1)\ge\rho(1-p)$. Thus no combination beats $P+\rho$.
 For sharpness assign $b_i=0$ to $(1,0),(0,1),(-1,-1)$ and $L$
 elsewhere. Their equal-weight cost is $4\rho/3$. The best axial
-cost is $\rho+L/2$, and every other opposite pair costs at least
+cost is $\rho+L/2$, and every other two-point support costs at least
 $2\rho$. For $L>2\rho/3$ all pairs lose.
 \end{IEEEproof}
 This is a sufficient test of equality for each patch, with a sharp
@@ -142,10 +142,10 @@ as above, the minimum possible $H(J)$ over all remaining caps is
 \end{proposition}
 \begin{IEEEproof}
 Monotonicity places every nonaxial cap at $m$. Write the affine
-minorant in normalized coordinates as $\rho+z+v^\top p$. The
+minorant in normalized coordinates as $\rho+z+\xi^\top p$. The
 axial constraints require $z\le P$ and then allow minimum absolute
 slope $(z-c_j)_+$ independently on each axis. The four diagonal
-constraints require $z+|v_1|+|v_2|\le\rho$. No other point limits
+constraints require $z+|\xi_1|+|\xi_2|\le\rho$. No other point limits
 the optimum. Indeed $z=0$ with zero slope is feasible, and for
 $z\ge0$ any point with maximum coordinate magnitude two has affine
 value at most $\rho+z+2(\rho-z)\le3\rho$, below its quadratic

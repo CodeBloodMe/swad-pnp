@@ -2,12 +2,13 @@
 \subsection{Inspection budgets across entire frames}
 The earlier controls sample bright peaks and background. To measure
 the burden of inspecting an image, we evaluated all 70,387,712
-interior readings across two Andor and six M45 frames. We joined the
-masks only after scoring. For a nonpositive center lower limit, or
+interior readings across two Andor and six M45 frames. We used the reference
+masks for evaluation after candidate scoring. The earlier
+selection of calibration profiles did use defect masks. For a nonpositive center lower limit, or
 one no greater than the smallest neighboring cap, no positive
 precision score is possible. This screen left 61,003 and 57,543
 candidates, respectively. For equal budgets we ranked by critical
-precision $T$ using the indicated supports, or by the ratio of the
+precision $\tau$ using the indicated supports, or by the ratio of the
 center lower limit to the median or axial mean of the caps.
 Only positive precision or ratios above one qualify. Ties use
 detector index. The reference-sized budget is retrospective.
@@ -28,11 +29,14 @@ Axial mean ratio &1991&7558&5998&8154\\
 \end{tabular}
 \end{table}
 Table~\ref{tab:budget} shows that more constraints do not imply a
-better ranking. At the original fixed thresholds, the Andor envelope
+better ranking. The ranking uses unbounded caps at clipped neighbors, unlike
+the calibrated code ratios in Table~\ref{tab:stars}.
+At the original fixed thresholds, the Andor envelope
 raised 11,254 alerts, including 8,028 dark-confirmed readings.
 Relative to all two-point supports, it added nine confirmed readings
 and 82 outside the reference mask. All 82 had both dark medians
-above 120 ADU. At least one group was at or below 240 ADU for each site. Their median smaller dark signal was
+above 120 ADU. At least one of the two median signals
+was at or below 240 ADU at each site. Their median smaller dark signal was
 191.25 ADU. Counting them as optical false alarms would be unjustified.
 In M45, 7,390 of 7,795 alerts matched the persistence mask.
 
@@ -50,7 +54,10 @@ widths uniform on $[s,1.15s]$, and the first source contributes a
 uniform fraction between 0.1 and 0.9 at the origin. We set the
 central level uniformly in $[0.55,0.999]$ before a forced white
 write or in $[1.02,1.25]$ for optical controls. We added bounded
-uniform noise and rounded to 12 bits. The same scenes and noise
+uniform noise to neighbors and rounded to 12 bits. In both
+classes the center was set to the white code. No noisy center
+was sampled, so an overwrite denotes an assigned code even
+if noise could also have produced white. The same scenes and noise
 directions recur across noise levels. We allowed half a bin in
 addition to the noise bound.
 
@@ -65,7 +72,8 @@ Noise bound & Upper only & All lower sites & One deletion\\
 \bottomrule
 \end{tabular}
 \end{table}
-The gain declines with noise (Table~\ref{tab:lower}). No test
+Here and below, the one-deletion rule drops one \emph{lower}
+limit on a $5\times5$ window. The gain declines with noise (Table~\ref{tab:lower}). No test
 rejected an optical control. In a separate stress test with three
 spots we forced one random inner-ring site to white. Of 24,000
 trials, 12,532 changed a code. Trusting all lower limits yielded

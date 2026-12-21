@@ -5,7 +5,7 @@ and NGC7640. They share the Stellina detector. We retained the M45 mask,
 width, error rule and plateau levels, rotating RGGB files to the
 reference orientation. All 1,459 mapped sites exceeded 5,000 codes
 in every frame. Only 11 of the 8,754 mapped observations had finite
-axial limits and $L>2\rho/3$. All methods flagged all 11.
+axial limits and $L>2\rho/3$. All four upper-only rules in Table~\ref{tab:high} flagged all 11.
 This is too small a sample for a general comparison.
 
 Outside a two-step same-phase margin around mapped sites we found
@@ -13,7 +13,7 @@ Outside a two-step same-phase margin around mapped sites we found
 improved on all two-point bounds in only two. No native centers were
 flagged. These centers lack independent labels. In a separate
 counterfactual test we changed only the central code of 44,903
-unsaturated neighborhoods to its phase maximum. Every method flagged
+unsaturated neighborhoods to its phase maximum. Each of the four upper-only rules flagged
 44,585. Another 726 neighborhoods lacked a finite axial cap. They are
 outside the theorem's assumptions and were analyzed separately.
 
@@ -22,7 +22,7 @@ outside the theorem's assumptions and were analyzed separately.
 \toprule
  & \multicolumn{2}{c}{Andor (8,097)}
  & Stellina\\
-Rule & Looser bound & Flagged & Flagged\\
+Rule & Looser & Flags & Flags\\
 \midrule
 Axial unit pairs &2967&8000&44585\\
 12 symmetric pairs &2580&8006&44585\\
@@ -32,8 +32,12 @@ Full envelope &0&8017&44585\\
 \end{tabular}
 \end{table}
 The Andor analysis in Table~\ref{tab:high} stratifies previously observed dark-confirmed
-sites retrospectively. Its nine additional flags over all two-point
-supports occurred in C125. A strict change of bound seldom changes
+sites retrospectively. Of 8,108 Andor readings, seven were
+in the guaranteed regime and four lacked a finite axial cap.
+The remaining 8,097 form the table's high-contrast subset.
+The first numerical column counts bounds above the full
+envelope. The nine extra flags over all two-point supports
+are the same C125 readings counted earlier. A strict change of bound seldom changes
 the decision. For the Andor readings, the interval $[B,A]$ resolved
 8,032 decisions without a full search. For Stellina overwrites it
 resolved 44,623. The uniform interval $[A-G,A]$ resolved 8,012 and
