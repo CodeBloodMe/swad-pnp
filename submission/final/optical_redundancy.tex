@@ -216,10 +216,10 @@ excess goes to zero as the reliable endpoint error tends to zero.
 \label{prop:boundary}
 Under the same reference and cap conditions with $K\ge1$,
 \[
- 0\le B_4-1\le C_K\delta^{2/3}.
+ \sup (B_4-1)=\Theta_K(\delta^{2/3})\quad(\delta\downarrow0).
 \]
 For $B_5$ the excess can stay strictly positive even at
-$\delta=0$. The exponent for $B_4$ is an upper estimate only.
+$\delta=0$.
 \end{proposition}
 \begin{IEEEproof}
 Write $g=\min_{u\ne0}|u^\top\Delta v|$ over the 24 neighbors.
@@ -246,7 +246,51 @@ endpoint is $L(d)$. Thus its excess is at most
 $O_K(\delta/g)$, as required. The argument at zero error uses
 the same split at $g=0$.
 
-For failure take $M=P=\cosh((u_1+3u_2)/4)$.
+
+\topic{Matching lower bound.}
+Set $M=P=\cosh(tu_1+u_2)$, $\delta=t^3$, $t\downarrow0$,
+and take $H,L=M\pm\delta$. Replace the lower limits at
+$(-1,-2),(0,-2),(1,-2)$ by zero. Consider deleting the four
+groups represented by $(-1,1),(0,1),(1,1),(2,1)$.
+We show that $1+c t^2$ passes every remaining test for some
+fixed $c>0$. The upper-only ceiling is $\cosh t+\delta$.
+For a pair of same-sign projections on $(t,1)$, orient both
+positively. As in the midpoint count below, only the three
+height-two groups can remain, and $p_2=r_2=2$.
+
+Write $(a,b,c',d')$ for a nonnegative unit vector, let
+$P_0=p^\top(t,1)/2$, $R_0=r^\top(t,1)/2$, and put
+\[
+\begin{aligned}
+ E&=(a-b)\cosh P_0-(c'-d')\cosh R_0,\\
+ F&=(a+b)\sinh P_0-(c'+d')\sinh R_0,\\
+ D_0&=2(ab+c'd').
+\end{aligned}
+\]
+At exact endpoints and center one the quadratic form equals
+$E^2+F^2$. All endpoint relaxations increase it on the
+orthant, including at least $t^3$ from the diagonal. Raising
+the trial center by $x$ subtracts $xD_0$, with $D_0\le1$.
+For opposite-sign projections, $|F|\ge t/2$ because every
+nonzero projection has magnitude at least $t$ for small $t$.
+This gives the required margin in those groups.
+
+In the height-two groups, suppressing $L(-d)$ adds at least
+$2bd'$ relative to exact data. Write
+$J=E^2+F^2+2bd'$. Both arguments are $1+O(t)$.
+Replacing them by one in $E,F$ costs $O(t)$ uniformly on
+the unit sphere. Dividing by $\cosh 1,\sinh 1$ and subtracting
+therefore gives $|b-d'|\le C(t+\sqrt J)$.
+Since $(b+d')^2=(b-d')^2+4bd'$, we get
+$D_0\le 2(b+d')\le C'(t+\sqrt J)$. Consequently
+$t^2D_0\le C''(t^3+J)$ by $2t^2\sqrt J\le t^4+J$.
+Taking $x$ a sufficiently small fixed multiple of $t^2$
+works simultaneously for every remaining matrix. The supremum
+over at most four faults includes this three-fault example.
+An additional zero lower limit in a deleted group gives
+exactly four faults without affecting the construction.
+
+\topic{Failure at budget five.} Take $M=P=\cosh((u_1+3u_2)/4)$.
 No neighbor has zero projection on $(1,3)$. If both projections
 have the same sign, negate both offsets to make them positive.
 Then $p_2,r_2\ge0$, and the midpoint cannot have second
@@ -276,18 +320,23 @@ ceiling cannot remove the gap.
 \end{IEEEproof}
 
 \topic{Scope of formal verification.}
-The accompanying Lean~4 development checks the seven constructions
-in each sector using its two boundary rays, disjointness,
-the midpoint restriction above, and survival under three and
-four faults. It proves protection given exact optical square
-inequalities. Given the normalized square identity, coefficient
-bounds and sign conditions, it proves cancellation and the
-$12W\delta$ upper estimate for every accepted center through
-three faults. The optical identities, passage to a supremum,
-sharpness and the analytic four- and five-fault arguments are
-paper proofs. The code does not certify floating-point arithmetic.
+The Lean~4 supplement uses mathlib to prove the linear
+estimate for the paired ceiling through three deletions on the
+punctured square. It treats normalized finite convex mixtures of
+exponentials and their pointwise limits, in oriented coordinates.
+It verifies the real square identity, cancellation, coefficient
+bounds, protection, the supremum estimate and an example attaining
+linear order. It also checks the finite survival argument at
+budget four and the midpoint restriction for the five-budget
+example. The analytic four- and five-budget results are written
+proofs. The implementation's eigenvalue tolerance and its handling
+of infinite caps are outside the formal model.
 
-We checked the signed endpoint identity on 15,008 squares across
+On the four-budget sharpness family, bisection at
+$t=2^{-3},\ldots,2^{-10}$ gave log slopes of 1.000 and
+0.670 at budgets three and four over the five smallest errors.
+At the smallest error the four-budget excess was
+$0.50098\,t^2$. We checked the signed endpoint identity on 15,008 squares across
 all signed coordinate permutations. The largest absolute residual
 was $1.56\times10^{-15}$ or less. On the zero-error construction
 above, bisection gave excess below $3\times10^{-12}$ at budget

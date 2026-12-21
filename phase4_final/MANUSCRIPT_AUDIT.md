@@ -1,8 +1,8 @@
 # Manuscript consistency review
 
-Review baseline [a1fc5b2](https://github.com/CodeBloodMe/swad-pnp/commit/a1fc5b2b07b8c531c6c50eb269f1ae9ee94785f6). The [revised paper](../submission/final/optical_limits.pdf) contains 15 pages including the appendix. The original records are unchanged. The [follow-up study](OPTICAL_REDUNDANCY.md) adds Sections VI and XIII and Table VIII.
+Review baseline [a1fc5b2](https://github.com/CodeBloodMe/swad-pnp/commit/a1fc5b2b07b8c531c6c50eb269f1ae9ee94785f6). The [revised paper](../submission/final/optical_limits.pdf) contains 16 pages including the appendix. The original records are unchanged. The [follow-up study](OPTICAL_REDUNDANCY.md) adds Sections VI and XIII and Table VIII.
 
-The [formal supplement](../formal/README.md) records the new conditional checks and their limits. Section VI now includes a separate consistency result for four and five faults. No camera counts changed.
+The [formal supplement](../formal/README.md) records the real-valued proof through three faults and its scope. Section VI also gives the matching four-fault lower construction. The new [ACS measurements](OPTICAL_ACS.md) appear in Table IX. Earlier camera counts are unchanged.
 
 ## Confirmed numerical error
 
@@ -25,12 +25,12 @@ The original Table IX, now Table VII on page 12, mixed two settings. For the fra
 
 ## Checks and residual limitations
 
-The [table checker](../scripts/optical_manuscript_check.py) expands the LaTeX inputs and checks 216 numerical body entries in ten tables against saved rows to printed precision. It checks several denominators and subset identities and records first-citation order for 32 bibliography keys. Run from the project root with Python 3.12 and assertions enabled.
+The [table checker](../scripts/optical_manuscript_check.py) expands the LaTeX inputs and checks 240 numerical body entries in eleven tables against saved rows to printed precision. It checks several denominators and subset identities and records first-citation order for 32 bibliography keys. Run from the project root with Python 3.12 and assertions enabled.
 
 ~~~powershell
 uv run --frozen python scripts/optical_manuscript_check.py
 ~~~
 
-See the [machine-readable check](optical_manuscript_check.json). All fifteen pages were rendered and inspected. Table VII retains the correction from the earlier review. The TeX log had no unresolved cross-references or overfull boxes. IEEEtran requested fallback font shapes and one paragraph had loose spacing.
+See the [machine-readable check](optical_manuscript_check.json). All sixteen pages were rendered and inspected. Table VII retains the correction from the earlier review. The TeX log had no unresolved cross-references or overfull boxes. IEEEtran requested fallback font shapes and reported loose paragraph and vertical spacing.
 
 This is an internal consistency review. It does not independently reproduce the raw science exposures, prove bibliographic priority or certify every argument. The real-camera evidence is exploratory and its masks are incomplete. The three-fault precision result requires close, valid upper endpoints even at faulty lower sites. The fixed-width worst case can occur rarely. A larger window does not establish better practical detection.

@@ -2,7 +2,6 @@
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage{xcolor}
 \definecolor{optics}{RGB}{0,82,104}
-\usepackage{balance}
 \usepackage{fontspec}
 \setmainfont{texgyretermes}[
  Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
@@ -30,16 +29,18 @@ of a five-by-five bound. It is linear in normalized endpoint
 error with two unreliable lower limits and scales as the
 two-thirds power with three. A second rule uses seven disjoint
 opposite pairs to retain linear precision through three faults.
-Its worst error still vanishes with four faulty lower limits
-but can stay positive with five.
+We prove that its worst excess has the sharp two-thirds
+exponent at four faults and can stay positive at five.
 We account for pixel integration and uncertain blur. We test
 the inequalities on empirical Hubble response profiles and
-compare flags on 29 ground-based science exposures from Las
-Cumbres Observatory. On eight new exposures the paired rule flagged
+compare flags in Las Cumbres Observatory exposures and on
+an independent Hubble ACS test set. On eight one-metre LCO exposures the paired rule flagged
 2,093 of 2,212 labelled transient peaks, compared with 1,956 for
 the original three-deletion rule and 2,180 for upper limits alone.
 The gains over the original rule came with additional warnings
-at repeated sources.
+at repeated sources. On 16 ACS exposures, allowing a fourth
+deletion recovered ten labelled peaks. The upper-only rule
+still detected one more.
 \end{abstract}
 \begin{IEEEkeywords}
 Image sensors, saturation, hot pixels, convex envelopes, point spread functions.
@@ -107,13 +108,14 @@ the inner eight neighbors suffice. Enlarging the window changes
 the worst-case error exponent of our one-deletion rule under valid
 intervals. For accurate caps and a bounded two-spot reference,
 a third unreliable lower limit slows the five-neighbor
-rule. Opposite pairs recover linear precision. The paired rule retains
-vanishing worst-case error through four lower faults and loses
-that guarantee at five. This separates
+rule. Opposite pairs recover linear precision. The paired rule has sharp worst-case order
+$\delta^{2/3}$ at four lower faults and loses consistency at five. This separates
 two tractable relaxations using the same observations.
 
-In the camera panels, upper-only tests were competitive with the
-lower-limit rule. On clustered transients additional constraints
+Upper-only tests were competitive across cameras. On ACS,
+changing the assumed blur width moved thousands of decisions,
+whereas increasing the deletion budget from three to four
+recovered ten labelled peaks at the transferred width. On clustered transients additional constraints
 often triggered abstention. Reverting to caps alone recovered
 detections but also raised more warnings at repeated sources.
 The response library validates a finite set of
@@ -122,11 +124,11 @@ the same camera and observing conditions, with independent
 defect labels near closely spaced sources.
 \appendices
 \input{optical_finite.tex}
-\balance
+\IEEEtriggeratref{20}
 \begin{thebibliography}{10}
 \bibitem{rhoads} J. Rhoads. \href{https://arxiv.org/abs/astro-ph/0002041}{Cosmic Ray Rejection by Linear Filtering of Single Images}. PASP, 2000.
 \bibitem{lap} P. van Dokkum. \href{https://arxiv.org/abs/astro-ph/0108003}{Cosmic-Ray Rejection by Laplacian Edge Detection}. PASP, 2001.
-\bibitem{deep} K. Zhang and J. Bloom. \href{https://arxiv.org/abs/1907.09500}{deepCR: Cosmic Ray Rejection with Deep Learning}. 2020.
+\bibitem{deep} K. Zhang and J. Bloom. \href{https://arxiv.org/abs/1907.09500}{deepCR: Cosmic Ray Rejection with Deep Learning}. 2020. \href{https://github.com/kmzzhang/deepCR-paper/tree/264fc21341d0ea0afa7075ed4d0429459c8863c1/paper/data}{ACS test archive}.
 \bibitem{cho} S. Cho, J. Wang and S. Lee. \href{https://cg.postech.ac.kr/papers/deconv_outliers.pdf}{Handling Outliers in Non-Blind Image Deconvolution}. ICCV, 2011.
 \bibitem{korolev} Y. Korolev and J. Lellmann. \href{https://arxiv.org/abs/1708.01244}{Image reconstruction with imperfect forward models and applications in deblurring}. 2017 preprint.
 \bibitem{bungert} L. Bungert et al. \href{https://arxiv.org/abs/2005.14131}{Variational regularisation for inverse problems with imperfect forward operators and general noise models}. 2020 preprint.

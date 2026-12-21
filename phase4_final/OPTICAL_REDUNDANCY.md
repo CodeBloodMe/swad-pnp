@@ -4,7 +4,11 @@
 
 ## Follow-up on the budget
 
-The [formal supplement](../formal/README.md) and Section VI extend the analysis. Seven is the largest number of disjoint same-sign midpoint pairs guaranteed uniformly by this construction. A reliable side of a surviving pair suffices for a weaker four-fault consistency guarantee. The five-deletion counterexample prevents a vanishing worst-case bound for that rule. These results concern the specified paired test. The best four-fault exponent and optimality among all tests remain unresolved.
+The [formal supplement](../formal/README.md) and Section VI extend the analysis. Seven is the largest number of disjoint same-sign midpoint pairs guaranteed uniformly by this construction. A reliable side of a surviving pair suffices for a weaker four-fault consistency guarantee. The five-deletion counterexample prevents a vanishing worst-case bound for that rule. These results concern the specified paired test. The paired four-fault exponent is now sharp. Optimality among all tests remains unresolved.
+
+The [written proof](../submission/final/optical_redundancy.tex) uses a reference cosh(t u₁ + u₂), endpoint error δ=t³ and one weakened side in each of the three height-two groups. Four distinct height-one groups can be discarded. For the remaining co-oriented tests, near-cancellation forces the coefficient of the center to shrink to order t plus the square root of the residual energy. The mandatory diagonal slack t³ then protects a trial increment of order t². Opposite projections have the same lower bound from the odd component of the square alone. This matches the earlier upper estimate.
+
+[Eight scales](optical_sharp_four.csv) gave log slopes 0.99990 and 0.67000 at budgets three and four using the same three faulty sites. The supremum is over at most four faulty sites. Altering another lower endpoint inside a deleted group does not change the construction. The real three-budget theorem is checked in Lean. The four-budget lower example is a paper proof.
 
 ## Three issues addressed
 
@@ -22,6 +26,8 @@ The target is an upper endpoint for the missing optical intensity. The reference
 | 5 by 5, single lower site per square | 1 or 2 | Linear |
 | 5 by 5, single lower site per square | 3 | Two-thirds power |
 | 5 by 5, opposite lower pairs | 1 through 3 | Linear |
+| 5 by 5, opposite lower pairs | 4 | Two-thirds power |
+| 5 by 5, opposite lower pairs | 5 | May stay strictly positive |
 
 A bad lower endpoint can remove information. The deletion allowance can remove another accurate endpoint. The single-site proof constructs six uniformly conditioned sites and a seventh with deteriorating conditioning. A matching family suppresses three sites and lets deletion remove their reflections. This disproves a uniform linear rate for the original three-deletion rule. The opposing-pair construction supplies seven disjoint pairs with controlled signs, enough to keep a square touching the reference for any three faulty readings and three discarded pairs. The matching family is therefore **not** a lower bound for all methods. No claim of optimality of the budget or of the best constant is made.
 

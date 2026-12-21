@@ -14,7 +14,7 @@ def vals(rows,*keys):return [total(rows,k) for k in keys]
 def expand(name):
     return re.sub(r'\\input\{([^}]+)\}',lambda m:expand(m[1]),(S/name).read_text(encoding='utf-8-sig'))
 tex=expand('optical_limits.tex')
-assert len(re.findall(r'\\resulttable\{',tex))==10
+assert len(re.findall(r'\\resulttable\{',tex))==11
 tables={}
 def check(tag,expected):
     body=tex.split('{tab:'+tag+'}',1)[1].split(r'\bottomrule',1)[0].split(r'\midrule',1)[1]
@@ -96,6 +96,25 @@ assert all(round(meta('redundancy_check')['slopes'][str(j)],3)==s for j,s in enu
 assert round(meta('paired_check')['slope'],3)==1 and meta('paired_check')['random']==1024
 grid=meta('library_summary')
 assert [round(r['width'],5) for r in (grid['upper'],grid['joint'],meta('paired_library'))]==[.67130,.66828,.66688]
+acs=data('acs')
+assert len(acs)==288
+a=select(acs,width='0.66688')
+assert len(a)==96
+methods=('upper','B3','B4','B5','axial','median')
+assert vals(select(a,method='upper'),'stamps','cr','other')==[160,8760,62362]
+check('acs',[vals(select(a,method=m),'cr_flags','other_flags','cr_skip','other_skip') for m in methods])
+assert vals(select(a,method='B4',field='10190_28'),'cr_flags','cr','other')==[823,3200,53569]
+assert vals(select(a,method='B4',field='10775_07'),'cr_flags','cr')==[738,914]
+assert [vals(select(acs,width=s,method='B4'),'cr_flags','other_flags') for s in ('0.5','0.8')]==[[1169,0],[6118,506]]
+slopes=meta('acs_check')['log_slopes']
+assert round(slopes['3'],3)==1 and round(slopes['4'],3)==.670
+from hashlib import sha256
+proof=json.loads(Path('formal/checked.json').read_text())
+for name,k in [('Optical','sha256_lf'),('OpticalReal','real_sha256_lf')]:
+    source=Path(f'formal/{name}.lean').read_text(encoding='utf-8-sig')
+    assert sha256(source.encode()).hexdigest()==proof[k]
+for name in ('windowStability','linearAttained'):
+    assert set(proof['dependencies'][name])=={'propext','Classical.choice','Quot.sound'}
 bib=re.findall(r'\\bibitem\{(.*?)\}',tex)
 citations=list(dict.fromkeys(item for part in re.findall(r'\\cite\{(.*?)\}',tex) for item in part.split(',')))
 assert bib==citations,(bib,citations)

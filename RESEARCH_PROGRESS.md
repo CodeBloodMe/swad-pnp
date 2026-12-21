@@ -1,13 +1,13 @@
 # Current research status
 
-The [15-page manuscript](submission/final/optical_limits.pdf) studies local optical upper bounds. **Revise as a theory paper.** The leading candidates are the three-fault rate separation and four-versus-five consistency boundary. Priority remains open.
+The [16-page manuscript](submission/final/optical_limits.pdf) studies local optical upper bounds. **Revise as a theory paper.** The leading candidates are the three-fault rate separation and four-versus-five consistency boundary. Priority remains open.
 
-## Formal checks and consistency boundary
+## Real stability, sharpness and independent testing
 
-- [Lean 4 proof and scope](formal/README.md) cover the exact seven-pair construction, capacity at slope (1,3), three-fault robustness, four-fault survival and linear propagation under the stated optical square hypotheses. The analytic specialization remains a written proof. The checked constant is 12W, yielding 6 exp(4K) for the printed weights.
-- [Section VI](submission/final/optical_redundancy.tex) now proves that the paired excess vanishes at budget four and can stay positive at five. The sharp exponent for four remains open.
-- [15,008 matrix checks](phase4_final/optical_bridge.json) gave a maximum residual below 1.56e-15. [Budget sensitivity](phase4_final/optical_capacity.csv) uses four fixed faulty lower endpoints. At zero remaining error the measured gap changed from below 3e-12 to 0.031413. Camera scores are unchanged.
-- Further work should formalize the real exponential specialization and seek an independent proof review. The camera validation needs below remain open.
+- [Lean 4 and mathlib](formal/README.md) now prove the real exponential identity, bounds, protection and supremum estimate on the punctured window through budget three. The [nine checked results](formal/checked.json) include a matching lower example. The uniform upper constant is 6 exp(4K).
+- [Section VI](submission/final/optical_redundancy.tex) proves the sharp two-thirds exponent at budget four by matching the secant upper estimate. At budget five consistency can fail. The analytic four- and five-budget arguments are written proofs. The [numerical slopes](phase4_final/optical_acs_check.json) were 0.99990 and 0.67000 at budgets three and four.
+- [Hubble ACS/WFC](phase4_final/OPTICAL_ACS.md) adds 160 selected stamps from 16 exposures, scored on 8,760 labelled and 62,362 unmarked peaks. At the transferred width B4 recovered ten labelled peaks over B3 and fell one short of caps alone. Changing the width had a much larger effect. The archive visit identifiers differ from those marked as test cases in the original preprint.
+- Independent review of the matching lower construction and same-camera blur calibration remain priorities. There is no demonstrated overall detector advantage.
 
 ## Fault tolerance and independent camera checks
 
@@ -20,7 +20,7 @@ The [15-page manuscript](submission/final/optical_limits.pdf) studies local opti
 
 - The [audit](phase4_final/MANUSCRIPT_AUDIT.md) identifies the corrected 173 repeat-source flags at the frame-wide 80% setting in Table VII, formerly Table IX. The 199 count belongs to the 100% setting.
 - The main argument treats the continuous Gaussian family. Appendix A keeps the finite-kernel model, synthetic textures and smartphone correction comparisons separate.
-- All [216 numerical table entries](phase4_final/optical_manuscript_check.json) match the saved measurements at printed precision. The original measurements were preserved. The mathematical priority and empirical limitations above remain open.
+- All [240 numerical table entries](phase4_final/optical_manuscript_check.json) match the saved measurements at printed precision. The original measurements were preserved. The mathematical priority and empirical limitations above remain open.
 
 ## Stability under measurement uncertainty
 
