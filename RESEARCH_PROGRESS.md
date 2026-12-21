@@ -1,6 +1,13 @@
 # Current research status
 
-The [14-page manuscript](submission/final/optical_limits.pdf) studies local optical upper bounds. **Revise as a theory paper.** The strongest candidate is the separation of two rules under three faulty lower measurements. Priority remains open.
+The [15-page manuscript](submission/final/optical_limits.pdf) studies local optical upper bounds. **Revise as a theory paper.** The leading candidates are the three-fault rate separation and four-versus-five consistency boundary. Priority remains open.
+
+## Formal checks and consistency boundary
+
+- [Lean 4 proof and scope](formal/README.md) cover the exact seven-pair construction, capacity at slope (1,3), three-fault robustness, four-fault survival and linear propagation under the stated optical square hypotheses. The analytic specialization remains a written proof. The checked constant is 12W, yielding 6 exp(4K) for the printed weights.
+- [Section VI](submission/final/optical_redundancy.tex) now proves that the paired excess vanishes at budget four and can stay positive at five. The sharp exponent for four remains open.
+- [15,008 matrix checks](phase4_final/optical_bridge.json) gave a maximum residual below 1.56e-15. [Budget sensitivity](phase4_final/optical_capacity.csv) uses four fixed faulty lower endpoints. At zero remaining error the measured gap changed from below 3e-12 to 0.031413. Camera scores are unchanged.
+- Further work should formalize the real exponential specialization and seek an independent proof review. The camera validation needs below remain open.
 
 ## Fault tolerance and independent camera checks
 

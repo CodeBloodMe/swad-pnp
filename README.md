@@ -2,11 +2,13 @@
 
 [Read the paper](submission/final/optical_limits.pdf) · [LaTeX source](submission/final/optical_limits.tex) · [Research status](RESEARCH_PROGRESS.md) · [Manuscript audit](phase4_final/MANUSCRIPT_AUDIT.md)
 
+The [Lean 4 supplement](formal/README.md) verifies the seven-pair geometry, fault counting and conditional linear bound. Section VI proves a consistency boundary. Four faulty lower sites still permit vanishing error. With five allowed deletions a positive gap can persist. The [numerical check](phase4_final/optical_bridge.json) tests the link to the optical square.
+
 The [fault-tolerance study](phase4_final/OPTICAL_REDUNDANCY.md) compares two ways of using faulty lower limits. Seven disjoint lower pairs retain linear precision through three faults. The new eight-frame check recovered 137 more labelled transient peaks than the three-deletion fragment rule, with 38 more repeated-source warnings. Upper limits alone flagged more labelled peaks than either rule.
 
 The [stability study](phase4_final/OPTICAL_STABILITY.md) proves a change in the worst-case error rate for a two-source optical ceiling under interval uncertainty. It covers finite pixel integration, uncertain blur and shot plus read noise. The larger window is better conditioned in this model, but it lost 297 labelled transient detections through abstention at the reported frame-wide setting. The [earlier comparison](phase4_final/OPTICAL_EXTERNAL.md) used different noise allowances.
 
-All commands run from the project root with Python 3.12. Use the local virtual environment or run `uv sync --frozen` to install the locked dependencies. The anonymous 14-page manuscript uses the IEEEtran two-column journal class. Rebuild it with Tectonic from the manuscript directory. The first build may download the class and TeX Gyre Termes fonts.
+All commands run from the project root with Python 3.12. Use the local virtual environment or run `uv sync --frozen` to install the locked dependencies. The anonymous 15-page manuscript uses the IEEEtran two-column journal class. Rebuild it with Tectonic from the manuscript directory. The first build may download the class and TeX Gyre Termes fonts.
 
 ~~~powershell
 Set-Location submission/final

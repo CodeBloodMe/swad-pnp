@@ -1,10 +1,12 @@
 # Manuscript consistency review
 
-Review baseline [a1fc5b2](https://github.com/CodeBloodMe/swad-pnp/commit/a1fc5b2b07b8c531c6c50eb269f1ae9ee94785f6). The [revised paper](../submission/final/optical_limits.pdf) contains 14 pages including the appendix. The original records are unchanged. The [follow-up study](OPTICAL_REDUNDANCY.md) adds Sections VI and XIII and Table VIII.
+Review baseline [a1fc5b2](https://github.com/CodeBloodMe/swad-pnp/commit/a1fc5b2b07b8c531c6c50eb269f1ae9ee94785f6). The [revised paper](../submission/final/optical_limits.pdf) contains 15 pages including the appendix. The original records are unchanged. The [follow-up study](OPTICAL_REDUNDANCY.md) adds Sections VI and XIII and Table VIII.
+
+The [formal supplement](../formal/README.md) records the new conditional checks and their limits. Section VI now includes a separate consistency result for four and five faults. No camera counts changed.
 
 ## Confirmed numerical error
 
-The original Table IX, now Table VII on page 11, mixed two settings. For the frame-wide family, the 5 by 5 rule at 80% of the aperture-adjusted reference flagged **173** repeated-source proxies. The original value of 199 belongs to the full aperture-adjusted width. The [per-exposure CSV](optical_stability_camera.csv) and [summary](optical_stability_totals.csv) agree. The correction also applies to the [stability report](OPTICAL_STABILITY.md). No labelled hit counts changed.
+The original Table IX, now Table VII on page 12, mixed two settings. For the frame-wide family, the 5 by 5 rule at 80% of the aperture-adjusted reference flagged **173** repeated-source proxies. The original value of 199 belongs to the full aperture-adjusted width. The [per-exposure CSV](optical_stability_camera.csv) and [summary](optical_stability_totals.csv) agree. The correction also applies to the [stability report](OPTICAL_STABILITY.md). No labelled hit counts changed.
 
 ## Reconciled comparisons
 
@@ -29,6 +31,6 @@ The [table checker](../scripts/optical_manuscript_check.py) expands the LaTeX in
 uv run --frozen python scripts/optical_manuscript_check.py
 ~~~
 
-See the [machine-readable check](optical_manuscript_check.json). All fourteen pages were rendered and inspected. Table VII retains the correction from the earlier review. The TeX log had no unresolved cross-references or overfull boxes. IEEEtran requested fallback font shapes and one paragraph had loose spacing.
+See the [machine-readable check](optical_manuscript_check.json). All fifteen pages were rendered and inspected. Table VII retains the correction from the earlier review. The TeX log had no unresolved cross-references or overfull boxes. IEEEtran requested fallback font shapes and one paragraph had loose spacing.
 
 This is an internal consistency review. It does not independently reproduce the raw science exposures, prove bibliographic priority or certify every argument. The real-camera evidence is exploratory and its masks are incomplete. The three-fault precision result requires close, valid upper endpoints even at faulty lower sites. The fixed-width worst case can occur rarely. A larger window does not establish better practical detection.

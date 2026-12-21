@@ -2,6 +2,10 @@
 
 **Recommendation — revise as an optical bounds paper.** The strongest candidate is a separation between two computable bounds on identical data. Priority remains unconfirmed. Neither a general detector advantage nor robustness to arbitrary replacement of both endpoints follows.
 
+## Follow-up on the budget
+
+The [formal supplement](../formal/README.md) and Section VI extend the analysis. Seven is the largest number of disjoint same-sign midpoint pairs guaranteed uniformly by this construction. A reliable side of a surviving pair suffices for a weaker four-fault consistency guarantee. The five-deletion counterexample prevents a vanishing worst-case bound for that rule. These results concern the specified paired test. The best four-fault exponent and optimality among all tests remain unresolved.
+
 ## Three issues addressed
 
 1. The old precision theorem required every interval to be reliable before deleting one. The [new proof](../submission/final/optical_redundancy.tex) allows genuinely unreliable lower endpoints. Upper limits must remain valid for protection and close to the two-atom reference for precision. A large positive write can violate the latter condition even if it preserves the former.

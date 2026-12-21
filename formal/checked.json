@@ -1,0 +1,33 @@
+{
+  "lean": "4.19.0",
+  "sha256_lf": "d6e058cb3c51f76702d7b759dcc4bafde5eae0b506259b80fbe741b98d99b035",
+  "dependencies": {
+    "seven": [],
+    "capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "survive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "protection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "Conditional endpoint stability. See README for hypotheses."
+}

@@ -30,6 +30,8 @@ of a five-by-five bound. It is linear in normalized endpoint
 error with two unreliable lower limits and scales as the
 two-thirds power with three. A second rule uses seven disjoint
 opposite pairs to retain linear precision through three faults.
+Its worst error still vanishes with four faulty lower limits
+but can stay positive with five.
 We account for pixel integration and uncertain blur. We test
 the inequalities on empirical Hubble response profiles and
 compare flags on 29 ground-based science exposures from Las
@@ -105,7 +107,9 @@ the inner eight neighbors suffice. Enlarging the window changes
 the worst-case error exponent of our one-deletion rule under valid
 intervals. For accurate caps and a bounded two-spot reference,
 a third unreliable lower limit slows the five-neighbor
-rule. Opposite pairs recover linear precision. This separates
+rule. Opposite pairs recover linear precision. The paired rule retains
+vanishing worst-case error through four lower faults and loses
+that guarantee at five. This separates
 two tractable relaxations using the same observations.
 
 In the camera panels, upper-only tests were competitive with the

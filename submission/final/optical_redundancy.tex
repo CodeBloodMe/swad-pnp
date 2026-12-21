@@ -154,16 +154,26 @@ $\sup(B_k-1)=\Theta_K(\delta)$.
 It suffices to find seven disjoint lower pairs with
 $(p^\top\Delta v)(r^\top\Delta v)\ge0$.
 Indeed, with $m=(v_1+v_2)/2$ choose $A,B\ge0$,
-$A^2+B^2=1$, so that
+$\max(A,B)=1$, so that
 \[
  A\sinh(p^\top(v-m)/2)-B\sinh(r^\top(v-m)/2)
 \]
 vanishes on both reference atoms. Such coefficients exist
 because the two hyperbolic sines at $v_1$ have the same weak sign and the
 values at $v_2$ are their negatives. This is an allowed square.
-Its center coefficient is $-1/2$ and all other coefficients are
-bounded in terms of $K$. Thus the group ceiling is at most
-$1+O_K(\delta)$ if both lower limits are accurate.
+To quantify the error, double the displayed expression before
+squaring. For $X=\sinh(p^\top\Delta v/4)$ and
+$Y=\sinh(r^\top\Delta v/4)$ the integrated reference square
+is $4(AX-BY)^2$. With $N=2(A^2+B^2)$ its center coefficient
+is $-N$. The four exponential coefficient magnitudes are
+$A e^{\mp p^\top m/2}$ and $B e^{\mp r^\top m/2}$.
+Each is at most $e^{2K}$. After division by $N$, there are
+twelve noncentral products counting multiplicities. Their
+magnitudes are at most $W=e^{4K}/2$, since $N\ge2$.
+The signed endpoint sum at the reference therefore equals
+$1+4(AX-BY)^2/N$. Choosing $AX=BY$ bounds the group ceiling
+by $1+6e^{4K}\delta$ when both lower limits are accurate.
+This explicit constant is conservative.
 
 With $0\le a\le b$, use the following offset pairs:
 \[
@@ -196,3 +206,91 @@ Across 1,024 random two-atom patches with exact caps and three
 altered lower sites, the rule accepted $z=1$ and rejected
 $1+10^{-6}$ in every case. Extreme lower limits above their
 own caps are algebraic stress tests, not sensor intervals.
+
+\subsection{How many lower faults permit vanishing error?}
+There is a distinction between retaining linear precision and
+retaining consistency. Here consistency means that the worst
+excess goes to zero as the reliable endpoint error tends to zero.
+
+\begin{proposition}[Consistency boundary for the paired rule]
+\label{prop:boundary}
+Under the same reference and cap conditions with $K\ge1$,
+\[
+ 0\le B_4-1\le C_K\delta^{2/3}.
+\]
+For $B_5$ the excess can stay strictly positive even at
+$\delta=0$. The exponent for $B_4$ is an upper estimate only.
+\end{proposition}
+\begin{IEEEproof}
+Write $g=\min_{u\ne0}|u^\top\Delta v|$ over the 24 neighbors.
+The opposite caps in a minimizing direction alone give
+$1+O_K(g^2+\delta)$ as in Proposition~\ref{prop:rate}.
+Use this bound if $g\le\delta^{1/3}$. Otherwise the seven
+pairs have strictly positive projections after orientation.
+Four lower faults can erase both sides of at most two pairs.
+Even after deleting four more pairs, at least one remaining
+pair has a reliable side.
+
+For this pair choose the common sign so that $d$ is reliable,
+and interchange $p,r$ if necessary so $|r^\top\Delta v|$
+is larger. Equality is impossible since $(r-p)/2$ is a
+nonzero neighbor. The secant exponent from the proof of
+Proposition~\ref{prop:faults} is now
+\[
+ 1\le h=\frac{(r+p)^\top\Delta v}{(r-p)^\top\Delta v}
+ \le C_K/g .
+\]
+The secant square is included in the paired test by taking
+coefficients $(\lambda,1,\beta,0)$ in $Q$. Its only lower
+endpoint is $L(d)$. Thus its excess is at most
+$O_K(\delta/g)$, as required. The argument at zero error uses
+the same split at $g=0$.
+
+For failure take $M=P=\cosh((u_1+3u_2)/4)$.
+No neighbor has zero projection on $(1,3)$. If both projections
+have the same sign, negate both offsets to make them positive.
+Then $p_2,r_2\ge0$, and the midpoint cannot have second
+coordinate zero by independence. At height two the extreme
+abscissas $\pm2$ require identical offsets. At height one,
+abscissa $-2$ would require both offsets to be $(-2,1)$.
+Thus the only possible midpoints are
+\[
+ \{(-1,1),(0,1),(1,1),(2,1),(-1,2),(0,2),(1,2)\}.
+\]
+All seven occur. Set both lower endpoints to zero in the
+pairs represented by $(0,1)$ and $(1,1)$ and delete the five
+other listed groups. This uses four bad readings, within budget.
+
+In each suppressed group at $z=1$ the two diagonal blocks of
+$Q$ are positive definite since both lifted caps in each block
+are equal and exceed one. The cross terms are nonnegative on
+the orthant. In any other surviving group the projections have
+opposite signs. At exact data the signed exponential sum in
+the square cannot vanish at both atoms. Indeed, subtracting its
+values there gives four terms with a common strict sign whenever
+their respective coefficients are nonzero. Thus every surviving
+quadratic form is strictly positive on the nonnegative unit
+sphere. By compactness and finiteness this persists for some
+$z>1$. Every upper cap also exceeds one, so the upper-only
+ceiling cannot remove the gap.
+\end{IEEEproof}
+
+\topic{Scope of formal verification.}
+The accompanying Lean~4 development checks the seven constructions
+in each sector using its two boundary rays, disjointness,
+the midpoint restriction above, and survival under three and
+four faults. It proves protection given exact optical square
+inequalities. Given the normalized square identity, coefficient
+bounds and sign conditions, it proves cancellation and the
+$12W\delta$ upper estimate for every accepted center through
+three faults. The optical identities, passage to a supremum,
+sharpness and the analytic four- and five-fault arguments are
+paper proofs. The code does not certify floating-point arithmetic.
+
+We checked the signed endpoint identity on 15,008 squares across
+all signed coordinate permutations. The largest absolute residual
+was $1.56\times10^{-15}$ or less. On the zero-error construction
+above, bisection gave excess below $3\times10^{-12}$ at budget
+four and 0.031413 at budget five. The four faulty lower endpoints
+were identical in both runs. This is a controlled mathematical
+test, separate from the camera comparison.
