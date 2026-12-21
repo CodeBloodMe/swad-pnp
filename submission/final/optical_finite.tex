@@ -1,0 +1,198 @@
+\section{Finite-kernel feasibility and smartphone comparisons}
+\label{app:finite}
+This separate model tests a local reconstruction pipeline. A finite
+kernel truncates the Gaussian tails, so the main paper's optical
+ceilings and stability rates do not apply. Here a flag means that
+the entire center interval contradicts the model while the other
+samples admit a solution. For an interior code the contradiction
+may be in either direction.
+\subsection{Two tolerances for local attribution}
+Let $x\geq0$ be radiance on a $9\times9$ support and $A_s$ the valid
+convolution yielding $5\times5$ samples with a normalized $5\times5$
+Gaussian kernel of width $s$ in sample spacings. Here $c$ indexes the center, the sole
+possible overwrite. A recorded value has a closed interval $[l_i,u_i]$
+of compatible noiseless values before adding the error allowance. For
+rounded codes these are bin edges, with $u_i=\infty$ at white and
+$l_i=0$ at black under nonnegative radiance. Closed edges allow ties.
+Let $F$ contain all samples and $N=F\setminus\{c\}$. For a compact
+positive width interval $S$, define
+\[
+ d_J=\inf_{s\in S,x\geq0}\max_{i\in J}
+ \{0,l_i-(A_sx)_i,(A_sx)_i-u_i\}.
+\]
+Here $J=N$ or $F$. Drop infinite upper limits. For fixed width, minimizing a common
+nonnegative slack gives a linear program. At tolerance $e$, require
+$d_N\leq e<d_F$ to flag the center. When $d_N>e$ the neighbors already
+contradict the imaging assumptions, so the procedure abstains.
+
+\begin{proposition}[Protection and ambiguity]
+For a white center and the stated model, the set of error budgets
+admitting the neighborhood while excluding the full observation is
+exactly $[d_N,d_F)$. Every rule based only on this patch that protects
+all compatible optical scenes must retain the center when $e\geq d_F$.
+If $S$ expands, $d_F$ cannot increase, but the interval of actionable
+budgets may shift at both ends.
+\end{proposition}
+\begin{IEEEproof}
+Dropping the center relaxes the constraints. To see attainment, use
+the zero scene to bound the slack by $L=\max_i l_i$ for nonnegative
+lower edges. Each positive matrix coefficient has a uniform positive
+minimum $m$ over the compact width range and fixed support. Truncating
+each radiance coordinate to $L/m$ preserves feasibility. Every affected
+lower constraint still receives at least $L$ from a truncated coordinate,
+and upper constraints only loosen. Compactness now gives a minimizer.
+Thus an optical explanation exists exactly at budgets at least $d_F$.
+Rejecting the identical patch from that explanation violates protection.
+Enlarging $S$ relaxes both minimizations.
+\end{IEEEproof}
+This is a worst-case statement over a local model. Image priors,
+additional exposures or common parameters inferred from the full frame
+can change the admissible set. An optical explanation can coexist with
+an actual overwrite.
+
+\subsection{A quantitative width bound}
+Write $A_s=B_s/Z_s$, where each supported entry of $B_s$ equals
+$\exp(-r^2/(2s^2))$, and absorb the common normalizer into $z=x/Z_s$.
+This step uses unconstrained nonnegative radiance. For $I=[a,b]\subset S$
+let $h_J(I)$ be the least $t\geq0$ satisfying, on rows $J$,
+\[
+ B_a z\leq u+t,\qquad B_b z\geq l-t,\qquad z\geq0.
+\]
+The inequalities use different endpoints of one interval. Allowing
+independent extremes generally enlarges the feasible set.
+
+\begin{proposition}[Uniform error bound for the relaxed test]
+Let $R$ be the maximum supported tap radius and
+$\eta(I)=R^2(a^{-2}-b^{-2})/2$. For either set of rows,
+\[
+  h_J(I)\leq d_J(I)\leq
+  h_J(I)+(L-h_J(I))(1-\exp(-\eta(I))).
+\]
+The width in $d_J(I)$ lies in $I$. Set $L=\max(0,\max_i l_i)$.
+\end{proposition}
+\begin{IEEEproof}
+Entrywise monotonicity and positivity prove the lower bound. Take a
+relaxed optimizer at $t=h_J(I)\leq L$. At the single width $a$, the
+upper limits hold, and $B_a z\geq \exp(-\eta)B_b z$ entrywise.
+Consequently the lower deficit is at most
+$l_i-\exp(-\eta)(l_i-t)\leq t+(L-t)(1-\exp(-\eta))$.
+Restoring the normalizer gives an admissible scene at this larger slack.
+\end{IEEEproof}
+Partitioning uniformly in $s^{-2}$ into $K$ intervals bounds the error
+of the minimum relaxed slack by
+$L R^2(s_{\min}^{-2}-s_{\max}^{-2})/(2K)$, since $1-e^{-v}\leq v$.
+Strictly separated budgets can therefore be resolved by refinement in
+exact arithmetic. Boundary cases can require abstention. This bound
+controls interval relaxation only. Floating-point LP residuals require
+separate checks.
+
+\topic{A limiting case.}
+If $A_s=A_{s_{\min}}C_s$ for a positivity-preserving map $C_s$
+on the scene class, then $d_J(S)=d_J(\{s_{\min}\})$. Indeed every
+wider-blur observation is reproduced at minimum width by $C_s x$.
+Continuous Gaussian convolution on the full plane has this property
+by adding variances, as do appropriate diffusion semigroups~\cite{scale}.
+Sampling, finite truncation and the local halo require a separate
+factorization check. The continuous argument alone cannot justify
+replacing our finite search by a single width.
+
+\subsection{Controlled textures}
+In the simulation, 24 Kodak images supplied development textures and
+68 CBSD68 images supplied evaluation textures. Both collections have
+prior project exposure. Each background received a point, line, step
+or plateau at two brightness levels, with a true blurred center in
+$[1.02,1.32]$ or $[0.55,0.97]$ respectively. The latter was overwritten
+to white. Within each pair geometry and uniform noise in $[-.015,.015]$
+were shared. We used 12-bit rounding and width 0.95. The construction
+couples brightness with class. Among 272 evaluation overwrites,
+173 contradicted the fixed-width model, versus 100 using upper
+limits alone. Neither rule rejected any of the 272 optical controls.
+Expanding the width range to $[0.8,1.1]$ left 113 of those 173
+exclusions, 59 alternative explanations and one unresolved case
+at depth ten. The other 99 overwrites had already passed the
+nominal test. Width errors can invalidate a rejection. For a
+point producing a center of 1.001 at width 0.80, assuming 0.95
+gave a pair upper bound of 0.824 below the white lower edge 0.985.
+
+To measure errors around the center, we fitted ridge regression
+(penalty 0.01) to the unsaturated neighbors, including the center
+at value one unless flagged. We clipped predictions and truth to
+$[0,1]$ and averaged squared errors over the unsaturated neighboring
+locations within each photograph. The directional comparator used
+the score below with a threshold set to the maximum on Kodak
+optical controls. Mean errors across 68 evaluation photographs
+were 0.05210 for the fixed-width interval test and 0.05253 for
+the comparator. The relative reduction was 0.80\% (descriptive
+95\% percentile interval 0.39--1.30\%, 20,000 paired photograph
+resamples). This does not measure center recovery.
+
+\subsection{Smartphone RAW and injected white codes}
+We scanned 928 SIDD-CC RAW blocks~\cite{sidd,siddcc} for observed
+values at one. We sampled up to five native white sites per block
+with paired reference at least .98 and a four-pixel border.
+Each was paired with a distinct site of matching Bayer phase in the
+same block with both noisy and reference values in $[.55,.97]$.
+We overwrote only that center to one in its own patch. Selection used
+the reference, detection used the noisy samples. We retained negative
+black-subtracted observations and used same-phase stride two. The
+247 pairs span 52 blocks and six capture instances. Native whites are
+highlight proxies. Only the injected events have known replacement labels.
+The paired references estimate bounded intensities, with no independent
+measurement of highlight radiance above white.
+
+We used singleton intervals for recorded interior RAW values and
+$[1,\infty)$ for upper values, absorbing code and noise errors into $e$.
+Widths are in same-phase grid spacings. Widths and budgets are sensitivity
+settings without per-camera calibration. For $[.8,1.1]$ we require a
+neighbor witness at .8, .95 or 1.1. Failure produces abstention.
+For the full patch we first test those widths, then subdivide remaining
+intervals to depth nine. We require slack above $e+10^{-7}$ for exclusion.
+Unresolved sites are retained. We checked returned primal constraints
+within $10^{-7}$. Counts are numerical estimates.
+
+\resulttable{SIDD-CC decisions on 247 pairs}{tab:raw}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Flags} & \multicolumn{2}{c}{Abstentions}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Width, budget & Native & Injected & Native & Injected\\
+\midrule
+.95, .015 & 1 & 77 & 29 & 116\\
+$[.8,1.1]$, .015 & 0 & 59 & 16 & 66\\
+$[.8,1.1]$, .050 & 0 & 27 & 3 & 13\\
+.50, .050 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:raw} counts cases without a neighbor witness as abstentions. The interval runs also
+left one and four injected full-patch decisions unresolved, respectively.
+Each class contains 247 sites. At width .50, the largest full-patch
+slack among injected sites was .03220 rounded upward. Thus any width
+family containing .50 at budget .05 admits an optical explanation for
+every sampled overwrite. This conclusion needs only the feasible witnesses.
+
+\topic{Correction and comparison.}
+Table~\ref{tab:repair} compares correction rules. For this separate center-error task, every flagged center receives the median of its eight nearest same-phase
+neighbors. The directional score is one minus the smaller of the horizontal
+and vertical opposite-neighbor averages. Its threshold is the largest
+native score among the other five capture instances. All seven native
+flags come from instance 0085. The retrospective threshold uses all native
+sites and gives an optimistic comparison.
+\resulttable{SIDD-CC correction errors and detections}{tab:repair}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Flags} & \multicolumn{2}{c}{Center MSE}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Rule & Native & Injected & Native & Injected\\
+\midrule
+Retain & 0 & 0 & .0000451 & .08257\\
+Median everywhere & 247 & 247 & .0002226 & .00557\\
+Directional, held out & 7 & 114 & .0001387 & .03478\\
+Directional, post hoc & 0 & 65 & .0000451 & .04640\\
+Interval $[.8,1.1]$, .015 & 0 & 59 & .0000451 & .05345\\
+\bottomrule
+\end{tabular}
+\end{table}
+These are center errors pooled over selected sites. Neighboring patches
+can overlap and the capture instances contribute unevenly. The results
+do not estimate deployment prevalence or independent camera error rates.

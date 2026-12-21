@@ -1,0 +1,49 @@
+{
+  "lean": "4.19.0",
+  "sha256_lf": "d6e058cb3c51f76702d7b759dcc4bafde5eae0b506259b80fbe741b98d99b035",
+  "real_sha256_lf": "16edf40cc1207bccbfe7720f03da80a6152fa5df7fef6743d69b145f3834f3e7",
+  "dependencies": {
+    "seven": [],
+    "capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "survive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "protection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "realStability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "windowStability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "linearAttained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "Real paired bound through three deletions and matching linear lower example. See README for hypotheses."
+}

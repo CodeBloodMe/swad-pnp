@@ -1,8 +1,16 @@
-# When Can a White Pixel Be Ruled Out as an Optical Highlight?
+# Local Optical Bounds for Bright Pixels Under Uncertain Gaussian Blur
 
-[Read the paper](submission/final/optical_limits.pdf) · [LaTeX source](submission/final/optical_limits.tex) · [Research status](RESEARCH_PROGRESS.md)
+[Read the paper](submission/final/optical_limits.pdf) · [LaTeX source](submission/final/optical_limits.tex) · [Research status](RESEARCH_PROGRESS.md) · [Manuscript audit](phase4_final/MANUSCRIPT_AUDIT.md)
 
-All commands run from the project root with Python 3.12. Use the local virtual environment or run `uv sync --frozen` to install the locked dependencies. The anonymous six-page manuscript uses the IEEEtran two-column journal class. Rebuild it with Tectonic from the manuscript directory. The first build may download the class and TeX Gyre Termes fonts.
+The [Lean 4 supplement](formal/README.md) proves the real-valued linear stability bound and a matching lower example for at most three faulty lower limits. Section VI gives a separate written proof of the sharp two-thirds exponent at four faults. At five the error can remain positive.
+
+The [independent ACS study](phase4_final/OPTICAL_ACS.md) covers 16 Hubble exposures. At the transferred width the four-deletion rule flagged 4,374 of 8,760 labelled peaks, one fewer than upper limits alone. Performance depended strongly on the assumed width.
+
+The [fault-tolerance study](phase4_final/OPTICAL_REDUNDANCY.md) compares two ways of using faulty lower limits. Seven disjoint lower pairs retain linear precision through three faults. The new eight-frame check recovered 137 more labelled transient peaks than the three-deletion fragment rule, with 38 more repeated-source warnings. Upper limits alone flagged more labelled peaks than either rule.
+
+The [stability study](phase4_final/OPTICAL_STABILITY.md) proves a change in the worst-case error rate for a two-source optical ceiling under interval uncertainty. It covers finite pixel integration, uncertain blur and shot plus read noise. The larger window is better conditioned in this model, but it lost 297 labelled transient detections through abstention at the reported frame-wide setting. The [earlier comparison](phase4_final/OPTICAL_EXTERNAL.md) used different noise allowances.
+
+All commands run from the project root with Python 3.12. Use the local virtual environment or run `uv sync --frozen` to install the locked dependencies. The anonymous 16-page manuscript uses the IEEEtran two-column journal class. Rebuild it with Tectonic from the manuscript directory. The first build may download the class and TeX Gyre Termes fonts.
 
 ~~~powershell
 Set-Location submission/final
@@ -18,6 +26,13 @@ The scripts use the existing data and phase4_final paths. Keep the manuscript in
 3. Follow the [Andor instructions](phase4_final/OPTICAL_CCD.md) for dark-frame labels and measured stellar profiles. The original archive and the extracted frames used in the paper are present locally.
 4. Follow the [M45 instructions](phase4_final/OPTICAL_M45.md) for Bayer saturation, stellar controls and cross-field checks.
 5. Follow the [high-contrast protocol and results](phase4_final/OPTICAL_HIGH.md) for the additional fields and mathematical checks.
+6. Run the [lower-limit and full-frame experiments](phase4_final/OPTICAL_LOWER.md) for the two-source construction, noise and contamination tests, camera comparisons and inspection budgets.
+7. Follow the [external LCO and fixed-width instructions](phase4_final/OPTICAL_EXTERNAL.md) for the independent camera test, paired checks and sharp loss calculation.
+8. Follow the [stability instructions](phase4_final/OPTICAL_STABILITY.md) for the sharp rate example, integrated spot and noise tests, camera sensitivity grid and consistency checks.
+9. Follow the [new camera and paired-bound instructions](phase4_final/OPTICAL_REDUNDANCY.md) for the four 1 m sites, empirical Hubble response grid, adversarial examples and paired comparisons.
+
+10. Follow the [ACS instructions](phase4_final/OPTICAL_ACS.md) for the independent archive, four-fault scaling study and count verification.
+11. Run the [formal verification](formal/README.md) with Lean 4.19.0 and the pinned mathlib revision.
 
 ## Checking the saved results
 
@@ -25,4 +40,9 @@ The scripts use the existing data and phase4_final paths. Keep the manuscript in
 uv run --frozen python scripts/optical_ccd_check.py
 uv run --frozen python scripts/optical_m45_check.py
 uv run --frozen python scripts/optical_high_check.py
+uv run --frozen python scripts/optical_lco_check.py
+uv run --frozen python scripts/optical_stability_check.py
+uv run --frozen python scripts/optical_external_check.py
+uv run --frozen python scripts/optical_acs_check.py
+uv run --frozen python scripts/optical_manuscript_check.py
 ~~~

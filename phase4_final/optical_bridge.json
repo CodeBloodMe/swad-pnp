@@ -1,0 +1,30 @@
+{
+  "bridge": {
+    "squares": 15008,
+    "contact": 7560,
+    "max_residual": 1.5543122344752192e-15
+  },
+  "boundary": {
+    "positive_groups": 7,
+    "zero_error": [
+      {
+        "delta": 0.0,
+        "budget": 3,
+        "excess": 1.914246539058695e-12,
+        "upper": 0.03141309987957319
+      },
+      {
+        "delta": 0.0,
+        "budget": 4,
+        "excess": 2.828404177535049e-12,
+        "upper": 0.03141309987957319
+      },
+      {
+        "delta": 0.0,
+        "budget": 5,
+        "excess": 0.03141309987957319,
+        "upper": 0.03141309987957319
+      }
+    ]
+  }
+}

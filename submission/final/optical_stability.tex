@@ -1,0 +1,196 @@
+\section{Stability of a missing-center ceiling}
+\label{sec:stability}
+The preceding exactness result leaves a conditioning question.
+Let $T_3,T_5$ denote intensity ceilings, each the result of
+allowing one lower-limit deletion in a square of the indicated
+side length, including its upper-only bound. Unlike $\tau$,
+these are intensities, not inverse width thresholds. If the
+rule abstains it returns no ceiling.
+Here we measure excess above the true center, not source location
+error. These objectives differ from stable measure recovery
+\cite{ebt,multi} and Fourier recovery of near-colliding sources
+\cite{collision}.
+
+\subsection{A change of rate with window size}
+Use the lifted coordinates at width floor $s$. Suppose the true
+lift $M$ is a positive exponential mixture with $M(0)=c>0$.
+Let $L,H$ be valid, finite lifted neighbor endpoints. Normalize
+all intensities in this subsection by $c$, so $M(0)=1$.
+Assume there is a reference lift
+\[
+ P(u)=\sum_{j=1}^2 w_j e^{v_j^\top u},\;
+ w_j>0,\; \sum_j w_j=1,\; \|v_j\|_\infty\le K
+\]
+such that both endpoints at each neighbor are within $\delta$
+of $P(u)$. The reference need not lie in the intervals.
+The true lift must satisfy them. Thus $\delta$ includes model
+mismatch as well as measurement error.
+
+\begin{proposition}[Sharp rates for the fragment rule]
+\label{prop:rate}
+For $0<\delta\le1$, uniformly over weights and separations,
+\[
+ 0\le T_3-1\le C_K\delta^{2/3},\qquad
+ 0\le T_5-1\le C'_K\delta .
+\]
+Both exponents are attained in order for $K\ge1$. Here all intervals must be valid before deletion.
+Section~\ref{sec:faults} treats actual faults.
+\end{proposition}
+\begin{IEEEproof}
+Validity gives the lower bounds. Orient the slope difference as
+$(a,b)$, $0\le a\le b$. For a fragment define
+$X=e^{(p-r)^\top v/2}$ and $Y=e^{(-p-r)^\top v/2}$.
+Suppose $Y=\lambda X-\beta$ on the reference atoms,
+$\lambda>0$, $\beta\ge0$. Expanding the square of
+$Y-\lambda X+\beta$ against $e^{r^\top v}d\mu(v)$ gives
+\[
+ M(0)\le
+ \frac{\lambda A}{2}+\frac{B+\beta^2 C}{2\lambda}
+ +\frac{\beta E}{\lambda}-\beta D .
+\]
+Here $A,B,C,D,E$ are the five interval endpoints in the earlier
+proposition. For the reference values the expression equals one.
+The sharp fragment maximum is at most this expression, which
+is bounded above by $1+J\delta$, with
+\[
+ J=\frac{\lambda}{2}+\frac{1+\beta^2+2\beta}{2\lambda}+\beta .
+\]
+We need a bounded secant, not a lower bound on source separation.
+
+For $T_5$ take $p=(1,0)$ and $r=(1,2)$. Then
+$X=e^{-v_2}$ and $Y=e^{-v_1-v_2}$. If $b>0$, the two points
+lie on $Y=qX^{1+a/b}$ for some $q>0$. The secant has nonpositive
+intercept by convexity. Its slope lies between $e^{-K}$ and
+$2e^K$ by the derivative bounds at the endpoints. Also
+$\beta\le\lambda e^K$. For $b=0$ use $\lambda=Y/X$ and $\beta=0$.
+Reflecting both offsets and reversing the atom order gives the
+same estimates with a distinct lower site. One survives any deletion.
+
+For $T_3$ take $p=(-1,1)$ and $r=(1,1)$.
+Now $X=e^{-v_1}$ and $Y=e^{-v_2}$. For $a>0$ the power is
+$b/a\ge1$. The secant lies between $e^{-2K}$ and
+$(b/a)e^{2K}$, with $\beta/\lambda\le e^K$. Thus $J$ is at most
+a constant depending on $K$ times $1+1/a$. Reflection again
+protects against a deletion. Independently the horizontal pair
+has reference ceiling
+$\sqrt{1+4w_1w_2\sinh^2(a/2)}\le\cosh(a/2)$.
+Perturbing its caps adds at most $O_K(\delta)$ since both reference
+values lie in $[e^{-K},e^K]$. Use this pair for
+$a\le\delta^{1/3}$ and the secants otherwise.
+
+For sharpness set $M(u)=\cosh(h u_1+u_2)$, $h\downarrow0$,
+and $L,H=M\mp h^3$. In the inner square the smallest lifted
+cap is $\cosh h+h^3$ and the horizontal pair attains it.
+Every independent fragment there uses two different diagonals.
+With vertical lower site the exact ratios are
+\[
+ x=\cosh(1)/Q,\; y=\cosh(h)/Q,\;
+ Q^2=\cosh^2(1)+\sinh^2 h .
+\]
+Relax just $D$ by $h^3$. For
+$k(x,y)=xy+\sqrt{(1-x^2)(1-y^2)}$, we have
+$-h\,\partial_x k\to\sinh(1)$ uniformly between
+$x-h^3/Q$ and $x$. The smaller diagonal prefactor is
+$\cosh(1-h)$ and its exact bound is one. The mean-value theorem
+therefore gives at least $1+(\sinh(1)+o(1))h^2$ even before
+relaxing the other endpoints. Horizontal lower sites have $x<y$
+and give only diagonal bounds. Since $\sinh(1)>1/2$, the horizontal
+pair wins for small $h$. Finally $M+h^3$ is itself an admissible
+lift on both windows, giving $T_5\ge1+h^3$.
+\end{IEEEproof}
+
+\topic{Why the rate is rule-specific.}
+With all eight intervals reliable, a different $3\times3$ argument
+already gives linear precision. Write $m=(v_1+v_2)/2$ and take
+the two diagonals $p,r$. For a unit vector $(u_1,u_2)$ define
+\[
+ g(v)=u_1\sinh(p^\top(v-m)/2)+u_2\sinh(r^\top(v-m)/2).
+\]
+Choose the vector orthogonal to the two hyperbolic sine values
+at $v_1$. Oddness makes $g$ vanish at $v_2$ as well. In $g^2$
+the constant coefficient is $-1/2$, all other exponents are
+neighbors, and the absolute coefficient sum is bounded in terms
+of $K$. Integrating $g^2\ge0$ gives a linear ceiling by replacing
+each neighbor with the endpoint of the appropriate sign. The
+reference attains equality. Infimizing over these squares
+gives an observable bound. It can require two opposite lower sites.
+Proposition~\ref{prop:rate} is not a minimax claim over all tests.
+
+\subsection{Pixel integration and uncertain optical blur}
+Average each isotropic spot of width $t\in[s,S]$ over a
+uniform square pixel of side $w$ in sample units, with the same
+response at each site. Integration is a positive mixture of
+translated spots, so the lifted representation remains valid.
+The number of atoms generally increases. We bound the effect of
+this change instead of identifying a pixel average with a point
+sample at a fitted effective width.
+
+\begin{proposition}[Transfer to integrated measurements]
+For two such spots, take $w_j$ as their fractions at the origin
+and $v_j$ as the gradients of their log pixel averages there.
+With $P$ as above and $M$ normalized by the integrated center,
+\[
+ \begin{gathered} P(u)\le M(u)\le e^{\kappa\|u\|^2}P(u),\\
+ \kappa=\max_{t\in\{s,S\}}\left(
+ \rho-\frac{1}{2t^2}+\frac{w^2}{24t^4}\right).\end{gathered}
+\]
+Hence Proposition~\ref{prop:rate} applies with
+\[
+ \delta=\max_{u\ne0}\{H(u)-L(u)
+             +(1-e^{-\kappa\|u\|^2})H(u)\}
+\]
+on the chosen window when $\delta\le1$.
+\end{proposition}
+\begin{IEEEproof}
+For one component centered at $z$, weight the aperture offset
+$Z$ by $e^{-\|Z-z\|^2/(2t^2)}$ within the square and normalize.
+The ratio of lifted response to its central value equals
+\[
+ e^{(\rho-1/(2t^2))\|u\|^2}
+ \mathbb E\,e^{(z-Z)^\top u/t^2}.
+\]
+The coordinates are independent truncated Gaussians.
+For completeness, under any linear tilt their variances are
+at most $w^2/12$. For two independent copies of one coordinate,
+let $d$ be their absolute difference. Relative to zero tilt the
+density of $d$ is multiplied up to normalization by the average
+of $\cosh(2\theta m)$ with weight $e^{-m^2/t^2}$ over
+$|m|\le(w-d)/2$, where $m$ is their midpoint and $\theta$ the
+total tilt. This average decreases with $d$, hence the second
+moment of $d$ cannot increase. At zero tilt the symmetric density
+decreases in absolute distance and has variance no greater than
+the uniform law. Integrating the log moment generating function's
+second derivative twice gives the upper bound. Jensen gives the
+lower bound. Related optimal variance proxies are studied
+in~\cite{truncated}. The expression defining $\kappa$ is convex
+in $t^{-2}$, so the endpoints suffice. Sum the two component
+bounds and use $M-P\le(1-e^{-\kappa\|u\|^2})H$.
+\end{IEEEproof}
+This normalized error is an analysis quantity. Saturated neighbors
+can make it infinite. Protection still holds with censored caps,
+but finite excess is then not guaranteed by this proposition.
+
+\subsection{From counts to simultaneous intervals}
+Assume independent shot and read contributions
+$Y\sim{\rm Pois}(\mu)+\mathcal N(0,R^2)$ in electrons, with
+rounding step $\Delta$. For either sign and $0<z<3$ the centered
+log moment generating function is bounded by
+$(\mu+R^2)z^2/[2(1-z/3)]$, by the exponential series.
+Chernoff's bound and a union bound over $N$ readings give
+simultaneous coverage at least $1-\alpha$ by inverting
+\[
+ |y-\mu|\le\sqrt{2t(\mu+R^2)}+t/3+\Delta/2,\quad
+ t=\log(2N/\alpha).
+\]
+At an upper clip keep the lower bound on $\mu$, and at
+a lower clip keep the upper bound.
+For an additional ten-frame median bias estimate, allocate half
+the failure budget to each stage. Add $\Delta/2+R\Phi^{-1}(1-p)$
+for bias error, where $\Pr\{{\rm Bin}(10,p)\ge5\}=\alpha/(4N)$,
+assuming independent Gaussian bias frames. These are simultaneous
+statements for the specified population. Selecting peaks after
+measurement requires coverage of the full searched region.
+At a genuinely optical center, on this event a valid mixture
+cannot be rejected if all upper limits and all but one lower
+limit are valid. Unmodelled detector effects, underestimated
+read noise and an incorrect blur floor can invalidate protection.

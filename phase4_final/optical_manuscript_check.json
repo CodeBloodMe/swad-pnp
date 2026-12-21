@@ -1,0 +1,51 @@
+{
+  "tables": {
+    "raw": {
+      "rows": 4,
+      "values": 16
+    },
+    "repair": {
+      "rows": 5,
+      "values": 20
+    },
+    "ccd": {
+      "rows": 7,
+      "values": 14
+    },
+    "stars": {
+      "rows": 11,
+      "values": 33
+    },
+    "high": {
+      "rows": 4,
+      "values": 12
+    },
+    "budget": {
+      "rows": 5,
+      "values": 20
+    },
+    "lower": {
+      "rows": 3,
+      "values": 9
+    },
+    "lco": {
+      "rows": 6,
+      "values": 24
+    },
+    "sensor": {
+      "rows": 8,
+      "values": 32
+    },
+    "transfer": {
+      "rows": 9,
+      "values": 36
+    },
+    "acs": {
+      "rows": 6,
+      "values": 24
+    }
+  },
+  "values": 240,
+  "citations": 32,
+  "ordered": true
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "chunk": "aa",
+    "bytes": 94371840,
+    "sha256": "3cf9036484bddc48a2b82499f5f8b476459e5b30653d47550ebae1353f1aacaa"
+  },
+  {
+    "chunk": "ab",
+    "bytes": 94371840,
+    "sha256": "5810fabd834b71b371cbbadc984d240cc105ceabb3800fc8f059aefc5d33b011"
+  },
+  {
+    "chunk": "ac",
+    "bytes": 94371840,
+    "sha256": "6a31b8a793727a4801fb8e0ac37b3d96b8a0f20ed7269a252b3d1cd6efec1f86"
+  },
+  {
+    "chunk": "ad",
+    "bytes": 94371840,
+    "sha256": "107df0186049a916060c00c72454cdda92536c77026b0bcd48b9fc36604ff7c8"
+  },
+  {
+    "chunk": "ae",
+    "bytes": 94371840,
+    "sha256": "35916b5c3fae9627a728b25d8947a1ce92576e57347142ab10ef2a19eed27800"
+  },
+  {
+    "chunk": "af",
+    "bytes": 94371840,
+    "sha256": "83b01f848327cfbabd42976ae493e3b7567de1c827b7fbe60a6a50e662b2e022"
+  },
+  {
+    "chunk": "ag",
+    "bytes": 94371840,
+    "sha256": "67f87fe8061f331e814e140fc55e70c7def3b31f057ee96219575235b8010ef0"
+  },
+  {
+    "chunk": "ah",
+    "bytes": 94371840,
+    "sha256": "f820f265683be9254708e9c32b03d7f96e6b3971565e00eb9df0c87b362a27d8"
+  },
+  {
+    "chunk": "ai",
+    "bytes": 94371840,
+    "sha256": "7e1cb8aaea8b31002694e039c4ea58433606dfc5ace0102ddc8a6204a22e7453"
+  },
+  {
+    "chunk": "aj",
+    "bytes": 94371840,
+    "sha256": "98e5804c8ac89fa50df88b0708f4b0846676657dc415361bcf2df73a29903895"
+  },
+  {
+    "chunk": "ak",
+    "bytes": 94371840,
+    "sha256": "28c0fd38e0db56acacc32597fb8ee76c2eccd46359bab0713adc9b9bd5518899"
+  },
+  {
+    "chunk": "al",
+    "bytes": 94371840,
+    "sha256": "211381a20bb3ec68f2f5f616740ea3b40bd5fee89971854960f2a3ce0ff47cb4"
+  },
+  {
+    "chunk": "am",
+    "bytes": 94371840,
+    "sha256": "4d9dd0e7674c9f9066c523fe0d3a3595f9684b2664b6cdbc0707d8f50ef275ec"
+  },
+  {
+    "chunk": "an",
+    "bytes": 94371840,
+    "sha256": "9958a09c3bd56085bfb048ad19a5f72ea1827c513b12b1926f82d3e59ed9e1d3"
+  },
+  {
+    "chunk": "ao",
+    "bytes": 73261790,
+    "sha256": "c6871cc38a5c6d4dbff2ceddadac0396d2b246e39c0986f0429b146bc28c13ad"
+  }
+]

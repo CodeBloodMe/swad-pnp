@@ -1,0 +1,42 @@
+{
+  "upper": {
+    "precision": 1.109527113234273,
+    "width": 0.6712990652415803,
+    "train": {
+      "stamps": 448,
+      "failures": 0,
+      "positions": 0,
+      "upper_flags": 0,
+      "two_flags": 1,
+      "two_skips": 0
+    },
+    "test": {
+      "stamps": 448,
+      "failures": 0,
+      "positions": 0,
+      "upper_flags": 0,
+      "two_flags": 0,
+      "two_skips": 0
+    }
+  },
+  "joint": {
+    "precision": 1.1195673842974627,
+    "width": 0.6682821839283927,
+    "train": {
+      "stamps": 448,
+      "failures": 0,
+      "positions": 0,
+      "upper_flags": 0,
+      "two_flags": 0,
+      "two_skips": 0
+    },
+    "test": {
+      "stamps": 448,
+      "failures": 0,
+      "positions": 0,
+      "upper_flags": 0,
+      "two_flags": 0,
+      "two_skips": 0
+    }
+  }
+}
