@@ -1,0 +1,130 @@
+\subsection{Is the four-fault exponent minimax?}
+\label{sec:mass}
+The answer depends on what a rule must protect. In the
+accuracy class of Proposition~\ref{prop:faults}, even the
+caps at faulty sites approximate a bounded two-spot reference
+after normalization by the unknown center. We now let the
+estimator use this promise. Its output need not bound every
+positive mixture outside that class.
+
+\topic{Relation to earlier work.}
+Annihilating polynomials are classical in Prony recovery
+\cite{prony}. Related tools include generalized moment
+extrapolation~\cite{beurling}, completion of Laurent moment
+sequences with gaps~\cite{zalar}, and polynomial moment
+comparison for sparse mixtures~\cite{wuyang}. Pointwise Remez
+bounds~\cite{remez} constrain exponential sums using sets of
+positive measure. We ask for the conditioning of one missing
+value on a discrete punctured axis. We neither recover the
+nodes nor require a minimum separation.
+
+\begin{proposition}[Sharp axial recovery constant]
+\label{prop:axial}
+Let $r\ge1$, $K>0$ and
+$y_j=\sum_{i=1}^r c_i x_i^j$ with $c_i>0$,
+$e^{-K}\le x_i\le e^K$. Repetitions are allowed.
+Write $y$ for the samples at $1\le |j|\le r$ and $c=y_0$.
+There is a nonnegative estimator $G$ on the entire sample
+space, exact on these data, with sharp Lipschitz constant
+\[
+ C_{r,K}=(2\cosh(K/2))^{2r}\big/\binom{2r}{r}-1
+\]
+from the maximum norm to absolute error. For caps alone
+$0\le h_j-y_j\le\delta c$, the minimax relative error is
+\[
+ \inf_{\widehat c}\sup_{y,h}
+ |\widehat c(h)/c-1|=\tfrac12 C_{r,K}\delta+o(\delta)
+\]
+as $\delta\downarrow0$ for fixed $r,K$.
+\end{proposition}
+\begin{IEEEproof}
+Put $l=e^{-K}$, $u=e^K$. Take the convex hull of
+polynomials
+\[
+ p(X)=\prod_{i=1}^r (X-z_i)/(1+z_i),\qquad z_i\in\{l,u\}.
+\]
+It includes every such product with $z_i\in[l,u]$ since
+each normalized factor interpolates linearly in $1/(1+z_i)$.
+Write $p(X)^2=\sum_{j=-r}^r a_j X^{j+r}$. Signs alternate
+and $\sum_j|a_j|=1$. In a product of two vertex polynomials
+the central coefficient magnitude is the degree-$r$
+elementary symmetric sum of the $2r$ roots divided by the
+product of their one-plus-root factors. By arithmetic and
+geometric means it is at least
+\[
+ \binom{2r}{r}\prod_{i=1}^{2r}\frac{\sqrt{z_i}}{1+z_i}
+ \ \ge\ (1+C_{r,K})^{-1}.
+\]
+Expansion of a convex combination preserves this bound since
+all central signs are $(-1)^r$. Thus each functional
+$F_p(h)=-\sum_{j\ne0}a_jh_j/a_0$ has coefficient one-norm
+at most $C_{r,K}$.
+
+For exact samples,
+\[
+ a_0(c-F_p(y))=\sum_i c_i x_i^{-r}p(x_i)^2\ge0.
+\]
+Choosing the actual nodes as roots gives equality. Define
+$G$ by the maximum of $F_p$ for even $r$ or the minimum for
+odd $r$, clipping the result below at zero. These operations
+preserve the Lipschitz bound.
+
+To see sharpness, take distinct interior nodes. The map from
+weights and nodes to the $2r$ samples is locally invertible.
+Indeed a left null vector would give a Laurent polynomial
+without constant term vanishing with its derivative at all
+nodes. Multiplication by $X^r$ gives a polynomial of degree
+at most $2r$ with $r$ double roots and zero middle coefficient.
+The only possible nonzero multiple of the squared annihilator
+has nonzero middle coefficient, a contradiction. Differentiating
+the square identity with $p$ fixed at these nodes gives
+$dc=F_p(dy)$ since the roots are double. As all nodes approach
+$u$ through distinct interior values the coefficient norm
+tends to $C_{r,K}$. No exact extension can improve it.
+
+For the cap experiment abbreviate $C=C_{r,K}$ and use
+$G(h-\delta G(h)\mathbf1/2)$. Since $|G(h)-c|\le C\delta c$,
+the relative error is at most $C\delta(1+C\delta)/2$.
+Conversely, at any fixed regular point let $v$ be the signs
+of the coefficients of its differential. The two sample
+vectors $y\pm(1-\epsilon)\delta c v/2$ are realizable for
+small $\delta$ by local invertibility, for fixed
+$0<\epsilon<1$. Their componentwise maximum is a common
+valid cap vector because both masses tend to $c$. Any
+estimate incurs relative error at least the absolute mass
+difference divided by the sum of the two masses. Dividing
+by $\delta$, taking the lower limit, sending $\epsilon$ to
+zero and then moving the nodes toward $u$ gives $C/2$.
+\end{IEEEproof}
+
+\topic{Consequence for the full window.}
+Restore the unknown scale $c=M(0)$. In the class of
+Proposition~\ref{prop:faults} write $h$ for the unnormalized
+lifted caps on one axis. Then $\|h-cP\|_\infty\le\delta c$
+there. Thus $G(h)$ with $r=2$ has relative error at most
+$C_{2,K}\delta$ regardless of the lower faults. For
+$C_{2,K}\delta<1$, dividing by $1-C_{2,K}\delta$ gives
+a ceiling within this promised class. Conversely, constant
+lifts of masses $1$ and $1/(1+\delta)$ share all caps equal
+to one and all lower limits equal to $1/(1+\delta)$.
+They force relative error at least $\delta/(2+\delta)$.
+Thus full-window minimax relative error is of linear order
+even at four faults. The sharp axial constant concerns a
+different, one-sided experiment with exact sparse signals.
+
+For even $r$ the square gives a \emph{lower} bound at exact
+moments of arbitrary mixtures. Treating it as a universal
+upper certificate would reverse the inequality. Theorem~\ref{thm:site}
+instead uses lower limits to obtain linear excess at four
+faults while protecting the full positive-mixture class.
+
+\topic{Implementation.}
+For $r=2$ there are three distinct vertex polynomials.
+The inequality $G(h)\le t$ for $t\ge0$ is copositivity
+of the matrix of the integrated square in this basis with
+the central moment set to $t$. We use bisection and the
+order-three criterion of~\cite{copothree}. The maximum
+exact-data error was below $7\times10^{-13}$ in 4,096
+unit-mass trials including coincident nodes. We checked the
+shifted bound on 12,288 perturbed inputs and the double-root
+identities in rational arithmetic through $r=8$.

@@ -1,0 +1,110 @@
+\documentclass[review,onefignum,onetabnum,onethmnum]{siamonline250211}
+\usepackage{amssymb,booktabs}
+\setlength{\headheight}{16pt}
+\definecolor{accent}{RGB}{0,88,114}
+\headers{Optical bounds with unreliable neighbors}{Anonymous manuscript}
+\title{When does knowing the fault budget help?\\
+Sharp optical bounds for a missing pixel}
+\author{Anonymous manuscript}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{U_{\rm all}}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\maketitle
+\begin{abstract}
+How bright can a missing detector pixel be if an unknown subset of its
+neighbors supplies valid but arbitrarily loose upper limits?
+We study nonnegative mixtures of a finite optical response library.
+We distinguish the number of loose limits at which we assess precision
+from the number against which the estimator must protect.
+Two order statistics determine the optimal worst-case brightness ratio.
+Once the two budgets sum to at least the number of neighbors minus one,
+additional knowledge of the protection budget cannot help.
+We derive the exact library-specific transition as a function of measurement
+slack and independent multiplicative response uncertainty.
+We certify the transitions on two sampled Hubble response grids using
+rational arithmetic. With eight neighbors and one loose limit, the
+critical slack is 4.7 percent for expanded offsets and 31.9 percent for
+central offsets. On 540 unsaturated targets in twelve held-out fields,
+the pointwise bound was 5.9 percent tighter than a geometric comparison
+with identical library protection. Short-exposure reference intervals
+were available for 532 of these targets and 33 full-well targets.
+The latter check requires extrapolation of the reference model.
+The optical guarantees are conditional on valid measurements and the
+specified response class.
+\end{abstract}
+\begin{keywords}
+optimal recovery, saturation, point spread functions, inverse problems, robust estimation
+\end{keywords}
+\begin{MSCcodes}
+94A08, 90C05, 65J22
+\end{MSCcodes}
+
+\section{Introduction}
+\label{sec:intro}
+A short exposure can reveal the core of a star whose center saturates
+in a longer exposure. Without the short image, a useful question is
+whether any plausible optical scene can be as bright as a proposed
+central intensity. The value of a neighboring pixel may itself be
+inflated by a transient event. Such a measurement can retain a valid
+upper limit while losing almost all precision. Knowing that only a few
+neighbors are affected sounds valuable. We determine when that
+information changes the best possible worst-case bound.
+
+Consider two explanations for the same observation. The dimmer source
+may need a few unusually large positive disturbances. The brighter
+source has less room for such disturbances, yet may need them at
+different sites. A universal upper bound must allow the brighter source
+even if it requires many disturbances. A known budget limits both
+explanations. We show that their compatibility is determined by the
+overlap of two intervals in a single unknown scale.
+
+\paragraph{Relation to prior work}
+Extremizing a functional over a feasible set is fundamental to
+conservative inference and optimal recovery
+\cite{stark,ettehad}. Cai and Low \cite{cai} distinguish coverage and
+performance classes using a between-class modulus for statistical
+confidence intervals. We study a deterministic, multiplicative loss
+with different budgets for the two explanations.
+
+The directed counts used below have a close precedent. Cassuto et
+al.~\cite{cassuto}, Definition~2 and Proposition~3, compare two discrete
+words under one-sided errors. At unit slack and a fixed pair of
+brightnesses our equal-budget compatibility test reduces to the same
+directed comparison without a magnitude limit. Sparse state estimation
+also uses the support of competing explanations \cite{fawzi}.
+Here the intensities are positive, the relative brightness is unknown,
+and both shapes range over a convex hull. Optimizing this continuous
+ratio leads to a sharp threshold for the value of the budget and a
+computable tolerance for response error. We make no priority claim
+for the counting argument, linear programming duality or feasible-set
+inference.
+
+Optical rejection filters \cite{rhoads}, Laplacian edge tests
+\cite{lap} and learned detectors \cite{deep,kwon} aim to identify
+contaminated pixels. Sparse deconvolution \cite{bernstein} seeks
+source locations and amplitudes. For saturated stars, Anderson's
+hst1pass routine \cite{anderson} uses charge redistributed along
+columns to recover stellar flux. Total stellar flux and a single
+pre-clipping pixel mean are different quantities. Our input can
+exclude the entire central column. We require an upper bound on one
+optical sample. A lower measurement above that bound rules out the
+declared model but cannot identify the contaminant. A compatible
+optical mixture can coexist with a temporal artifact label.
+
+\paragraph{Organization}
+Section~\ref{sec:model} gives a sharp ambiguity formula and separates
+universal from known-budget protection. Section~\ref{sec:error}
+derives an exact uncertainty threshold. Section~\ref{sec:algorithm}
+constructs computable certificates. We then study measured response
+grids and independent short and long exposures. The supplement reports
+controlled faults, model sensitivity and a secondary comparison with
+temporal masks.
+
+\input{theory.tex}
+\input{camera.tex}
+\input{discussion.tex}
+\input{references.tex}
+\end{document}

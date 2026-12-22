@@ -1,0 +1,116 @@
+[
+  {
+    "file": "test_00.bin",
+    "first": 0,
+    "last": 67108863,
+    "sha256": "a7303502fa04b15775067f86511277a5302750da404a3c6cff2a5de959c68e4e"
+  },
+  {
+    "file": "test_01.bin",
+    "first": 67108864,
+    "last": 134217727,
+    "sha256": "4ffad9952feef57363859a0e7137d85ad2cb8b834083486b839f272aa4f5dd23"
+  },
+  {
+    "file": "test_02.bin",
+    "first": 134217728,
+    "last": 201326591,
+    "sha256": "74ecf6714647499c6e6c38442f77adae1b752d29608633cb4bcc547982fc3f12"
+  },
+  {
+    "file": "test_03.bin",
+    "first": 201326592,
+    "last": 268435455,
+    "sha256": "3a811e797f57635cf8f5a57cc177dd8f7b5ac8cacbed2421e2b5532a31b3c6d8"
+  },
+  {
+    "file": "test_04.bin",
+    "first": 268435456,
+    "last": 335544319,
+    "sha256": "4a975f55a3573d3cefe679359c9acbe4c31c83aa3eb1f8a512f32776b2cc5e33"
+  },
+  {
+    "file": "test_05.bin",
+    "first": 335544320,
+    "last": 402653183,
+    "sha256": "de43331ce3b5935a0ea8077c8c6f44cf51d49f8ad8a44922c5030df123215b53"
+  },
+  {
+    "file": "test_06.bin",
+    "first": 402653184,
+    "last": 469762047,
+    "sha256": "91c44212d2c63c2bd569734156441ba9fd8d3f0e7d07b37dcc93d0bd1cd5b653"
+  },
+  {
+    "file": "test_07.bin",
+    "first": 469762048,
+    "last": 536870911,
+    "sha256": "271a1c0998c7248398ab5439abb8245487d7c30f749aaa06313bfa7586a29141"
+  },
+  {
+    "file": "test_08.bin",
+    "first": 536870912,
+    "last": 603979775,
+    "sha256": "828054d28d46db9f088b6eb87047583cff9259d713593b6961c7c5fd9cf52fca"
+  },
+  {
+    "file": "test_09.bin",
+    "first": 603979776,
+    "last": 671088639,
+    "sha256": "7a7b20c98688bc8324b8cad7a548e4d02797ea81c9d0f4d84904441591bfe695"
+  },
+  {
+    "file": "test_10.bin",
+    "first": 671088640,
+    "last": 738197503,
+    "sha256": "9b655c291e5a292fadf4a31ce982ea91b13bf35f27794bc0bb32f92ee523359c"
+  },
+  {
+    "file": "test_11.bin",
+    "first": 738197504,
+    "last": 805306367,
+    "sha256": "89b24b517de0cc3937d097378ab9a83d69aa0892f070eee82dc1a3791ea98136"
+  },
+  {
+    "file": "test_12.bin",
+    "first": 805306368,
+    "last": 872415231,
+    "sha256": "ff977c4cdfb617470d7f605c8eb292fb48e1a9a3f9d91c99362fa3cf2932331c"
+  },
+  {
+    "file": "test_13.bin",
+    "first": 872415232,
+    "last": 939524095,
+    "sha256": "6c18c0aeaa032708e6378af060b84fc3a151556bfc57701d61e234ac039b88e6"
+  },
+  {
+    "file": "test_14.bin",
+    "first": 939524096,
+    "last": 1006632959,
+    "sha256": "8386c69365c73d4853942d3f2f1ced87bc80432fea435ee48c4b37e259d0e9b5"
+  },
+  {
+    "file": "test_15.bin",
+    "first": 1006632960,
+    "last": 1073741823,
+    "sha256": "d66ae741f6c702cf8d070cc66f7a19271fb8a233c40783a91ab2e74c69f7ae04"
+  },
+  {
+    "file": "test_16.bin",
+    "first": 1073741824,
+    "last": 1140850687,
+    "sha256": "01258fde2e88b46921d1ebe1da7228a87c1f224661316b18b1a8e559dd3336fe"
+  },
+  {
+    "file": "test_17.bin",
+    "first": 1140850688,
+    "last": 1207959551,
+    "sha256": "eb751fcb72304cbab2357b3d34722226513ec6655cb65f24a21c906857ce0c43"
+  },
+  {
+    "file": "test_18.bin",
+    "first": 1207959552,
+    "last": 1275068415,
+    "sha256": "1d99e2a30811d2b090009a5f2c20830408b70ab3490d6c242852804b47b758cf"
+  }
+]

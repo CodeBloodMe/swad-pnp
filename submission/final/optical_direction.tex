@@ -1,0 +1,113 @@
+\subsection{Which direction of error costs precision?}
+An inflated lower reading can contradict the true intensity.
+A depressed one can hide a useful constraint. The two events
+have different effects on the same order statistic.
+
+\begin{proposition}[Directional fault budgets]
+\label{prop:direction}
+Keep the assumptions of Proposition~\ref{prop:faults}, with
+$0\le s\le k\le7$. Allow at most $s$ sites with
+$L(u)<P(u)-\delta$. For fixed $K\ge1$ the paired rule protects
+the center, and as $\delta\downarrow0$,
+\[
+ \sup(B_k-1)=
+ \begin{cases}
+ \Theta_K(\delta) & k+s\le6,\\
+ \Theta_K(\delta^{2/3}) & k+s\ge7,\ 2k+s\le13,\\
+ \Theta_K(1) & 2k+s\ge14 .
+ \end{cases}
+\]
+The last case admits excess at least $1/64$ at zero error.
+\end{proposition}
+\begin{IEEEproof}
+Deleting groups touched by unreliable lower limits proves
+protection. For precision consider any passing center and any
+witnessing deletion set. Call a side useful if
+$L(u)\ge P(u)-\delta$. Replacing each useful lower endpoint
+by $P(u)-\delta$ only relaxes its tests, since the coefficients
+of lower limits are nonpositive throughout the orthant.
+This comparison need not preserve validity for the true lift.
+
+Among the seven disjoint pairs at least $7-k-s$ remain
+with both sides useful. If this number is positive, the
+cancelling square gives $B_k\le1+6e^{4K}\delta$. For every
+budget the constant reference with $L=1$, $H=1+\delta$
+admits the trial constant lift $1+\delta$.
+
+Even if no complete pair is guaranteed, at most
+$\lfloor s/2\rfloor$ pairs lose both sides. When $2k+s\le13$
+a surviving pair has a useful side. The proof of
+Proposition~\ref{prop:boundary} applies with that side:
+the opposite caps suffice for $g\le\delta^{1/3}$ and the
+one-sided secant gives excess $O_K(\delta/g)$ otherwise.
+
+For sharpness in the middle case $4\le k\le6$. Use the
+$\cosh(tu_1+u_2)$ example with $\delta=t^3$. Delete the four
+height-one groups listed earlier and any $k-4$ of the three
+height-two groups. Suppress just the negative-height lower
+endpoint in each of the $7-k$ remaining height-two groups.
+This costs at most $s$ sites. Every retained matrix is unchanged
+from the four-deletion construction, since a lower limit enters
+only its own group. Hence $1+ct^2$ still passes.
+
+Finally use the separated example $\cosh((u_1+3u_2)/4)$.
+Delete $k$ of its seven listed groups and suppress both
+endpoints in each of the other $7-k$, using $14-2k\le s$
+sites. At $z=1+1/64$ the suppressed blocks remain positive
+definite since every cap is at least $\cosh(1/4)\ge1+1/32$.
+In the opposite-sign tests the expression $F$ above, now
+with half-projections on $(1,3)/4$, satisfies
+$|F|\ge\sinh(1/8)$ on the nonnegative unit sphere since
+the coefficients sum to at least one. Thus $F^2\ge1/64$
+covers the change $D_0/64$ since $D_0\le1$. The upper-only
+ceiling also admits this center. A single axial pair gives
+a uniform $O_K(1)$ upper bound.
+\end{IEEEproof}
+
+\topic{When a positive reading also raises its cap.}
+At $k=4$ the linear guarantee holds for $s\le2$. It can fail
+even for $s=0$ if cap accuracy is dropped at faulty sites.
+Start from the separated example with exact endpoints and
+increase both endpoints by one at $(0,\pm1),(0,\pm2)$.
+Delete the two groups using those lower limits. Opposite-sign
+tests only relax. For the same-sign tests orient both projections
+positively. The remaining possible midpoints are
+$(-1,1),(1,1),(2,1),(-1,2),(1,2)$. In every such test at
+least one of $p,r,e$ is an affected site. Indeed, if none
+were vertical then $p_1,r_1$ would be distinct nonzero integers
+of the same parity in $[-2,2]$, forcing $d_1=0$.
+
+At $z=1$, if $p$ or $r$ is affected, equality would force
+both corresponding coefficients to vanish. The other block
+is positive definite. If $e$ is affected, equality requires
+$u_1u_4=u_2u_3=0$. At most two coefficients can remain,
+with distinct projected exponents because $p,r$ are distinct
+and have distinct positive projections (their half-difference
+is a nonzero neighbor). The two exponential columns at the
+two atoms are then independent. In either case the form is
+strictly positive on the nonnegative unit sphere. Finiteness
+and compactness give a fixed positive excess. All upper limits
+remain valid. Thus a guarantee on the direction of the lower
+error cannot substitute for accurate caps.
+
+\topic{Independent numerical check.}
+We minimized each quadratic on the unit simplex by solving
+the stationary equations on every face. A singular stationary
+system at a minimum permits motion along a null direction to
+a smaller face at equal value. The resulting rejection counts
+agreed with the eigenvalue test on all 32 endpoint configurations
+(two families, eight parameter settings in total, four masks
+per setting). Each group sees just two lower endpoints, so
+the four masks give the cost of releasing that group by zeroing
+neither, either or both. Summing the cheapest required costs
+gives the minimum over all $4^{10}$ joint masks.
+
+At excess $1/64$ the separated example required $2(7-k)$
+suppressions for $0\le k\le7$. At excess $t^2/8$ the near-tie
+example required $7-k$ for $4\le k\le7$ at all five scales
+$t=2^{-5},\ldots,2^{-9}$. At $t=1/8$ even the unsuppressed
+data admitted that excess. The asymptotic separation need
+not appear at coarse scales. With the four positive shifts,
+only two groups rejected $1+1/64$. Lean checks the two
+counting inequalities via the survival lemmas. The directional
+rates and the cap counterexample here are analytic proofs.

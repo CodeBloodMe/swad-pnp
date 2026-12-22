@@ -1,0 +1,259 @@
+\section{Introduction}
+A bright pixel can be the center of a star or the result of
+a particle hit. When the pixel saturates, its code gives only
+a lower limit on intensity. A neighboring particle hit causes
+a second problem. It can inflate a neighbor's lower limit
+past its optical signal while leaving its upper limit valid
+but almost useless. How large a central signal must a
+conservative decision rule still allow?
+
+We study the price of this uncertainty in two stages. First,
+we withhold the center and retain only upper limits on the
+neighbors. We ask for the best multiplicative precision
+compatible with protection of every allowed optical mixture.
+We compute the price of each additional loose reading directly
+from measured point spread functions (PSFs). Second, we ask
+how much precision reliable lower limits can restore. Here a
+fault affects a physical site. Discarding the opposite site as
+well can change the error exponent.
+
+\topic{Related work.}
+Rhoads~\cite{rhoads} used a PSF filter to reject cosmic rays
+in a single exposure. Van Dokkum~\cite{lap} used Laplacian
+edges and local structure. DeepCR~\cite{deep} and
+Cosmic-CoNN~\cite{lco} address detection using annotated
+images. Our target is an upper limit before clipping. It is
+possible to exclude an optical explanation without identifying
+the cause. Conversely, an event may be observationally
+compatible with a brighter optical source. We report agreement
+with the masks separately from the mathematical guarantees.
+
+Conservative inference for inverse problems has a long
+history~\cite{stark}. Saturation and outliers in deconvolution
+\cite{cho}, uncertain forward models~\cite{korolev,bungert}
+and fault detection by model invalidation~\cite{fault} all
+motivate set-valued observations. The linear programming
+duality used below is standard. Our calculation identifies
+the worst compatible brightness ratio when protection must
+hold for every valid cap but precision is evaluated under
+sparse cap inflation. We give matching optical mixtures
+and a finite family of linear bounds attaining every budget
+simultaneously.
+
+Cai and Low~\cite{cailow} use between-class moduli to
+study statistical adaptation. Directed counts of unequal
+coordinates arise in asymmetric coding~\cite{etzion}.
+Here both counts depend on an unknown brightness ratio.
+Their order statistics give an exact threshold beyond
+which knowing a fault budget cannot improve precision.
+Correction of sparse errors already involves a $2k$ support
+condition in linear state estimation~\cite{fawzi}.
+Bernstein and Fernandez-Granda~\cite{bernstein} treat point
+sources and sparse outliers under Gaussian sampling. We do
+not attempt to localize the sources. We show how to count
+the lower readings needed to preserve a candidate center,
+and exhibit a four-fault case where two separately robust
+rules both lose linear precision but a common deletion
+decision retains it.
+
+\section{How much can valid but loose caps cost?}
+\label{sec:librarymain}
+Let $v^1,\ldots,v^N\in(0,\infty)^d$ be neighbor intensities
+divided by the central intensity of each optical response.
+A nonnegative mixture of these responses with center $c>0$
+has neighbors $cx$ with $x\in V=\operatorname{conv}\{v^j\}$.
+The mixing weights are fractions of the central signal.
+In particular, mixtures need not have the same total flux.
+We use eight neighbors for measured responses. The finite
+library is an assumption, not an exhaustive model of the sky.
+
+\topic{Protection and precision.}
+Call $U$ protective if $U(h)\ge c$ whenever $cx\le h$
+for some $x\in V$. Inequalities are componentwise.
+Protection applies to all positive finite caps, however
+loose. For a factor $\gamma\ge1$, evaluate precision by
+\[
+ R_k(U)=\sup \{ U(h)/c:\ cx\le h,\quad
+                  h_{G^c}\le\gamma c x_{G^c}\},
+\]
+where the supremum is over $c,x,h$ and $|G|\le k<d$.
+The locations $G$ are unknown. Writing a large positive
+value at any of them cannot invalidate a cap. The ratio
+is one for perfect prediction. Without an accurate site
+there is no finite worst-case ratio.
+
+For $|G|<d$ solve the following small linear program, using
+one row pair for each calibrated response:
+\begin{equation}
+\label{eq:bank}
+\begin{aligned}
+ r_G=\min_{w,b}\quad & b\\
+ \text{subject to}\quad &w\ge0,\quad w_G=0,\\
+ &1\le w^\top v^j\le b\qquad (1\le j\le N).
+\end{aligned}
+\end{equation}
+Let $w_G^*$ denote a minimizing vector, with the subscript
+here indexing the program. Positivity gives feasibility and
+compact objective sublevels.
+
+\begin{theorem}[Exact cost of loose caps]
+\label{thm:price}
+For each $0\le k<d$ the smallest possible worst-case ratio
+among all protective rules is
+\[
+ \inf_U R_k(U)=\gamma\max_{|G|=k} r_G,\qquad
+ r_G=\max_{x,y\in V}\min_{i\notin G} x_i/y_i .
+\]
+One rule attains these ratios without knowing $k$ or $\gamma$:
+\[
+ U_{\rm bank}(h)=\min_{|G|<d}(w_G^*)^\top h .
+\]
+If each response ratio may additionally vary by factors
+in $[e^{-\epsilon},e^\epsilon]$ independently, before mixing,
+multiply the rule by $e^\epsilon$ and the optimal ratios
+by $e^{2\epsilon}$.
+\end{theorem}
+\begin{IEEEproof}
+The dual of~\eqref{eq:bank} maximizes $\sum_j p_j$ for
+nonnegative $p,q$ satisfying $\sum_jq_j=1$ and
+\[
+ \sum_j p_jv_i^j\le\sum_jq_jv_i^j\quad(i\notin G).
+\]
+Normalize $p$ by its positive sum. The two convex combinations
+on the left and right then give $y$ and $x$, respectively.
+Conversely any $x,y$ give feasible weights by scaling the
+left combination by the minimum ratio. Strong duality gives
+the identity.
+
+Take a unit-center scene $x$ and set $h_i=\gamma x_i$
+off $G$. On $G$ take the larger of $x_i$ and
+$\gamma r_G y_i$. The same caps admit center $\gamma r_G$
+with profile $y$. Every protective rule must allow that
+brightness. This competing scene need only respect the caps.
+Requiring both explanations to have at most $k$ loose caps
+would be a different problem.
+
+Every filter protects every mixture by nonnegativity and
+the lower constraints. Their minimum therefore protects
+as well. Pad the actual loose set to size $k$.
+The corresponding filter ignores it and returns at most
+$\gamma c r_G$. This proves simultaneous attainment.
+For uncertain ratios the same argument uses the extremes
+$e^\epsilon x$ and $e^{-\epsilon}y$. A scaled filter
+protects the smaller profiles, and its value on the larger
+profiles incurs exactly the second factor $e^\epsilon$.
+\end{IEEEproof}
+
+\subsection{When does knowing the fault budget help?}
+A rule protecting \emph{all} caps may be too conservative
+if there are known to be few large positive writes.
+Let $D_{k,\ell}$ be the best ratio when assessing precision
+at budget $k$ and requiring protection only up to budget
+$\ell$, where $k\le\ell\le d$. Both budgets use the same
+$\gamma$. Thus $D_{k,d}$ is the value in
+Theorem~\ref{thm:price} and $D_{k,k}$ is the optimum under
+a known budget. This distinction also tests whether a
+single rule can adapt to unknown sparsity without loss.
+
+\begin{theorem}[Limit of budget information]
+\label{thm:known}
+Write $a_{(j)}$ for the $j$th smallest of the $d$ ratios
+$a_i=x_i/y_i$ and set $a_{(0)}=0$. Then
+\[
+ D_{k,\ell}=\max_{x,y\in V}
+ \left\{\gamma a_{(k+1)}:
+         a_{(d-\ell)}\le\gamma^2a_{(k+1)}\right\}.
+\]
+If $k+\ell\ge d-1$, then $D_{k,\ell}=D_{k,d}$ for every
+library. The threshold is sharp over positive libraries.
+\end{theorem}
+\begin{IEEEproof}
+Normalize the first center to one. The largest compatible
+center at budget $\ell$ is pointwise optimal, since every
+eligible rule must cover it. It suffices to find the largest
+$r$ for which the two neighbor vectors $x$ and $ry$ can
+produce the same caps with budgets $k$ and $\ell$. The
+smallest common caps are $h_i=\max(x_i,ry_i)$. Increasing
+them can only consume more budget. Hence we need
+\[
+ \#\{i:ry_i>\gamma x_i\}\le k,\quad
+ \#\{i:x_i>\gamma r y_i\}\le\ell .
+\]
+These are exactly the upper and lower restrictions
+$a_{(d-\ell)}/\gamma\le r\le\gamma a_{(k+1)}$.
+The interval is automatically nonempty when
+$d-\ell\le k+1$. Compactness gives attainment.
+
+For sharpness let $\gamma=1$ and take the convex hull
+of the all-ones vector and a vector with $k$ entries
+$3/2$, one entry $2$, and $d-k-1$ entries $3$.
+The unrestricted optimum is two. To reach two, $x$
+must be the second endpoint and $y$ the first, since
+the $k$ smaller ratios are at most $3/2$ and the middle
+ratio attains two only at those endpoints. The brighter
+scene then requires $d-k-1$ loose caps. A smaller second
+budget strictly reduces the optimum.
+\end{IEEEproof}
+
+\topic{Computing the known-budget value.}
+At $\gamma=1$, enumerate supports $G,F$ of respective
+sizes $k,\ell$. The common-cap constraints become
+$ry\le x$ off $G$ and $x\le ry$ off $F$. In the program
+for the two mixtures, maximize their center ratio by
+writing $ry$ as a nonnegative combination of total mass
+$r$ and $x$ as one of mass one. Its dual minimizes $b$
+under
+\[
+ 1\le w^\top v^j\le b,\qquad
+ w_i\le0\ (i\in G),\qquad w_i\ge0\ (i\in F).
+\]
+Indeed $w$ is the first inequality's multiplier minus
+the second's, each extended by zero on the omitted sites.
+The largest optimum over supports is $D_{k,\ell}$.
+These signed filters certify a ratio for a pair of supports.
+Using a negative coefficient on an arbitrarily loose cap
+in a universal brightness bound would be unsafe.
+
+\topic{Pointwise bound.}
+A worst-case optimum need not be tight for a given patch.
+The smallest protective value at those particular caps is
+\begin{equation}
+ \label{eq:exactlp}
+ U_*(h)=\max_{\lambda\ge0}
+ \left\{\sum_j\lambda_j:
+                 \sum_j\lambda_j v^j\le h\right\}.
+\end{equation}
+It too attains every minimax ratio since $U_*\le U_{\rm bank}$.
+For a test $q>U_*$, a nonnegative $w$ satisfying
+$w^\top v^j\ge1$ for all $j$ and $w^\top h<q$ certifies
+exclusion. In the other direction a convex combination
+$x$ with $qx\le h$ certifies compatibility. We reuse both
+types of certificates across peaks and solve only the
+remaining programs. This distinction between worst-case
+and pointwise tightness is testable with real data.
+
+\begin{figure}[!t]
+\centering
+\newcommand{\cellv}[1]{\colorbox{black!6}{\makebox[2.7em]{#1}}}
+\newcommand{\cellh}[1]{\colorbox{optics!22}{\makebox[2.7em]{#1}}}
+\newcommand{\cellc}[1]{\colorbox{optics}{\makebox[2.7em]{\color{white}\bfseries #1}}}
+{\footnotesize\setlength{\tabcolsep}{1pt}
+\begin{tabular}{ccc}
+\multicolumn{3}{c}{Unit center}\\[3pt]
+\cellh{.106}&\cellh{.189}&\cellh{.254}\\[2pt]
+\cellh{.311}&\cellc{1.000}&\cellv{1.176}\\[2pt]
+\cellv{.345}&\cellv{1.185}&\cellv{1.119}
+\end{tabular}\hspace{1.2em}
+\begin{tabular}{ccc}
+\multicolumn{3}{c}{Compatible brighter center}\\[3pt]
+\cellh{.681}&\cellh{1.435}&\cellh{.869}\\[2pt]
+\cellh{1.239}&\cellc{2.714}&\cellv{1.167}\\[2pt]
+\cellv{.345}&\cellv{.616}&\cellv{.502}
+\end{tabular}}
+\caption{Two measured ACS/WFC profiles at the same detector
+position and focus, scaled to different central intensities.
+Take the larger value at each neighbor as its cap. Only the
+four tinted neighbors need an increase over the left profile.
+The center is withheld. Values are rounded after comparison.}
+\label{fig:witness}
+\end{figure}

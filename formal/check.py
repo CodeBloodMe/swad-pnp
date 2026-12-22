@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as temp:
 if 'warning:' in log:
     raise RuntimeError('compiler warnings')
 results = {}
-for name in ('seven','capacity','survive','four','protection','linear','realStability','windowStability','linearAttained'):
+for name in ('seven','capacity','survivePair','survive','surviveSide','four','protection','linear','realStability','windowStability','linearAttained'):
     prefix = "'Optical."+name+"' "
     line, = [s for s in log.splitlines() if s.startswith(prefix)]
     tail = line[len(prefix):]

@@ -1,6 +1,6 @@
 {
   "lean": "4.19.0",
-  "sha256_lf": "d6e058cb3c51f76702d7b759dcc4bafde5eae0b506259b80fbe741b98d99b035",
+  "sha256_lf": "c26b81fe3a01183569c486ec0461e3ebec778aae460fec3f98b0a49f550131c7",
   "real_sha256_lf": "16edf40cc1207bccbfe7720f03da80a6152fa5df7fef6743d69b145f3834f3e7",
   "dependencies": {
     "seven": [],
@@ -9,7 +9,17 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "survivePair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "survive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "surviveSide": [
       "propext",
       "Classical.choice",
       "Quot.sound"

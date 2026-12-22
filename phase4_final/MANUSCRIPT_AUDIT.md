@@ -1,6 +1,20 @@
 # Manuscript consistency review
 
-Review baseline [a1fc5b2](https://github.com/CodeBloodMe/swad-pnp/commit/a1fc5b2b07b8c531c6c50eb269f1ae9ee94785f6). The [revised paper](../submission/final/optical_limits.pdf) contains 16 pages including the appendix. The original records are unchanged. The [follow-up study](OPTICAL_REDUNDANCY.md) adds Sections VI and XIII and Table VIII.
+## Current verification
+
+The [current PDF](../submission/final/optical_limits.pdf) has six main pages and 25 pages including appendices and references. SHA-256 of the inspected copy is `a8abf9574ad818b534e62fbcae8425b7d4ffad1dc094d660d2b44bce291a559d`. The [audit](optical_manuscript_check.json) checks 406 numerical table cells across 18 tables, bar lengths for the seven visits, and first-use order for 43 references. Citation order does not verify every bibliographic claim. All pages rendered, the main results and references were visually inspected, and an extracted-text check found no unresolved markers. The cached build has font substitutions and one loose appendix line but no overfull boxes or unresolved references.
+
+The [exact arithmetic check](../scripts/optical_response_exact.py) verifies the 640 programs at unit allowance against the stored F606W samples. The [new camera check](optical_kwon_replay.csv) replays 479,565 peaks at two allowances, with zero unresolved decisions. This covers seven complete visits from an incomplete archive. See [scope, negative results and replication instructions](OPTICAL_SITE_STUDY.md). The [new formal results](../formal/site_checked.json) verify finite counting. Theoretical claims about continuous rates use written proofs.
+
+## Historical records
+
+All manuscript lengths, section numbers and audit counts below refer to prior versions.
+
+Review baseline [a1fc5b2](https://github.com/CodeBloodMe/swad-pnp/commit/a1fc5b2b07b8c531c6c50eb269f1ae9ee94785f6). That paper contained 20 pages including the appendix. The original records are unchanged. The [follow-up study](OPTICAL_REDUNDANCY.md) adds Sections VI and XIII and Table VIII.
+
+## Earlier minimax verification
+
+The [minimax investigation](OPTICAL_MINIMAX.md) adds Proposition 15 and Table XI. Appendix tables are XII and XIII. The 20-page revision has 295 checked table values in 13 tables and 38 citation keys in order. The PDF rendered with no unresolved references or overfull boxes. The abstract, theory, camera comparison and bibliography pages were inspected. New proofs are analytic and the narrow priority claim remains open. Earlier audit counts below refer to prior revisions.
 
 The [formal supplement](../formal/README.md) records the real-valued proof through three faults and its scope. Section VI also gives the matching four-fault lower construction. The new [ACS measurements](OPTICAL_ACS.md) appear in Table IX. Earlier camera counts are unchanged.
 
@@ -25,12 +39,17 @@ The original Table IX, now Table VII on page 12, mixed two settings. For the fra
 
 ## Checks and residual limitations
 
-The [table checker](../scripts/optical_manuscript_check.py) expands the LaTeX inputs and checks 240 numerical body entries in eleven tables against saved rows to printed precision. It checks several denominators and subset identities and records first-citation order for 32 bibliography keys. Run from the project root with Python 3.12 and assertions enabled.
+The [table checker](../scripts/optical_manuscript_check.py) expands the LaTeX inputs and checks 270 numerical body entries in twelve tables against saved rows to printed precision. It checks several denominators and subset identities and records first-citation order for 32 bibliography keys. Run from the project root with Python 3.12 and assertions enabled.
 
 ~~~powershell
 uv run --frozen python scripts/optical_manuscript_check.py
 ~~~
 
-See the [machine-readable check](optical_manuscript_check.json). All sixteen pages were rendered and inspected. Table VII retains the correction from the earlier review. The TeX log had no unresolved cross-references or overfull boxes. IEEEtran requested fallback font shapes and reported loose paragraph and vertical spacing.
+See the [machine-readable check](optical_manuscript_check.json). The earlier 16-page version was inspected throughout. The 18-page revision adds Proposition 14 and paired ACS sensitivity. The revised PDF was rendered and the new proof and final pages were inspected. Table VII retains the correction from the earlier review. The TeX log had no unresolved cross-references or overfull boxes. IEEEtran requested fallback font shapes and reported loose paragraph and vertical spacing.
 
 This is an internal consistency review. It does not independently reproduce the raw science exposures, prove bibliographic priority or certify every argument. The real-camera evidence is exploratory and its masks are incomplete. The three-fault precision result requires close, valid upper endpoints even at faulty lower sites. The fixed-width worst case can occur rarely. A larger window does not establish better practical detection.
+
+
+## Adaptive revision
+
+The 18-page PDF includes Table X for adaptive calibration. Appendix tables are XI and XII. The updated verifier checks 270 values across 12 tables, 33 citation keys in order, profile coverage and repeated-split summaries. The final build had no overfull boxes or unresolved references. The new analytical results have no Lean verification.

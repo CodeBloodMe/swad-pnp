@@ -1,0 +1,64 @@
+\section{Discussion}
+The value of budget information depends on the overlap of two
+explanations at the largest possible brightness ratio. A two-sided
+check on the same caps is therefore essential. The threshold is
+sensitive to the geometry of the response library. Increasing the
+range of offsets made the unrestricted bound substantially looser,
+yet brought the one-fault threshold closer to unit slack. Restricting
+the fault budget cannot compensate for every poorly constrained
+optical degree of freedom.
+
+For the measured stencils the most useful refinement was to solve
+for feasible mixtures at the observed caps. An additional common-focus
+constraint reduced the median bound by only 0.18 percent on a
+22-target sensitivity sample while substantially increasing runtime
+(see the supplement). The simpler geometric bound can be a useful
+first screen. If a proposed lower measurement exceeds that bound,
+it also exceeds the pointwise maximum. An inconclusive screen can be
+followed by the linear program.
+
+\paragraph{Limits of interpretation}
+The guarantee assumes positive response ratios, a valid cap at every
+retained site and membership of the optical mixture in the declared
+set. Extended background structure, charge redistribution, optical
+mismatch and negative sensor errors can violate these assumptions.
+The rectangular uncertainty calculation permits independent changes
+of every ratio. Real point spread function errors have spatial
+correlations and share a central normalization. A calibrated joint
+error set could give a different transition. The study does not
+supply a physical bound on that set. Neither the consistency checks
+nor the separate temporal-mask comparison measure general image
+restoration quality.
+
+\paragraph{Conclusion}
+The sharp universal threshold depends only on the two budgets and
+stencil size. The earlier transition for any particular positive
+finite library can be found by testing its unrestricted maximizing
+pairs. Our measurements show why the distinction between a worst-case
+threshold and a pointwise calculation matters. The library can leave
+little room for worst-case improvement from knowing the budget, while
+the measured caps still allow a useful reduction relative to simpler
+protective bounds.
+
+\section*{Data and software availability}
+The supplementary archive contains the acquisition manifests,
+analysis code, selected measurements, field summaries and optimization
+certificates. Telescope products and calibration arrays are retrieved
+from their original public archives. The temporal-mask study uses the
+separate test archive of Kwon et al.~\cite{kwon}. The supplement
+identifies which conclusions depend on external data.
+
+\section*{Acknowledgments}
+This study uses observations from the NASA/ESA Hubble Space Telescope
+in programs 10424 and 14074, accessed through the public STScI archive
+mirror and the ESA Hubble Science Archive catalog. The Association of
+Universities for Research in Astronomy operates STScI for NASA under
+contract NAS 5-26555. We acknowledge the ACS instrument team for
+the focus libraries and the original observing teams for the data.
+
+\section*{Disclosure of automated assistance}
+A generative language model assisted with literature searches,
+mathematical derivations, drafting, software implementation,
+experimental analysis and manuscript preparation. The proofs,
+source material, code and conclusions require review and approval by
+the authors before submission.

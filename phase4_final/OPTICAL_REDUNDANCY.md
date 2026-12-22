@@ -111,3 +111,11 @@ uv run --frozen python scripts/optical_manuscript_check.py
 ~~~
 
 **Remaining decisive test.** Obtain same-camera response stamps spanning phase and field position, with dark-confirmed defective sites and short-exposure controls for genuinely clipped close pairs. Evaluate the width and endpoint assumptions separately from the number of detections. A result based only on the current proxy counts would not justify a superiority claim.
+
+## Directional budgets and positive shifts
+
+Run `python scripts/optical_direction.py`. The script uses 26 matrices in ten disjoint lower groups. Within each group a fixed trial center requires zero, one or two endpoint suppressions to pass. Taking the cheapest releases among the failed groups is exact for this mask family because the caps are fixed and lower pairs do not overlap. The independent check enumerates stationary points on simplex faces using a negativity threshold of 1e-11, against the normalized sphere eigenvalue test at 1e-12. Both use floating point and the same offset list.
+
+- [Direction](optical_direction.csv) gives 64 budget rows from eight parameter settings and four local masks. Costs exceeding the budget are diagnostics only. Near a tie, t = 1/8 admits the probe even at zero deletions. At t from 1/32 through 1/512, budget four requires three suppressions. The separated example requires six at budget four, outside its four-site allowance.
+- [Loose caps](optical_loose_caps.csv) raises both endpoints by one at all four noncentral vertical sites. Two groups reject at all nine positive trial excesses. The proof gives a positive gap by compactness. The specific 1/64 probe here is numerical.
+- [Exposure sensitivity](optical_acs_sensitivity.csv) derives net changes from the [original ACS counts](optical_acs.csv). Each exposure receives equal weight in the median. These are net fractions of labelled peaks, not per-peak transitions, and exposures share fields. No raw frames were reprocessed.

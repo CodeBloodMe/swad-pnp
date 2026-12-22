@@ -43,9 +43,37 @@
     "acs": {
       "rows": 6,
       "values": 24
+    },
+    "adaptive": {
+      "rows": 10,
+      "values": 30
+    },
+    "mass": {
+      "rows": 5,
+      "values": 25
+    },
+    "cost": {
+      "rows": 4,
+      "values": 16
+    },
+    "site": {
+      "rows": 4,
+      "values": 16
+    },
+    "full": {
+      "rows": 5,
+      "values": 20
+    },
+    "kwon": {
+      "rows": 6,
+      "values": 24
+    },
+    "visits": {
+      "rows": 7,
+      "values": 35
     }
   },
-  "values": 240,
-  "citations": 32,
+  "values": 406,
+  "citations": 43,
   "ordered": true
 }

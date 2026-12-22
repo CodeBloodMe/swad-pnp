@@ -1,0 +1,257 @@
+\documentclass[review,onefignum,onetabnum,onethmnum]{siamonline250211}
+\usepackage{amssymb,booktabs}
+\setlength{\headheight}{16pt}
+\headers{Supplementary material}{Anonymous manuscript}
+\title{Supplementary material for\\ When does knowing the fault budget help?\\ Sharp optical bounds for a missing pixel}
+\author{Anonymous manuscript}
+\begin{document}
+\maketitle
+\section{Numerical checks and sensitivity}
+The numerical archive distinguishes three levels of verification.
+First, the two finite F606W grids have rational optimality
+certificates. Second, measured patches have floating-point
+primal and dual checks. Third, the physical interpretation of
+an interval is empirical and conditional. None of these checks
+can establish the next level on its own.
+
+\subsection{Exact arithmetic}
+For each profile let $(s_0,\ldots,s_8)$ be its positive binary32
+samples, converted to integers by multiplying the entire library by a
+common power of two. The implementation checks equality on reversing
+this scaling. A filter with integer numerator vector $a$ and positive
+denominator $b$ meets the lower condition if
+$\sum_{i=1}^8 a_i s_i\ge b s_0$. Upper conditions are tested in the
+same units after clearing denominators. Candidate supports from
+floating-point solutions are used to reconstruct rational filters and
+opposing mixtures. Each certificate must pass every inequality and
+attain exactly the same value in both directions. The check fails
+rather than accepting a small duality gap. There are $2(2^8-1)=510$
+unrestricted programs. The $2(1+8^2)=130$ signed programs handle
+the first two equal budgets. For larger equal budgets a feasible
+unrestricted maximizing pair certifies equality.
+
+For the transition test we enumerate all tight columns of a winning
+filter with integer dot products. Solving the equalities in the paper
+without the redundant second mass constraint yields square systems
+on these particular grids. The second mass is checked independently.
+The file of active faces stores the two sets of column indices, the
+positive filter sites, all rational masses and the eight relative
+ratios $x_i/(M_k y_i)$. The $(8-\ell)$th order statistic of these
+ratios, bounded below by one, gives the squared threshold for each
+unique winner, with one used directly for $\ell=8$.
+
+\begin{table}[ht]
+\centering
+\caption{Unrestricted factors versus budget on the even spatial
+nodes. The final two columns multiply the respective factors by
+1.243, a working allowance near the median of the one-site diagnostic.
+This illustrative rescaling does not estimate a noise quantile for
+other budgets.}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{$\Gamma=1$}&\multicolumn{2}{c}{$\Gamma=1.243$}\\
+$k$ & Central & Expanded & Central & Expanded\\
+\midrule
+0 & 2.241 & 7.800 & 2.786 & 9.695\\
+1 & 2.405 & 10.830 & 2.989 & 13.462\\
+2 & 2.834 & 15.960 & 3.523 & 19.839\\
+3 & 3.858 & 24.940 & 4.796 & 31.001\\
+4 & 4.634 & 37.149 & 5.760 & 46.176\\
+5 & 7.031 & 69.452 & 8.739 & 86.329\\
+6 & 7.906 & 126.639 & 9.828 & 157.413\\
+7 & 18.430 & 524.578 & 22.909 & 652.050\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Small adversarial examples}
+We checked the three-column tie from the paper by direct optimization.
+For dimensions two through five, all $0\le k<d$, $k\le\ell\le d$
+and $\gamma\in\{1,1.25\}$, we also solved the two-explanation
+programs on the sharpness segments. The expected strict or equal
+comparison held in all 96 configurations.
+We tested uncertainty separately with the four-dimensional segment
+between the all-ones vector and a vector containing $k$ copies of
+$1.5$, one copy of 2 and $3-k$ copies of 3. For each column we
+explicitly listed its 16 box corners. We compared that expanded
+program with the effective allowance formula for $k=\ell=0,1$,
+$\gamma=1,1.1,1.25$ and $\epsilon=0,0.04$. The twelve minimax
+comparisons agreed within $2\times10^{-7}$. With
+$h=(2,1.7,2.1,2)$ the two pointwise tests both rejected five
+infeasible cases and agreed within $10^{-6}$ on the other seven.
+
+\subsection{Injected increases on measured responses}
+For each of three post-service focus and spatial indices
+$(0,0),(10,36),(19,89)$ we restricted the library to 169 offsets of
+that state. We used its central offset at unit brightness and
+multiplied each subset of zero to seven out of eight neighbors by
+$1.1$, 10 or 1,000. All $3\cdot3\cdot255=2295$ synthetic cases
+preserved the unit center within $10^{-7}$. This exercises the
+implementation inside its model. Actual charge transfer can depress
+neighbor values and need not obey this construction.
+
+\section{Paired exposure protocol}
+The pilot used the F814W pair at 40 and 616 seconds from program
+10424. The analysis then used the 16 fields of program 14074 in
+F606W. The four calibration exposures lasted 10, 60, 20 and 40
+seconds respectively. The protocol referred to four duration bands.
+One held-out short exposure lasted 55 seconds, a distinct duration.
+The recorded field assignments were unchanged. Products were selected
+from the ESA catalog, with byte ranges retrieved from the public HST
+archive mirror. The design file identifies exposure, visit, pointing,
+role, band and exposure time. The three sets of hash tables identify
+the exact headers and chip sections. In the main study the selected
+detector rows are 704 through 1023, zero-based.
+
+\subsection{Selection and transfer}
+Let $m$ denote the median of the short strip and $\sigma_r$ the largest
+long-frame read noise in its header. Candidate centers must be maxima
+in an $11\times11$ short-image square, exceeding $m$ by more than
+$\max(250,15\sqrt{|m|+\sigma_r^2})$. Remove a ten-pixel boundary.
+Subtract the median over Chebyshev radii 5 through 7. Require an
+unflagged $5\times5$ short patch, the same threshold on the
+background-subtracted center $s$, a neighbor sum between $1.25s$
+and $5.8s$, at least one neighbor above $0.21s$ and at least four
+above $0.07s$. All inequalities at the cuts are strict.
+
+The long background $b$ is the median at radii 6 through 9.
+Transfer stars in their assigned columns must have an unflagged
+$3\times3$ long patch and $b<Y<60000$. With exposure ratio $T$ and
+short-image features $f=(1,g_y,g_x)$ we fit each field by minimizing
+\[
+ \sum_j\left(\sqrt{1+(r_j/0.04)^2}-1\right),\qquad
+ r_j=f_j^\top\beta-\log\!\left(\frac{\max(Y_j-b_j,1)}{T s_j}\right).
+\]
+The spatial gap keeps test cores outside the fitting annuli.
+When the minimum count failed, an initial assertion stopped processing.
+We changed the implementation to retain the targets with missing
+predictions, as specified by the failure rule. There was no cut on
+the resulting test error and no substitution of stars or fields.
+Uncorrected charge-transfer losses, spatial drift, blends and intrinsic
+variability remain potential sources of error.
+
+\subsection{How to interpret individual results}
+In the first full-well case, NGC~6569, the bound lies inside the
+interval. The first full-well case in the next field, NGC~6638 at
+$(2286,775)$, gives an upper bound of 142,742 electrons and prediction
+112,964 electrons. Even the upper reference endpoint is smaller
+than the bound. The first full-well case without a reference, in
+FSR-1735 at $(1708,844)$, gives 85,593 electrons. There is no
+usable transfer estimate against which to judge it. These examples
+follow the visit ordering in the design.
+
+
+\subsection{Sensitivity to target properties}
+Splitting unsaturated targets at their median raw short center of
+543.4 electrons gave median ratios $U_{\rm all}/B$ of 0.9445 below
+or at the median and 0.9378 above it. Relative to the transfer
+prediction, the respective medians were 1.324 and 1.227. Splitting
+instead on the neighbor sum divided by $s$ at 2.094 gave ratios
+to $B$ of 0.9416 and 0.9424. This shape statistic may respond to
+blending, source phase and focus. It does not specifically measure
+crowding. These post hoc splits each contain 270 targets per half.
+The archive also reports the valid-neighbor strata.
+
+\subsection{State uncertainty and timing}
+We took the first unsaturated and first full-well target where present
+in each test field, yielding 22 targets. We restricted the library to
+the 20 post-service focus planes and compared unrestricted mixing of
+these planes with the maximum of the 20 within-plane answers. The
+latter allows unknown focus but demands one focus for all components.
+The set of permitted mixtures shrinks, so the bound cannot increase.
+Fourteen ratios were below 0.99999. The median ratio was 0.99821
+and the maximum reduction was 0.6023 percent. A log guard of 0.025
+more than offsets even the largest observed reduction.
+
+\begin{table}[ht]
+\centering
+\caption{Elapsed time per query in milliseconds on the 22-target
+post-service sample, with reusable active sets and no library loading.
+The 95th percentiles are sensitive to the order in which new constraints
+are discovered.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Median & 95th percentile\\
+\midrule
+Geometric supports &0.22&1.0\\
+Pooled focus &50.31&205.5\\
+Common focus &592.84&1781.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The experiments used Python 3.12, SciPy's HiGHS interface and a
+Windows workstation. The full two-era matrix of eight binary64
+ratios per response takes 35.3 MiB before temporary matrices,
+optimization workspaces and the original responses. The timing
+comparison concerns these implementations. It does not measure the
+speed of optimized detector hardware. Restricting the detector to
+one arbitrary spatial node can shrink the answer further but is
+unsafe without justification. For example, on the first full-well
+star, node 36 yields only 115,430 electrons, below the lower
+reference endpoint. This is a diagnostic of model restriction.
+
+\section{Secondary experiment with temporal masks}
+We used the Kwon, Zhang and Bloom archive
+(\href{https://doi.org/10.5281/zenodo.4295902}{Zenodo 4295902}).
+The retrieved file contains 2,174,736,880 bytes. Its complete MD5
+matched the publisher's value and the gzip trailer was checked.
+The first 19 saved ranges matched the earlier data byte for byte.
+We verified that the previously selected peaks were unchanged.
+We keep the additional visit separate to avoid presenting reused
+observations as new validation.
+
+We used F435W and F814W with the corresponding response grids.
+The F606W tiles were excluded. For each frame we took the 30 tile
+identifiers $3,10,\ldots,206$. A peak must be a $3\times3$ local
+maximum above tile median $m$ by more than $5\sqrt{|m|+25}$.
+All values in its $5\times5$ patch must be finite, below 70,000
+and outside the supplied exclusion mask. The optical rules flag a
+peak when its central lower endpoint exceeds the bound computed
+from the nearest eight neighbors. The endpoint convention follows
+the paper with read noise set to five. The band-specific expanded
+libraries contain 273,780 and 486,720 profiles respectively. There
+are 496,540 selected peaks in 720 tiles across 24 frames and
+eight visits.
+
+\begin{table}[ht]
+\centering
+\caption{Numbers flagged at the same selected peaks. Marked and
+other refer to temporal masks. The first group contains seven visits
+and the second contains F814W visit 1 of program 10092. The last
+row has a different operating point and uses a larger spatial context.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Earlier visits}&\multicolumn{2}{c}{Additional visit}\\
+Rule &Marked&Other&Marked&Other\\
+\midrule
+Available &79,426&400,139&14,199&2,776\\
+Scalar calibration &37,161&149&10,302&0\\
+Geometric supports &38,760&156&10,577&0\\
+Pointwise optimum &41,228&171&10,961&0\\
+L.A.Cosmic &76,643&216,658&13,960&453\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the Laplacian comparison we ran Astro-SCRAPPY 1.3.0
+(\href{https://astroscrappy.readthedocs.io/en/latest/api/astroscrappy.detect_cosmics.html}{implementation})
+on each native tile with the exclusion mask, gain 1, read noise 5,
+saturation level 70,000 and four iterations. We sampled the resulting
+mask at the same peak coordinates. This compares the delivered
+settings, without matching warning rates. A label-tuned scalar
+control also illustrates the cost of abandoning optical protection.
+At the earlier F814W warning budget it flagged 79 more marked
+peaks than the pointwise rule while excluding 1,056 measured
+profiles. On the added visit a separately tuned threshold flagged
+11,579 marked and zero unmarked peaks, excluding 47,011 profiles.
+These retrospective thresholds cannot be applied without the masks.
+
+A temporal label can indicate a genuine event even when another
+optical mixture explains the same local data. An unmarked flag
+can reflect an annotation omission, optical mismatch or a poor
+interval. No independently trained learned detector was evaluated at
+matched warning rates. These comparisons cannot establish superiority
+as a detector. The primary experiment in the paper tests brightness
+bounds directly and uses no temporal labels.
+\end{document}

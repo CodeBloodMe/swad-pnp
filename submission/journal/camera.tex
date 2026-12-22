@@ -1,0 +1,218 @@
+\section{A withheld-center experiment with paired exposures}
+\label{sec:camera}
+The minimax result concerns the most ambiguous possible patch.
+We asked two empirical questions. How much smaller is the pointwise
+bound than simple bounds with the same optical protection? How much
+further can a credible tightness constraint reduce it? Only the first
+comparison was designated primary.
+
+\subsection{A saturated star}
+Consider the first full-well target in the held-out list, in NGC~6569
+at zero-based detector location $(1120,892)$. The recorded central
+value of 82,408 electrons is saturated. Withholding it and dropping the
+two adjacent sites in its column leaves the following rounded upper
+limits in electrons, in detector array order:
+\[
+ \begin{bmatrix}
+ 11934&\text{--}&20837\\
+ 36476&?&58127\\
+ 37521&\text{--}&48119
+ \end{bmatrix}.
+\]
+The pointwise maximum is 154,565 electrons, compared with 164,350
+from the geometric construction below. A separate exposure suggests
+137,540 electrons. Its empirical interval reaches approximately
+155,680 electrons. The smaller upper bound cuts through the interval.
+This is an unresolved measurement, even though the two estimators
+differ by nearly 10,000 electrons. The distinction matters whenever
+reference errors are comparable to the gain.
+
+\subsection{Data and separation of roles}
+We examined native, calibrated ACS/WFC frames from the Hubble Space
+Telescope (HST). A pair from program GO-10424 in F814W served only
+for development. Program GO-14074 \cite{cohen} provided 16 F606W
+fields. In each field we used the initial short exposure and the first
+following long exposure at the same commanded offset. We reserved
+visits 01, 09, 24 and 27 for calibration. All other 12 fields were
+retained for testing. The design and reference checks were recorded
+before scoring test targets. The nearest distance from these new
+pointings to the 15 older comparison pointings checked exceeded 95
+arcminutes. This tests new fields on the same instrument.
+
+Each input was a $320\times4096$ strip of chip 2 in an FLT data
+product. We used the science array in electrons and the corresponding
+data-quality (DQ) flags \cite{dq}, without registration or resampling.
+Target locations came from short-image local maxima and a fixed
+morphology screen. Long-exposure centers with flags other than
+full-well saturation (bit value 256) were excluded, including
+digitizer saturation. Flagged neighbors were removed. We also dropped
+the two vertical neighbors of a saturated center to reduce sensitivity
+to charge bleeding. The supplement gives the complete selection rules.
+For 9,141 initial test peaks, 1,606 passed the short-image screen.
+Of these, 595 served as transfer stars and 575 became evaluation
+targets. The remaining peaks were outside the chosen spatial blocks
+or failed eligibility checks. All 540 unsaturated targets had eight
+usable neighbors. Of the 35 full-well targets, 28 had six, four had
+five and three had four.
+
+\paragraph{Reference construction}
+Let $s$ denote the short center after local background subtraction,
+$T$ the ratio of exposure durations and $b$ the long background from
+an outer annulus. Estimate the reference $P$ by
+\[
+ P=b+Ts\exp(\beta_0+\beta_1 g_y+\beta_2 g_x).
+\]
+The two $g$ values are first spatial moments of the eight
+background-subtracted short neighbors divided by $s$. They allow a
+first-order correction for a small exposure-dependent displacement.
+Each field has a separate robust fit to unsaturated transfer stars.
+Their columns have residues 0--38 modulo 96, separated from target
+columns with residues 50--84. Predictions use the long background,
+but exclude the target's long center and its eight immediate neighbors.
+The optical bound uses neither the short amplitudes nor this fit.
+The two calculations share a field and long-image conditions, so
+their errors may be correlated.
+
+For the 530 unsaturated targets among 552 calibration targets, take
+the empirical 95th percentile of $|\log(Y/P)|$, rounding the quantile
+index up, with $Y$ the withheld long observation. The radius
+$\delta=0.123883$ defines $[L,H]=P[e^{-\delta},e^\delta]$.
+This compares noisy readings. It is neither a simultaneous confidence
+set nor a calibrated interval for an unobserved saturated center.
+FSR-1735 had only seven eligible transfer stars, below the required
+15. We kept all ten of its bounds and marked eight unsaturated and
+two saturated references unavailable. No other field replaced it.
+
+\subsection{Estimators on equal inputs}
+For a neighbor value $z_i$ in electrons and header read noise $\sigma_r$
+we used working endpoints
+\[
+ s_i=5\sqrt{|z_i|+\sigma_r^2},\qquad
+ l_i=\max(0,z_i-s_i),\qquad h_i=\max(1,z_i+s_i).
+\]
+The allowance approximates counting and read noise. It has no proven
+joint coverage for these processed frames. All three estimators use
+the same 577,980 expanded responses, pooling both spatial splits.
+We evaluated \eqref{eq:pointdual} by adding violated response constraints,
+then checked the final filter on every response and evaluated a
+matching feasible mixture. Across 1,127 calibration and test
+targets, the largest relative dual-to-primal gap was below
+$1.11\times10^{-10}$ in floating point.
+
+For comparison let $w$ be nonnegative barycentric weights with
+$\one^\top w=1$ and zero spatial first moment. Use the 12 minimal
+supports from opposite pairs and triangles on the eight neighbors,
+retaining only fully usable supports. Define
+\[
+ b_w=\max_j(-w^\top\log v^j),\qquad
+ B(h)=\min_w \exp(w^\top\log h+b_w).
+\]
+The log acts componentwise on the support. For $h\ge cx$,
+concavity gives $w^\top\log h\ge\log c-b_w$. Thus every support
+protects all mixtures and $\U\le B$. A scalar Gaussian calibration
+replaces $b_w$ by $\rho w^\top R$, with $R_i$ the squared spatial
+radius and $\rho=\max_w b_w/(w^\top R)$ on the full stencil. Its
+bound $B_{\rm sc}$ satisfies $B\le B_{\rm sc}$. An empty minimum
+is infinite. The ordering is mathematical. Its size, the number of
+ambiguous outcomes and sensitivity to missing sites are empirical.
+
+\begin{figure}[t]
+\centering
+\newcommand{\shrinkrow}[4]{#1 & #2 & #3 & \textcolor{accent}{\rule{#4pt}{5pt}}\\}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Field & Targets & Reduction (\%) & \makebox[120pt][l]{0\hfill 4\hfill 8}\\
+\midrule
+\shrinkrow{ESO-455-23}{34}{4.40}{66.03}
+\shrinkrow{ESO-455-49}{25}{6.29}{94.31}
+\shrinkrow{ESO-456-78}{75}{5.46}{81.96}
+\shrinkrow{ESO-520-21}{71}{6.64}{99.57}
+\shrinkrow{ESO-521-16}{46}{5.47}{82.11}
+\shrinkrow{ESO-522-1}{26}{5.59}{83.79}
+\shrinkrow{FSR-1735}{8}{6.64}{99.55}
+\shrinkrow{GCL-66.1}{36}{5.63}{84.41}
+\shrinkrow{GCL-80.1}{37}{5.92}{88.79}
+\shrinkrow{NGC-6569}{112}{5.94}{89.04}
+\shrinkrow{NGC-6638}{42}{6.18}{92.72}
+\shrinkrow{TON-2}{28}{6.30}{94.55}
+\bottomrule
+\end{tabular}
+\caption{Reduction in upper bound relative to the geometric rule
+on unsaturated targets. Each bar is $100(1-\exp m_f)$, where $m_f$
+is the field median of $\log(\U/B)$. FSR-1735 contributes to this
+comparison even though it lacks a brightness reference.}
+\label{fig:fields}
+\end{figure}
+
+\subsection{Field results}
+Of 532 unsaturated targets with references, 514 (96.6 percent)
+fell inside the interval. Median absolute log discrepancy decreased
+from 0.1218 for direct exposure scaling to 0.0380 after correction.
+The radius and pooled agreement passed the prespecified descriptive
+checks of at most 0.20 and at least 90 percent.
+
+For the primary endpoint we averaged the twelve field medians of
+$\log(\U/B)$, giving each field equal weight. The result was $-0.06053$,
+a ratio of 0.9413 (Figure~\ref{fig:fields}). Repeating the computation
+on 20,000 paired resamples of entire fields with seed 14074 gave
+a one-sided 95th percentile of $-0.05740$, or 0.9442. Leaving one
+field out gave log ratios from $-0.06194$ to $-0.05978$.
+The observed reduction cleared the planned five percent margin.
+Twelve fields within one observing program limit generalization.
+
+\begin{table}[t]
+\centering
+\caption{Comparison to the exposure-transfer interval where available.
+A bound below $L$ contradicts the interval. One between $L$ and $H$
+leaves the comparison open. The last two columns summarize the
+bound divided by the reference prediction.}\label{tab:ref}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Center & Rule & $<L$ & $[L,H)$ & $\ge H$ & Median & 95th pct.\\
+\midrule
+Unsaturated & $\U$ &0&65&467&1.272&1.599\\
+$(n=532)$ & $B$ &0&22&510&1.355&1.774\\
+ & $B_{\rm sc}$ &0&4&528&1.396&1.821\\
+\midrule
+Full well & $\U$ &0&1&32&1.275&1.468\\
+$(n=33)$ & $B$ &0&0&33&1.366&1.809\\
+ & $B_{\rm sc}$ &0&0&33&1.384&2.664\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All methods produced finite bounds for all 575 targets.
+No pointwise bound fell below the withheld reading in 540 unsaturated
+cases. No bound fell below $L$ with a reference available
+(Table~\ref{tab:ref}). The pointwise rule more often ended inside
+the reference interval. All resampled differences in contradictions
+and nonfinite fractions are identically zero. These data cannot
+establish the proposed one-percentage-point safety margins.
+Full-well results extrapolate a transfer model trained on dimmer
+stars. The true central charge cannot be read from these long frames.
+
+\subsection{Does restricting the budget help on observed patches?}
+For complete stencils consider the second largest $h_i/l_i$, taking
+division by zero as infinity. If the intervals simultaneously contain
+the true signals, this is a sufficient allowance for $k=1$. Its
+median was 1.243. No target was below the even-grid threshold of
+1.0472. This is a scale comparison only. The data use a larger library
+and the theorem concerns a worst case.
+
+There is a direct test on the actual library. Let $\lambda^*$ attain
+$\U(h)$. If the second largest $h_i/(V\lambda^*)_i$ does not exceed
+$\gamma$, the same optimizer is feasible in \eqref{eq:point} for
+$\ell=1$. Consequently the two answers coincide. Failure of this
+sufficient test leaves open the possibility of another optimal
+mixture. Within numerical tolerance, 193 of 540 stored witnesses
+passed at their individual allowances and 151 passed at fixed
+$\gamma=1.25$.
+
+We also solved all eight restricted programs for the first complete
+unsaturated target of each test field, using its individual allowance.
+All 96 supports were feasible. The median restricted-to-universal
+ratio was 0.9985, with a minimum of 0.9786. Thus the budget offered
+little extra precision in this exploratory sample, even though the
+choice of optical bound had a larger effect. Neither the sample size
+nor the construction of the working intervals supports a claim of
+uniformly negligible gains.
