@@ -1,10 +1,22 @@
 # Current research status
 
-## Submission plan
+## Journal version prepared for author and external review
 
-The [research and submission plan](RESEARCH_PLAN.md) and [work queue](phase4_final/SUBMISSION_TRACKER.csv) list the remaining experiments, evidence and decision criteria. This planning update adds no experimental results. Start with R0 to preserve this version, then T1 to test priority and D1 to identify independent observations. The central camera experiment will compare upper bounds with independently estimated brightness intervals. The older detector counts are secondary evidence. The proposed full journal article remains in revision.
+[Article](submission/journal/article.pdf) · [Supplement](submission/journal/supplement.pdf) · [Verification and evidence map](submission/journal/VERIFICATION.md) · [Open items](submission/journal/README.md) · [Tracker](phase4_final/SUBMISSION_TRACKER.csv)
 
-[Current manuscript](submission/final/optical_limits.pdf) · [Main evidence, prior work and run order](phase4_final/OPTICAL_SITE_STUDY.md) · [Verification](phase4_final/MANUSCRIPT_AUDIT.md)
+**Decision — keep one theory-led limits paper and hold submission for review.** The two-column baseline is preserved at d0ae022. The field design and analysis rules were committed at dd69cc2 before test scoring. This is a project record, without external registration.
+
+* T1–T3. The [priority review](phase4_final/PRIOR_ART_OPTICAL.md) separates earlier directed counts from the continuous-scale result. The new active-face computation establishes [88 thresholds](phase4_final/optical_critical.csv) over both grids. Independent multiplicative response error changes effective slack to γ exp(2ε). A three-column tie shows how examining one maximizer can overstate the threshold. All 96 sharpness checks and 12 explicit uncertainty tests passed. Independent expert review remains open.
+* D1–E1. A pilot and 16 separate GO-14074 field pairs yielded 552 calibration and 575 test targets. At the 12 test pointings, all 540 unsaturated targets contributed to the primary comparison. The geometric mean of field median ratios was 0.9413 with a one-sided bootstrap percentile of 0.9442. Exposure transfer agreed inside the empirical interval for 514 of 532 available unsaturated references. Only 33 of 35 saturated targets had a proxy. FSR-1735 failed the minimum transfer-star rule. The [full table](phase4_final/fields/outcomes.csv) retains this failure. Zero contradictions do not establish the safety margins or joint coverage.
+* E2–E5. All 2,295 controlled inflations protected their generating centers. On 12 real complete stencils, restricting to one loose site gave median ratio 0.9985. Forcing common focus gave median 0.9982 on 22 targets. On omitted response nodes, the pointwise rule missed 200 expanded profiles and both geometric controls missed zero. These results limit the application claim. The [stored decision replay](phase4_final/fields/replay.csv) spans all 1,127 calibration and test targets.
+* K1. Completed the [Kwon archive](phase4_final/optical_kwon_manifest.json), verified the publisher checksum and original prefix, and isolated [four additional frames](phase4_final/extension/optical_kwon_science.csv). The two cohorts now total 496,540 selected peaks. The classical control is at a different operating point. No claim about learned detector superiority is retained.
+* P1–P3. SIAM review layout, source, supplement, draft letter, index and reproduction archive are in [submission/journal](submission/journal). An isolated local environment replayed the certificates. The next work requires an outside reader and author-provided declarations. No submission has been sent.
+
+## Earlier two-column baseline, retained for traceability
+
+[Earlier manuscript](submission/final/optical_limits.pdf) · [Earlier run order](phase4_final/OPTICAL_SITE_STUDY.md) · [Earlier verification](phase4_final/MANUSCRIPT_AUDIT.md)
+
+The following notes describe the earlier snapshot. The later journal results above supersede its status and archive limitations.
 
 **Recommendation — revise as a theory-led imaging paper.** The strongest claim is an exact threshold for when knowing the number of loose neighboring upper limits can improve a protective brightness estimate. Linear programming duality, directed fault counts and two-explanation lower bounds have precedents. Priority for this precise multiplicative result is open. The experiments concern optical consistency of selected peaks. They cannot establish general cosmic-ray detection superiority.
 

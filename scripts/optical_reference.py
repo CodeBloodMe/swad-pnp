@@ -49,12 +49,15 @@ def stars(a,b):
     g=z[:,1:]/z[:,0,None]
     features=np.column_stack([np.ones(len(x)),g@COORD[1:,0],g@COORD[1:,1]])
     shifts=np.log(np.maximum(c[:,0]-lb,1)/(scale*z[:,0]))
-    if train.sum()<15:raise ArithmeticError((a['field'],total,len(x),train.sum()))
-    fit=least_squares(lambda t: (features[train]@t-shifts[train]),np.zeros(3),loss='soft_l1',f_scale=.04)
-    assert fit.success
+    usable_reference=train.sum()>=15
+    beta=np.full(3,np.nan)
+    if usable_reference:
+        fit=least_squares(lambda t: (features[train]@t-shifts[train]),np.zeros(3),loss='soft_l1',f_scale=.04)
+        assert fit.success
+        beta=fit.x
     base=scale*z[:,0]+lb
-    pred=scale*z[:,0]*np.exp(features@fit.x)+lb
-    assert (pred[test]>0).all()
+    pred=scale*z[:,0]*np.exp(features@beta)+lb
+    assert not usable_reference or (pred[test]>0).all()
     # Independent of the central value: quality flags and saturation determine strata.
     good=(dq[:,1:]==0)&np.isfinite(c[:,1:])
     good[sat] &= (COORD[1:,1]!=0)
@@ -69,7 +72,7 @@ def stars(a,b):
         records.append(t)
     stats=dict(field=a['field'],visit=a['visit'],candidates=total,shape_ok=len(x),training=train.sum(),
                evaluation=test.sum(),saturated=(test&sat).sum(),no_cap=(test&~good.any(1)).sum(),
-               bias=fit.x[0],slope_y=fit.x[1],slope_x=fit.x[2],threshold=threshold)
+               bias=beta[0],slope_y=beta[1],slope_x=beta[2],threshold=threshold)
     print(stats,flush=True)
     return records,stats
 
@@ -86,6 +89,6 @@ def run(label):
     write(label+'_stars',records)
     write(label+'_selection',stats)
     ratios=np.array([[float(t['observed'])/float(t[s]) for s in ['base','prediction']] for t in records if not t['saturated']])
-    print('unsaturated',np.percentile(ratios,[1,5,50,95,99],axis=0))
+    print('unsaturated',np.nanpercentile(ratios,[1,5,50,95,99],axis=0))
 if __name__=='__main__':
     run(sys.argv[1])

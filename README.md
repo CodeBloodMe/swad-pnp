@@ -1,8 +1,14 @@
-# How Bright Can a Missing Pixel Be? Sharp Optical Bounds with Unreliable Neighbors
+# When does knowing the fault budget help? Sharp optical bounds for a missing pixel
 
-[Submission plan](RESEARCH_PLAN.md) · [Remaining experiments and checks](phase4_final/SUBMISSION_TRACKER.csv)
+[Journal manuscript](submission/journal/article.pdf) · [Supplement](submission/journal/supplement.pdf) · [TeX source](submission/journal/article.tex) · [Reproduction ZIP](submission/journal/reproduction.zip) · [Review checklist](submission/journal/README.md)
 
-[Read the paper](submission/final/optical_limits.pdf) · [LaTeX source](submission/final/optical_limits.tex) · [Research status](RESEARCH_PROGRESS.md) · [Manuscript audit](phase4_final/MANUSCRIPT_AUDIT.md)
+The current article asks when the number of unreliable neighboring measurements changes the tightest protective brightness bound. It gives a sharp two-budget criterion, computes the transition under response uncertainty and tests measured Hubble exposures on twelve held-out fields. The angle is a limit on brightness inference. Absolute calibration of saturated charge and general detector performance remain open.
+
+[Research status](RESEARCH_PROGRESS.md) · [Prior art and proof checks](phase4_final/PRIOR_ART_OPTICAL.md) · [Frozen study](phase4_final/fields/PROTOCOL.md) · [Reproduction](submission/journal/REPRODUCTION.md) · [Task record](phase4_final/SUBMISSION_TRACKER.csv)
+
+## Preserved two-column working version and earlier studies
+
+[Earlier working manuscript](submission/final/optical_limits.pdf) · [Earlier source](submission/final/optical_limits.tex) · [Earlier audit](phase4_final/MANUSCRIPT_AUDIT.md)
 
 The [main study](phase4_final/OPTICAL_SITE_STUDY.md) determines when knowing a fault budget improves a conservative brightness bound. It gives exact certificates for the measured Hubble response grids, checks individual decisions on science images and tests how reliable lower limits change the error rate. [Rational certificates](phase4_final/optical_response_rational.json) and the [table audit](phase4_final/optical_manuscript_check.json) accompany the paper.
 

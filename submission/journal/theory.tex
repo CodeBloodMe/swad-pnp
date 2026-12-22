@@ -1,0 +1,313 @@
+\section{A sharp limit on the value of budget information}
+\label{sec:model}
+Let $c>0$ be the pre-clipping mean signal at the target pixel.
+Divide every optical response by its positive central value.
+Write $V$ for the matrix of the resulting $d$ neighboring values
+$v^j\in(0,\infty)^d$, $1\le j\le N$. A nonnegative mixture has
+neighbor signal $cx$ with $x\in\V=\operatorname{conv}\{v^1,\ldots,v^N\}$.
+Indeed, the normalized weights are the fractions of the central
+signal contributed by individual components. Conversely every such
+combination is realizable by rescaling the components. The unknowns
+need not have equal total flux. This finite model may omit off-grid
+shifts, wings of distant stars or background structure.
+
+A cap is a positive finite upper limit. For a tightness factor
+$\gamma\ge1$ define the observations at budget $j$ by
+\[
+ \mathcal H_j(c,x)=
+ \{h\in(0,\infty)^d: cx\le h,\quad
+            \#\{i:h_i>\gamma cx_i\}\le j\}.
+\]
+A loose site can incur an arbitrarily large increase. Even there the
+upper limit must be valid. A depressed reading, trapped charge or an
+unrecognized clipped neighbor can invalidate the model. A missing
+coordinate can be removed by projecting the library and recomputing the
+budget on the remaining coordinates. With no usable cap the upper bound
+is infinite. Below $0\le k<d$ and $k\le\ell\le d$.
+
+A rule $U$ protects budget $\ell$ if $U(h)\ge c$ whenever
+$h\in\mathcal H_\ell(c,x)$. Its precision is evaluated on the smaller
+class with budget $k$. Define
+\[
+ D_{k,\ell}(\gamma)=
+ \inf_{U\ {\rm protecting}\ \ell}
+ \sup_{c>0,\,x\in\V,\,h\in\mathcal H_k(c,x)} U(h)/c.
+\]
+Protection is universal for $\ell=d$ and uses the known budget when
+$\ell=k$. Outside the protected class one may signal infeasibility.
+Nothing guarantees validity of a decision if the premise fails.
+
+\begin{theorem}[Two budgets]\label{thm:two}
+Write $a_{(j)}$ for the $j$th smallest of $a_i=x_i/y_i$ with
+$a_{(0)}=0$, and put $M_k=\max_{x,y\in\V}a_{(k+1)}$. Then
+\begin{equation}\label{eq:two}
+ D_{k,\ell}(\gamma)=\gamma
+ \max_{\substack{x,y\in\V\\a_{(d-\ell)}\le\gamma^2 a_{(k+1)}}}
+ a_{(k+1)} .
+\end{equation}
+In particular $D_{k,d}(\gamma)=\gamma M_k$. If $k+\ell\ge d-1$,
+$D_{k,\ell}=D_{k,d}$ for every library. For each smaller sum and each
+finite $\gamma$ there is a positive library with strict inequality.
+\end{theorem}
+
+\begin{proof}
+The largest center compatible at budget $\ell$ is the smallest
+protective answer. For fixed $h$ the possible centers are bounded above
+by positivity and compactness of $\V$. Any nonempty set of feasible
+positive centers has an attained maximum by taking a maximizing
+sequence and using the finite union of closed support constraints away
+from zero.
+
+Divide both explanations by the first center. The neighbor vectors
+become $x$ and $ry$, where $r>0$ is the center ratio.
+The smallest common limits are $h_i=\max(x_i,ry_i)$. Any increase
+can only consume more budget. Hence it is necessary and sufficient that
+\[
+ \#\{i:ry_i>\gamma x_i\}\le k,\qquad
+ \#\{i:x_i>\gamma ry_i\}\le\ell .
+\]
+Equivalently $a_{(d-\ell)}/\gamma\le r\le\gamma a_{(k+1)}$.
+Equality at a threshold consumes no budget. The largest upper endpoint
+of the nonempty intervals is \eqref{eq:two}. The set of eligible
+pairs is compact and contains $x=y$. If $d-\ell\le k+1$, every
+interval is nonempty.
+
+For sharpness let $\V$ be the segment between $\one$ and a vector $b$
+with $k$ entries $3/2$, one entry $2$, and $d-k-1$ entries
+$3\gamma^2$. The $k$ small coordinates have ratio at most $3/2$,
+the middle one at most two. Thus $M_k=2$ and equality requires
+$x=b$, $y=\one$. At these endpoints $a_{(d-\ell)}=3\gamma^2$ when
+$k+\ell<d-1$. No maximizing pair is eligible. Compactness gives strict
+inequality.
+\end{proof}
+
+In particular, knowing the budget offers no worst-case improvement
+from $k=\lfloor d/2\rfloor$ onwards. The sharpness example concerns
+arbitrary positive libraries. How early can the improvement disappear
+on a particular measured library?
+
+\section{A library-specific tolerance for response error}
+\label{sec:error}
+Suppose that, before mixing, each ratio is multiplied by an unknown
+factor in $[e^{-\epsilon},e^\epsilon]$, independently across coordinates
+and responses in the sense of a rectangular uncertainty set. This is
+a deterministic set, with no probability model. Competing explanations
+may choose different elements of that set. A shared optical state or
+known correlations can give a smaller set.
+
+Denote the perturbed pointwise maximum by
+$U_{\ell,\gamma,\epsilon}(h)$ and the associated minimax value by
+$D^\epsilon_{k,\ell}(\gamma)$. Write
+$\mathcal A_k=\{(x,y)\in\V^2:a_{(k+1)}=M_k\}$.
+
+\begin{theorem}[Allowance and calibration]\label{thm:allow}
+Let $\Gamma=\gamma e^{2\epsilon}$. On its feasibility domain,
+\begin{equation}\label{eq:reduction}
+ U_{\ell,\gamma,\epsilon}(h)=
+ e^\epsilon U_{\ell,\Gamma,0}(h),\qquad
+ D^\epsilon_{k,\ell}(\gamma)=D_{k,\ell}(\Gamma).
+\end{equation}
+The feasible domains of the two pointwise programs agree. The exact
+threshold for equality with unrestricted protection is
+\begin{equation}\label{eq:crit}
+ D^\epsilon_{k,\ell}(\gamma)=D^\epsilon_{k,d}(\gamma)
+ \quad\Longleftrightarrow\quad
+ \Gamma\ge \Gamma_{k,\ell}^{*}
+ :=\sqrt{\max\left(1,\min_{(x,y)\in\mathcal A_k}
+                            a_{(d-\ell)}/M_k\right)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For fixed mixing weights the attainable profile coordinates range over
+the entire box $[e^{-\epsilon}x,e^\epsilon x]$.
+The endpoints bound any mixture. To realize an intermediate point,
+multiply every column in each coordinate by that coordinate's requested
+factor. Thus at a site required to be tight, some signal in the box can
+explain $h_i$ precisely when
+\[
+ e^{-\epsilon}cx_i\le h_i\le\gamma e^\epsilon cx_i .
+\]
+At a loose site only the first inequality remains. Substitute
+$c'=e^{-\epsilon}c$. The measurement class becomes exactly
+$\mathcal H_j(c',x)$ at factor $\Gamma$, simultaneously for both
+budgets. The pointwise maximum rescales and the ratio of two
+centers is unchanged. This proves \eqref{eq:reduction}.
+By \eqref{eq:two}, equality of the optima requires and suffices that
+at least one unrestricted maximizing pair pass the remaining
+inequality. The minimum over $\mathcal A_k$ is attained. Solving for
+$\Gamma$ proves \eqref{eq:crit}.
+\end{proof}
+
+The factor of two in the exponent is important. The lower end of the
+box protects against underestimating a center while its upper end
+relaxes the tightness requirement. In contrast, a scalar error common
+to both explanations cancels in their coordinatewise ratios.
+The threshold concerns maxima over patches. It does not imply equality
+at all observed $h$.
+
+
+\section{Computing and certifying the transition}
+\label{sec:algorithm}
+For observed caps, each candidate set $F$ of loose sites gives a
+linear program in nonnegative component masses. With zero response
+error the answer is
+\begin{equation}\label{eq:point}
+ U_{\ell,\gamma,0}(h)=
+ \max_{\substack{|F|=\ell,\,\lambda\ge0\\ V\lambda\le h\\
+ (V\lambda)_{F^c}\ge h_{F^c}/\gamma}}\one^\top\lambda .
+\end{equation}
+Here $V\lambda$ denotes the vector of neighboring signals. Padding $F$
+leaves all explanations with fewer loose sites eligible. The program
+with $\ell=d$ loses the lower constraints, so its answer $\U$ is
+independent of $\gamma$. By linear programming duality,
+\begin{equation}\label{eq:pointdual}
+ \U(h)=\min_{w\ge0,\, V^\top w\ge\one} w^\top h .
+\end{equation}
+A feasible mixture and a feasible filter bracket the answer without
+requiring the optimization software to be trusted for optimality.
+
+\subsection{Uniform filters and opposing witnesses}
+For a possible set $G$ of $k$ loose sites in the first explanation put
+\begin{equation}\label{eq:filter}
+ r_G=\min_{w\ge0,\,w_G=0,\,\one\le V^\top w\le b\one} b .
+\end{equation}
+Here and below $b$ is also optimized. Its linear programming dual
+maximizes $\one^\top p$ over $p,q\ge0$ with $\one^\top q=1$ and
+$(Vp)_{G^c}\le(Vq)_{G^c}$. Positivity and $k<d$ guarantee a finite
+optimum, at least one by taking $p=q$. Writing $x=Vq$ and
+$y=Vp/(\one^\top p)$, or scaling the weights of any $y$ up to the
+first binding coordinate, gives
+\[
+ r_G=\max_{x,y\in\V}\min_{i\notin G}x_i/y_i,
+ \qquad M_k=\max_{|G|=k} r_G.
+\]
+The second equality follows by discarding the $k$ smallest ratios.
+The minimum of $(w^G)^\top h$ over the filters solving
+\eqref{eq:filter} for all proper $G$ is protective. A filter ignoring
+the actual loose sites returns at most $\gamma c r_G$. This bank
+therefore achieves all unrestricted minimax values simultaneously.
+The pointwise bound \eqref{eq:pointdual} can only be tighter.
+
+To compute the protected value directly, fix $G,F$ of sizes
+$k,\ell$ respectively. Maximize $\one^\top p$ for $p,q\ge0$ with
+$\one^\top q=1$ and
+\begin{equation}\label{eq:paired}
+ (Vp)_{G^c}\le\gamma(Vq)_{G^c},\qquad
+ (Vq)_{F^c}\le\gamma(Vp)_{F^c}.
+\end{equation}
+These are exactly the two directed constraints of Theorem~\ref{thm:two}.
+The dual minimizes $b$ over $u,v\ge0$, $u_G=v_F=0$, with
+$V^\top(u-\gamma v)\ge\one$ and
+$V^\top(\gamma u-v)\le b\one$. At $\gamma=1$ only $w=u-v$
+matters. The filter in \eqref{eq:filter} now obeys $w_G\le0$,
+$w_F\ge0$, and has unrestricted signs elsewhere. The intersection
+$G\cap F$ has zero coefficients. Maximizing the optimal values over
+both supports gives $D_{k,\ell}$. Enumeration costs
+$\binom dk\binom d\ell$ programs, practical here because $d=8$.
+If the unrestricted optimum already passes the compatibility test,
+a single eligible pair and an unrestricted upper certificate suffice.
+
+\subsection{How to avoid a false transition from tied optima}
+One pair with a large ratio spread need not minimize the threshold
+in \eqref{eq:crit}. The following certificate tests whether we have
+accounted for all pairs.
+
+\begin{proposition}[Active responses]\label{prop:faces}
+For every $G$ attaining $M_k$, fix any optimizer $w$ of
+\eqref{eq:filter}. In its dual restrict $q$ to columns with
+$w^\top v^j=M_k$ and $p$ to columns with $w^\top v^j=1$.
+Impose
+\[
+ \one^\top q=1,\qquad \one^\top p=M_k,\qquad
+ (Vq)_i=(Vp)_i\quad (w_i>0).
+\]
+Retain nonnegativity and all the dual inequalities. The union of the
+images $(Vq,Vp/M_k)$ of these systems is exactly $\mathcal A_k$.
+\end{proposition}
+\begin{proof}
+For an unrestricted maximizing pair choose $G$ removing its $k$
+smallest ratios. Then $r_G=M_k$ and, for $p,q$ representing
+$M_k y,x$ respectively,
+\[
+ M_k\ge w^\top Vq\ge w^\top Vp\ge M_k .
+\]
+The extreme equalities force the stated column supports. Equality in
+the middle forces equality on every positive coefficient. Conversely
+every feasible pair has at least $d-k$ ratios at or above $M_k$ and
+hence attains the maximum.
+\end{proof}
+
+Full column rank of the displayed equalities on the retained columns
+proves uniqueness for that $G$. Otherwise, a trial $t\ge1$ passes the
+threshold test exactly when at least one retained system admits
+$(Vq)_{F^c}\le t^2(Vp)_{F^c}$ for some $|F|=\ell$. This follows by
+counting the ratios exceeding $t^2 M_k$. The monotone feasibility
+test permits bracketing even when the optimal face is not a point.
+
+\paragraph{A tied optimum}
+Let $d=2$ and $k=\ell=0$. The three columns are $(1,1)$,
+$(2,2)$ and $(2,8)$.
+The first coordinate forces $M_0\le2$. Pairing either of the last
+two columns with the first attains two. Using only the last one
+in \eqref{eq:crit} would suggest a critical factor of
+$\sqrt{8/2}=2$, yet the middle column certifies the true threshold
+of one. Now observe $h=(1,4)$ with $\gamma=1$. The universal answer
+is one, attained by the first column. A completely tight explanation
+must have second-to-first coordinate ratio four. Only the last
+column has this ratio, so the known-budget answer is $1/2$. Equal
+minimax values can coexist with a twofold pointwise difference.
+
+\subsection{Measured response grids}
+We used the Space Telescope Science Institute (STScI) ACS/WFC F606W
+focus libraries \cite{psf}. Each of the 18 pre-service and 20
+post-service focus planes has 90 spatial nodes. We took an
+eight-neighbor stencil one detector pixel apart, at stride four in
+the oversampled arrays. In each axis the central offsets in pixels
+were $\{-2,-1,0,1\}/4$, the expanded offsets $\{-6,\ldots,6\}/4$.
+Using even-indexed spatial nodes gave 27,360 and 288,990 columns.
+The expanded hull contains the central hull and permits more extreme
+brightness ratios. The grids are finite even though the physical
+shifts and focus are continuous.
+
+\begin{table}[t]
+\centering
+\caption{Unit-slack minimax factors and critical effective allowance
+for a known budget. Values are rounded from rational factors and
+rational squared thresholds.}\label{tab:threshold}
+\begin{tabular}{@{}crrrcrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Central offsets}&&\multicolumn{3}{c}{Expanded offsets}\\
+\cmidrule{2-4}\cmidrule{6-8}
+$k$ & $M_k$ & $D_{k,k}(1)$ & $\Gamma^*_{k,k}$ &&
+$M_k$ & $D_{k,k}(1)$ & $\Gamma^*_{k,k}$\\
+\midrule
+0 & 2.241408 & 1.541179 & 1.311968 && 7.799606 & 7.376541 & 1.320783\\
+1 & 2.404943 & 2.237295 & 1.319444 && 10.829897 & 10.829735 & 1.047155\\
+2 & 2.834449 & 2.834449 & 1 && 15.960350 & 15.960350 & 1\\
+4 & 4.633712 & 4.633712 & 1 && 37.148582 & 37.148582 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The original binary32 samples were interpreted as rationals before
+division by the central sample. The verification checks 510 unsigned
+and 130 signed programs, with equal objective values on the two sides.
+For each grid and each $k=0,\ldots,7$, exactly one support won and the
+restricted equalities in Proposition~\ref{prop:faces} had full column
+rank. This yielded all 88 thresholds for $k\le\ell\le8$.
+Table~\ref{tab:threshold} illustrates two different notions of a
+small gain. At $k=1$ on the expanded grid, the unit-slack gain is
+already below 0.002 percent. Moreover it vanishes exactly once
+$\Gamma$ reaches about 1.0472. With $\gamma=1$ this takes only
+$\epsilon=\tfrac12\log(1.0472)\approx0.023$ of log response uncertainty.
+For central offsets the corresponding tolerance is about 0.139.
+For both grids equality holds from $k=2$ through $7$, earlier
+than the library-independent guarantee of $k=4$.
+
+A test on odd-indexed nodes illustrates the cost of trusting a finite
+grid. Using the expanded even-node library only, the pointwise bound
+fell below the unit center on 200 of 288,990 held-out profiles. Scaling
+by $\exp(0.025)$ still left 50 violations. Both geometric
+bounds defined below had none on that split. Exact optimality on the
+training grid does not establish transfer to other responses.

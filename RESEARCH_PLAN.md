@@ -1,4 +1,8 @@
-# Submission plan for How Bright Can a Missing Pixel Be?
+# Submission plan for sharp optical bounds
+
+**Current decision — author and external review.** The [journal article](submission/journal/article.pdf) and [execution record](RESEARCH_PROGRESS.md) supersede the planning status below. The primary field reduction passed its descriptive target. Joint coverage and rare-event safety were not established. The scope is the narrower limits article. Use the [remaining checklist](submission/journal/README.md) before release.
+
+## Original planning record
 
 **Decision today — REVISE.** Prepare one full research article on the limits of optical brightness inference under unreliable upper measurements. The [working paper](submission/final/optical_limits.pdf) and [results](phase4_final/OPTICAL_SITE_STUDY.md) remain the baseline. This document plans new work. It records no new experimental outcomes and is not an external preregistration.
 

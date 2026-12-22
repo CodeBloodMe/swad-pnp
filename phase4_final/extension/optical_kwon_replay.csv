@@ -1,0 +1,3 @@
+band,e,frames,profiles,cases,filters,mixtures,min_support,hit,warn,unresolved
+f814w,0,4,486720,16975,389,582,1.0000000000999998,10961,0,0
+f814w,0.025,4,486720,16975,389,582,1.0000000000999998,10795,0,0
