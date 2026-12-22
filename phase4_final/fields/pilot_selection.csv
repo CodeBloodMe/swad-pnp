@@ -1,0 +1,2 @@
+field,visit,candidates,shape_ok,training,evaluation,saturated,no_cap,bias,slope_y,slope_x,threshold
+NGC6397,j97101,574,109,43,35,1,0,0.003125094445415277,-0.02842731572831782,0.014551267730737255,250
