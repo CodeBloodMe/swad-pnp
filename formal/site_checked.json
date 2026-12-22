@@ -1,0 +1,23 @@
+{
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "hashes": {
+    "Optical": "c26b81fe3a01183569c486ec0461e3ebec778aae460fec3f98b0a49f550131c7",
+    "OpticalSite": "bceda3e24cae5fad99e347e038bb5429038ca7436d39d42d571fcd0fb5cd65bc"
+  },
+  "dependencies": {
+    "geometry": [
+      "propext",
+      "Quot.sound"
+    ],
+    "siteSurvival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "anySide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

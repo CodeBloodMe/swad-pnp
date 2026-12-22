@@ -1,0 +1,81 @@
+\subsection{When do paired tests actually tighten the ceiling?}
+\label{sec:bridge}
+Detection counts alone cannot test an excess bound. We
+withheld reference centers and evaluated the signed relative
+excess $(B_k-c)/c$. Let $U$ be the upper-only ceiling.
+When $B_k$ exists, it is below $U-\epsilon c$ precisely
+when more than $k$ lower groups reject that nonnegative
+trial value. This follows directly from the order statistic
+and supplies a diagnostic for loss of precision. We use
+$\epsilon=10^{-6}$ in the numerical comparison.
+
+\topic{Holding geometry fixed.}
+Of the 16 phases in the WFC3 study, take all 12 unordered
+pairs whose absolute coordinate differences are $1/4$ and
+$3/4$ pixel in either order. Equalize the two central
+contributions, sum and normalize to unit center. Compare
+point-sampled Gaussians of width 0.66688, integrals of
+the same spots over unit pixels, and sums of measured
+templates at each of the 28 odd positions. The sums are
+constructed examples, distinct from the 448 individual
+library profiles. Endpoints coincide. The lift uses
+0.66688 except for the conservative 0.64 sensitivity check
+on the same point samples.
+
+\resulttable{Median signed center excess as a fraction of the reference}{tab:mass}
+\begin{tabular}{lrrrrr}
+\toprule
+Response & Count & $U$ & $B_0$ & $B_3$ & Gains\\
+\midrule
+Point &12&.0398&.0000&.0000&12\\
+Point, 0.64 lift &12&.1450&.0830&.1450&0\\
+Integrated &12&.2399&.1680&.2399&0\\
+Library sums &336&.3418&.2884&.3418&0\\
+Library singles &448&.2771&.2384&.2771&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gains in Table~\ref{tab:mass} count $B_3<U-\epsilon c$.
+No row had an abstention or an underestimate beyond tolerance.
+All 12 matched point pairs rejected in at least four groups.
+For every integrated pair and every measured sum only one
+to three groups rejected. Removing the deletion allowance
+restored a gain in every case, at the cost of protection
+against invalid lower readings. The matched point cases
+also gave essentially exact three-deletion fragment estimates.
+This experiment isolates the loss of gain over caps. It does
+not demonstrate a paired advantage over fragments.
+
+We can test the reference assumption directly. For normalized
+axial caps $h$ any compatible reference must satisfy
+$\delta\ge |G(h)-1|/C_{2,K}$. We took the maximum of
+these lower bounds over the two axes at $K=1.25$, enclosing
+the largest matched slope $0.5/0.66688^2$. Median necessary
+errors were below $10^{-12}$ on matched point pairs, 0.0312
+after integration and 0.2192 on library sums. The extra
+optical spread allowed by the mixture model can therefore
+preserve protection while moving a scene away from the
+small-error regime.
+
+\topic{Paired smartphone readings.}
+We also used noisy and reference SIDD-CC RAW blocks
+\cite{siddcc}. In each block we took the brightest interior
+same-phase $5\times5$ local maximum above 0.05 whose entire
+noisy stencil was in $(0.01,0.98)$. This selected 814 of 928
+blocks using only noisy data. The center enters selection
+but is withheld from prediction. The aligned reference code
+is a proxy for intensity. At working width 0.8 in same-phase
+units and interval half-width 0.015, $B_3$ improved on $U$
+by more than one percent of the reference in only two cases.
+Both $B_3$ and $U$ had median absolute relative error
+1.1831 and two underestimates each. $B_0$ tightened 747 cases at the
+smaller numerical tolerance but abstained on 26. The
+eight-neighbor median gave median absolute relative error
+0.0627 and 577 underestimates. The mean of the two axial
+$G$ estimates applied to lifted caps at $K=1$ underestimated
+813 centers and had median absolute relative error 1.0000.
+Thus the sparse-reference result does not justify replacing
+an optical ceiling with that point estimator on natural RAW
+patches. Neither the width nor the endpoint error is certified
+on these phones.

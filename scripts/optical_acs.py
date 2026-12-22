@@ -5,6 +5,8 @@ import tarfile, bz2, pickle, io, hashlib, json
 from pathlib import Path
 from scipy.ndimage import maximum_filter,minimum_filter
 
+SELECTION = slice(0,210,21)
+
 class Chunks(io.RawIOBase):
     def __init__(self):
         self.entries=iter(json.loads((out/'optical_acs_manifest.json').read_text()))
@@ -34,10 +36,10 @@ class Record:
         if isinstance(buf,Sample):
             assert not fortran and shape==(210,256,256)
             self.shape=shape
-            self.val=np.frombuffer(buf.data,dtype=dt.order+dt.name).reshape(10,256,256)
+            self.val=np.frombuffer(buf.data,dtype=dt.order+dt.name).reshape(len(range(210)[SELECTION]),256,256)
             return
         z=np.frombuffer(buf,dtype=dt.order+dt.name).reshape(shape,order='F' if fortran else 'C')
-        self.val=z[::21].copy() if z.ndim==3 else z.copy()
+        self.val=z[SELECTION].copy() if z.ndim==3 else z.copy()
         self.shape=shape
 def inert(*args):
     return None
@@ -60,7 +62,7 @@ class NumericReader(pickle._Unpickler):
         for i in range(210):
             b=self.read(block)
             assert len(b)==block
-            if i%21==0:selection.append(b)
+            if i in range(210)[SELECTION]:selection.append(b)
         self.append(Sample(b''.join(selection)))
         print('.',end='',flush=True)
     dispatch[pickle.BINBYTES[0]]=cube

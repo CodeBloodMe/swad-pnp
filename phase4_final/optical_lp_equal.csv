@@ -1,0 +1,9 @@
+model,rule,width,train_fail,test_fail,n,hit,warn,gain,loss
+core,fixed,0.66688,2561,2597,27360,13054,2,218,857
+core,calibrated,0.6268729792083617,0,0,27360,10944,1,1471,0
+core,point,,0,86,27360,,,,
+core,point_guard,,0,13,27360,,,,
+wide,fixed,0.66688,2730,2736,288990,13054,2,150,862
+wide,calibrated,0.6268729792083617,0,0,288990,10944,1,1398,0
+wide,point,,0,200,288990,,,,
+wide,point_guard,,0,50,288990,,,,

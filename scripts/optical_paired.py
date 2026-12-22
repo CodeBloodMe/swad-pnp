@@ -22,7 +22,7 @@ def violation(a):
             bad[ix]|=(val[:,0]<-tol)&((first.min(1)>0)|(first.max(1)<0))
     return bad
 
-def count(l,h,center,psd=False):
+def rejected_groups(l,h,center,psd=False):
     assert np.isfinite(l).all() and (h>0).all()
     t=np.broadcast_to(center,(len(l),))
     v=np.zeros((len(l),len(group)),bool)
@@ -37,7 +37,10 @@ def count(l,h,center,psd=False):
         scale=1/np.sqrt(u[:,[i,j,r,s]])
         a=a*scale[:,None,:]*scale[:,:,None]+np.eye(4)
         v[active,np.searchsorted(group,d)]|=(np.linalg.eigvalsh(a)[:,0]<-1e-12 if psd else violation(a))
-    return v.sum(1)
+    return v
+
+def count(l,h,center,psd=False):
+    return rejected_groups(l,h,center,psd).sum(1)
 
 def run():
     # Seven pairs cover every sector, including boundary directions.

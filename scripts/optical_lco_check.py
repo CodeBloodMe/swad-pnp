@@ -29,3 +29,4 @@ for k,d in summary.items():
 for name in sorted(set(r['seq'] for r in rows)):
     print(name,*(sum(int(r['cr_flags']) for r in by['0.8','5',m] if r['seq']==name) for m in ['base','robust','fallback','lacosmic']))
 (out/'optical_lco_summary.json').write_text(json.dumps(summary,indent=2))
+

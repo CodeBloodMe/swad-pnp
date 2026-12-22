@@ -1,0 +1,356 @@
+\section{Camera measurements and falsification}
+\label{sec:siteeval}
+We first check whether the observed responses justify the
+model. We then compare decisions on science images. The
+last experiment tests the separate claim about deletion
+budgets. All thresholds and mask counts refer to selected
+peaks, not all sensor pixels.
+
+\subsection{What do measured responses permit?}
+We used the Space Telescope Science Institute's focus-diverse
+ACS/WFC libraries~\cite{acspsf}. For F606W we pooled 18
+pre-service and 20 post-service focus indices at each of 90
+grid positions. Each $101\times101$ array is sampled every
+fourth entry around its nominal center to form a $3\times3$
+patch. The core dictionary uses offsets
+$\{-2,-1,0,1\}/4$ in each coordinate, the expanded dictionary
+$\{-6,\ldots,6\}/4$. We first fit even zero-based position
+indices and test odd indices. The two halves have 27,360
+profiles each for the core and 288,990 each for the expanded
+dictionary. These are interpolated response products sharing
+a construction. They are not independent exposures.
+Mixing across positions and focus is conservative when a
+single optical state is known.
+
+\resulttable{Optimal worst-case factors on even ACS positions}{tab:cost}
+\begin{tabular}{lrrrr}
+\toprule
+Offsets & $k=0$ & $k=1$ & $k=2$ & $k=4$\\
+\midrule
+Core, universal &2.241&2.40494&2.834&4.634\\
+Core, known &1.541&2.23730&2.834&4.634\\
+Expanded, universal &7.800&10.82990&15.960&37.149\\
+Expanded, known &7.377&10.82973&15.960&37.149\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cost} uses $\gamma=1$ and $\epsilon=0$.
+For each dictionary we solved $2^8-1$ nonnegative
+programs by adding violated rows. For $D_{k,k}$ we also
+solved one signed program at $k=0$ and 64 at $k=1$.
+Using the active constraints we reconstructed matching
+rational filters and mixtures for all 640 programs.
+We checked every profile inequality with integer arithmetic,
+rounding both ways to screen easy inequalities and testing
+the remaining rows as fractions. This verifies optimality
+for the stored binary samples before rounding for display.
+
+Allowing the rule to rely on a known budget helps most
+on the core dictionary without loose caps. A rule required
+to protect all budgets therefore cannot simultaneously be
+optimal for each known budget. For every $k=2,\ldots,7$,
+on both grids a maximizing pair for $D_{k,8}$ already
+respects both budgets $k$. Thus the two values are exactly
+equal there. With eight neighbors Theorem~\ref{thm:known}
+alone implies equality only from four onward. The extra
+equalities at two and three depend on the library.
+
+Even a single
+optical state can create substantial ambiguity. In
+Fig.~\ref{fig:witness}, the two post-service F606W profiles
+come from focus index 11, grid position 36 and phase indices
+0 and 14 in row-major order. At a fixed position and focus,
+two different phases alone force a factor of at least 2.714
+when four caps can be loose.
+
+\topic{Transfer beyond the calibration grid.}
+Among odd positions the simultaneous filter bank underestimated
+19 core and 47 expanded centers. The pointwise program,
+being tighter, underestimated 86 and 200. A log allowance
+of 0.025 reduced the latter counts to 13 and 50. This
+sensitivity setting comes from the separate WFC3 study in
+Appendix~\ref{sec:librarycheck}. It is not a certified tolerance.
+The looser Gaussian upper rule fitted to the even positions
+underestimated none. With the transferred width of 0.66688
+pixels it underestimated 2,597 core and 2,736 expanded centers.
+Thus nominal blur transfer and fitting the empirical response
+set each have a measurable failure mode.
+
+\subsection{Optical explanations of real Hubble peaks}
+We used the F606W single-exposure archive released with
+deepCR~\cite{deep}. We selected tile indices $3,10,\ldots,206$
+in each of 16 exposures, giving 480 tiles disjoint by index
+from the earlier studies in the appendices. They share the
+same exposures and four fields. We applied the existing
+selection without retuning. A candidate is a $3\times3$
+maximum above the tile median $b$ by more than
+$5\sqrt{|b|+25}$ with no nonfinite, masked bad or
+$\ge70{,}000$ reading in the $5\times5$ neighborhood.
+The interval half-width at reading $z$ is
+$5\sqrt{|z|+25}$. We truncate lower limits at zero and
+raise upper limits to at least one. These are working
+allowances. We do not assume they have calibrated probability
+coverage. Among 210,160 peaks the temporal masks marked
+26,038 and left 184,122 unmarked.
+
+\topic{Matched optical protection.}
+Following spatial validation we included both halves of
+the measured response grid in the physical model. This
+additional comparison uses the same eight neighbors and
+the same response set for every method. The response library
+is external to the science tiles. No cosmic-ray masks enter
+the fit. The comparison is exploratory because we had
+already seen aggregate results on these exposures.
+
+For arithmetic controls divide the sum of axial or all
+neighbor caps by the smallest corresponding profile sum.
+For a geometric support $w$ with barycenter zero define
+$b_w=\max_j(-w^\top\log v^j)$. The calibrated bound is
+the minimum over supports of $\exp(w^\top\log h+b_w)$.
+Each support protects mixtures by concavity and homogeneity
+of geometric means. The Gaussian control replaces $b_w$
+by $\rho\sum_i w_i\|u_i\|^2$, with the smallest common
+$\rho$ dominating every $b_w$. This gives width 0.62687
+pixels for both dictionaries. The pointwise bound must be
+at least as discriminating as all these controls on this
+model. The experimental question is by how much.
+
+\resulttable{ACS flags under common full-library protection}{tab:full}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Core} & \multicolumn{2}{c}{Expanded}\\
+Rule & Labelled & Other & Labelled & Other\\
+\midrule
+Axial sum &6751&0&6751&0\\
+Eight-site sum &4926&0&4926&0\\
+Gaussian &10944&1&10944&1\\
+Per-support geometric &11436&1&11436&1\\
+Pointwise program &12409&1&12337&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The expanded pointwise rule gained 1,393 labelled flags
+over the calibrated Gaussian, ranging from 34 to 161
+additional flags in each of the 16 frames. Relative to the stronger per-support
+geometric rule it added 901 labelled flags, with gains
+in all 16 frames. All three flagged one unmarked peak. With the log allowance of 0.025 the
+expanded rule retained 12,005 labelled flags. These
+comparisons are descriptive because peaks can share
+neighbors, exposures and fields.
+
+For each pointwise decision we saved either a reusable
+separating filter or an explicit compatible mixture.
+A second pass recomputed every decision without an optimizer
+using these certificates. For the expanded set it required
+376 filters and 657 mixture or single-profile witnesses
+across both allowance settings. Numerical feasibility
+checks use tolerance $10^{-12}$ on neighbor-to-center
+ratios. The certificates address floating-point inputs,
+not uncertainty in the fitted response library.
+
+\topic{What is still missed?}
+At 0.66688 pixels the eight-neighbor Gaussian rule flagged
+13,054 labelled and two unmarked peaks. Of those labelled
+flags, 864 admit an optical explanation under the complete
+expanded response set. In the other direction the pointwise
+rule added 147 labelled flags. These are different optical
+assumptions. A compatible profile mixture does not refute a
+temporal label. Other pixels, a shared focus constraint or
+repeated exposures may exclude that mixture.
+
+\begin{figure}[!t]
+\centering
+\newcommand{\meas}[1]{\colorbox{black!6}{\makebox[2.7em]{#1}}}
+\newcommand{\used}[1]{\colorbox{optics!22}{\makebox[2.7em]{#1}}}
+\newcommand{\ctr}{\colorbox{optics}{\makebox[2.7em]{\color{white}\bfseries 1.000}}}
+{\footnotesize\setlength{\tabcolsep}{1pt}
+\begin{tabular}{ccc}
+\multicolumn{3}{c}{Excluded}\\[3pt]
+\meas{.199}&\used{.196}&\meas{.196}\\[2pt]
+\used{.429}&\ctr&\used{.194}\\[2pt]
+\meas{1.313}&\meas{.472}&\meas{.195}
+\end{tabular}\hspace{1.2em}
+\begin{tabular}{ccc}
+\multicolumn{3}{c}{Compatible}\\[3pt]
+\meas{.232}&\meas{.253}&\meas{.215}\\[2pt]
+\meas{.252}&\ctr&\meas{.344}\\[2pt]
+\meas{.233}&\meas{.556}&\meas{.253}
+\end{tabular}}
+\caption{Two labelled peaks from ACS field 10775\_08,
+exposure index 2. Neighbor caps are divided by the measured
+central lower limit $q$. The three tinted caps suffice for a
+separating inequality on the left. The right patch admits a
+nonnegative optical mixture. Both centers carry the same
+type of archive label.}
+\label{fig:acscases}
+\end{figure}
+
+\topic{Two decisions in detail.}
+Figure~\ref{fig:acscases} shows the middle-ranked examples
+by $q$ in two disagreement sets, using the expanded model.
+Of the 901 additional flags over per-support calibration,
+the example at tile 115, row 72, column 149 has
+$q=855.29$. The geometric ceiling is $1.031q$.
+A filter with weights 0.141, 0.968 and 2.420 on the top,
+left and right caps respectively gives $0.914q$ while
+returning at least one on every normalized response.
+Of the 864 transferred Gaussian flags admitting an optical
+explanation, the example at tile 192, row 200, column 105
+has $q=785.62$. The transferred bound gives $0.907q$.
+A feasible mixture with center $q$ uses at most 98.77\%
+of any cap. All indices start at zero and the displayed
+numbers are rounded after the tests.
+
+\subsection{Does the gain transfer across filters?}
+We fixed the same selection and comparison for the
+Kwon, Zhang and Bloom ACS/WFC test archive~\cite{kwon}.
+A transfer interruption limited us to its first 19 complete
+64\,MiB ranges. Before scoring we stopped at the first
+incomplete visit and excluded it. We verified all 210 tile
+IDs per included frame and used IDs $3,10,\ldots,206$.
+The sample comprises four F435W visits (nine frames) and
+three F814W visits (eleven frames), with 600 tiles in all.
+These are additional wavelengths on the same instrument.
+We cannot assert completeness of either band or independence
+of the fields. We retained no F606W tiles in this test.
+
+We pooled the two servicing eras for each filter, with
+the expanded offsets, all spatial positions and all focus
+planes. F435W gave 273,780 profiles and F814W gave 486,720.
+The blue images had 25,698 marked peaks among 106,624.
+The near-infrared images had 53,728 among 372,941.
+We replayed each decision from stored certificates at both
+allowances without solving the optimization a second time.
+
+\resulttable{Additional ACS visits by filter}{tab:kwon}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{F435W} & \multicolumn{2}{c}{F814W}\\
+Rule & Labelled & Other & Labelled & Other\\
+\midrule
+Gaussian &18062&125&19099&24\\
+Per-support geometric &18750&131&20010&25\\
+Pointwise program &19877&146&21351&25\\
+Pointwise, log guard &19643&140&20557&25\\
+Transferred width &19043&144&20119&25\\
+Mask-tuned scalar &19318&146&21430&25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At equal protection the program gained 1,127 and 1,341
+marked peaks over per-support calibration. Gains ranged
+from 5 to 203 across the 20 frames. All 15 additional
+unmarked warnings occurred in F435W, including 11 in
+proposal 10342, visit 3. The guarded row uses the same
+0.025 log allowance. The last two controls relax optical
+protection. The transferred width excluded 100 F435W and
+17 F814W library profiles.
+
+\resulttable{Extra flags over per-support calibration by visit}{tab:visits}
+\begin{tabular}{llrrrrr}
+\toprule
+Visit & Change & Marked & Gain & pp & Other & Extra\\
+\midrule
+10120/3 & {\color{optics}\rule{25.87pt}{4pt}} & 5754 & 229 & 3.98 & 47798 & 0\\
+10342/3 & {\color{optics}\rule{27.38pt}{4pt}} & 8073 & 340 & 4.21 & 3418 & 11\\
+11340/11 & {\color{optics}\rule{33.87pt}{4pt}} & 6102 & 318 & 5.21 & 26250 & 2\\
+9694/6 & {\color{optics}\rule{27.04pt}{4pt}} & 5769 & 240 & 4.16 & 3460 & 2\\
+12058/6 & {\color{optics}\rule{3.69pt}{4pt}} & 8107 & 46 & 0.57 & 223880 & 0\\
+12602/1 & {\color{optics}\rule{19.60pt}{4pt}} & 31802 & 959 & 3.02 & 53448 & 0\\
+13804/6 & {\color{optics}\rule{15.80pt}{4pt}} & 13819 & 336 & 2.43 & 41885 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:visits} gives proposal/visit IDs, with
+F435W in the first four rows and F814W in the last three.
+Bars show the change in the fraction of marked peaks
+flagged, in percentage points (pp). The last two columns
+give the number of unmarked peaks and the extra warnings
+among them. Visit 12058/6 accounts for over half the
+F814W peaks, yet contributed just 46 of the 1,341 extra
+marked flags. A pooled count obscures this variation.
+
+\topic{Could a scalar do as well?}
+For each band we allowed one scalar $\rho\ge0$ to use
+the test masks. For $q>0$ its flags are exactly the peaks
+where
+\[
+ \max_w\frac{\log q-w^\top\log h}
+                  {\sum_i w_i\|u_i\|^2}>\rho .
+\]
+We set $\rho$ as low as possible without exceeding the
+program's unmarked count, excluding ties at the threshold.
+This gives the most labelled flags possible in this
+scalar family at that warning budget. It fell short by
+559 in F435W but exceeded the program by 79 in F814W.
+The respective settings excluded 313 and 1,056 library
+profiles. Thus the extra optical constraint has a
+measurable cost in one band. Agreement with a mask and
+protection of every modeled source are distinct objectives.
+
+\subsection{Do individual deletions help in practice?}
+We froze a separate test on eleven previously unused Las
+Cumbres Observatory (LCO) sequences~\cite{lco}, taking the
+last masked test filename in each site and aperture stratum
+instead of the first used in Appendix~\ref{sec:lco}. We
+used all 33 aligned science images, the original $0.8$
+header-width factor, five-noise-unit intervals and the same
+peak, mask and repeated-source definitions. Of 137,612
+candidate peaks, 5,399 were labelled transients, 36,100
+were unmarked outside ignored regions, and 71,812 were
+repeated-source proxies. The rest enter none of these three
+categories.
+
+\resulttable{New LCO exposures at four deletions}{tab:site}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Labelled} & \multicolumn{2}{c}{Repeated}\\
+Rule & Flags & Skips & Flags & Skips\\
+\midrule
+Upper only &4613&0&2492&0\\
+Fragments &4470&143&898&1733\\
+Whole pairs &4572&41&1278&1338\\
+Individual sites &4470&143&898&1733\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every rule flagged six unmarked peaks. No interval rule
+added a labelled flag over caps alone. Lost detections were
+abstentions. We also withheld the central reading of up to
+100 bright, unsaturated repeat peaks per frame, requiring
+a local maximum at the same coordinate on both companion
+frames. Of 1,562 such peaks, $C_4$ tightened the upper bound
+by more than $10^{-5}$ times the central reading on 57,
+versus 56 for $T_{5,4}$ and 11 for $B_4$. They abstained on
+128, 128 and 94 peaks respectively. A withheld noisy
+reading is not a noiseless optical reference.
+
+On the post-service ACS focus grids we separately fitted
+a common precision by requiring all upper supports and
+paired moment matrices to pass on even positions as in
+Appendix~\ref{sec:librarycheck}. Neither $C_4$ nor $B_4$
+tightened the cap ceiling by $10^{-6}$ of the reference on
+any of 14,400 F606W or 13,680 F814W held-out cores.
+The fitted settings underestimated zero and one center
+respectively. These tests do not show a general detection
+advantage from the changed exponent.
+
+\topic{Numerical and formal checks.}
+On the common four-fault construction we used
+$t=2^{-3},\ldots,2^{-9}$. Regressing log excess on log
+$\delta$ over the five smallest errors gave slopes 0.673
+for both separate rules and 1.000 for $C_4$. The two
+higher-budget slopes for $C_5,C_6$ were 0.673 on the
+five-fault example. Explicit subset enumeration through
+four deletions agreed with the local count on 24 random
+patches. All 768 six-component protection trials passed.
+Lean~4 checks the finite geometry and the two counting
+steps for individual deletion. The rate analysis and linear
+programming arguments are written proofs. The formal
+scope for the earlier paired estimate is in
+Appendix~\ref{sec:faults}.

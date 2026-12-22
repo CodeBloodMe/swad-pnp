@@ -81,8 +81,8 @@ theorem size_bound (xs ys : List Pt) (hn : xs.Nodup)
     simp only [List.length_cons]
     omega
 
-theorem survive (s : Bool) (bad drop : List Pt)
-    (hb : bad.length ≤ 3) (hd : drop.length ≤ 3) :
+theorem survivePair (s : Bool) (bad drop : List Pt)
+    (budget : bad.length + drop.length ≤ 6) :
     ∃ t ∈ family s, valid s t ∧ t.d ∉ bad.map key ∧ t.d ∉ drop := by
   obtain ⟨len,nd,all⟩ := seven s
   apply Classical.byContradiction
@@ -98,6 +98,11 @@ theorem survive (s : Bool) (bad drop : List Pt)
   simp only [List.length_map,List.length_append,len] at l
   omega
 
+theorem survive (s : Bool) (bad drop : List Pt)
+    (hb : bad.length ≤ 3) (hd : drop.length ≤ 3) :
+    ∃ t ∈ family s, valid s t ∧ t.d ∉ bad.map key ∧ t.d ∉ drop := by
+  exact survivePair s bad drop (by omega)
+
 def sites (s : Bool) : List Pt :=
   let ds := (family s).map Test.d
   ds ++ ds.map opp
@@ -106,8 +111,8 @@ theorem fourteen (s : Bool) :
     (sites s).length = 14 ∧ (sites s).Nodup := by
   cases s <;> decide
 
-theorem four (s : Bool) (bad drop : List Pt)
-    (hb : bad.length ≤ 4) (hd : drop.length ≤ 4) :
+theorem surviveSide (s : Bool) (bad drop : List Pt)
+    (budget : bad.length + 2 * drop.length ≤ 13) :
     ∃ t ∈ family s, valid s t ∧ t.d ∉ drop ∧ (t.d ∉ bad ∨ opp t.d ∉ bad) := by
   apply Classical.byContradiction
   intro h
@@ -135,6 +140,11 @@ theorem four (s : Bool) (bad drop : List Pt)
   have bound := size_bound _ _ (fourteen s).2 sub
   simp only [(fourteen s).1,List.length_append,List.length_map] at bound
   omega
+
+theorem four (s : Bool) (bad drop : List Pt)
+    (hb : bad.length ≤ 4) (hd : drop.length ≤ 4) :
+    ∃ t ∈ family s, valid s t ∧ t.d ∉ drop ∧ (t.d ∉ bad ∨ opp t.d ∉ bad) := by
+  exact surviveSide s bad drop (by omega)
 
 
 /- Ordered scalar interface. Instantiate with ordinary real scalars.
@@ -294,7 +304,9 @@ theorem linear (L : Laws R) (s : Bool) (tests : Test → Prop)
 end
 #print axioms seven
 #print axioms capacity
+#print axioms survivePair
 #print axioms survive
+#print axioms surviveSide
 #print axioms four
 #print axioms protection
 #print axioms linear

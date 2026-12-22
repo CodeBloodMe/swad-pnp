@@ -119,3 +119,5 @@ def andor():
         assess(name,'dark',patches(cap,y,x),obs[y,x]-e[y,x],np.zeros(len(y)),.5/row['sigma_quantiles'][0]**2)
     save('optical_high',list(groups.values()))
 if __name__=='__main__':run()
+
+

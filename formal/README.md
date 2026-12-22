@@ -1,4 +1,10 @@
-# Formal verification of the paired optical bound
+# Formal checks for the optical bounds
+
+## Individual-site rule
+
+Run `python formal/check_site.py` from the project root with Lean 4.19.0 on PATH. The check compiles [OpticalSite.lean](OpticalSite.lean) in a fresh directory and records the hashes and dependencies of `geometry`, `siteSurvival` and `anySide` in [site_checked.json](site_checked.json). These cover the finite geometry and counting arguments. The copositivity reduction, analytic rates for the site rule and minimax theorems are written proofs. The measured-library optimization has a separate [rational check](../scripts/optical_response_exact.py).
+
+## Earlier paired bound
 
 [Optical.lean](Optical.lean) uses Lean 4.19.0 core. [OpticalReal.lean](OpticalReal.lean) imports it and mathlib 4.19.0 pinned in [lakefile.toml](lakefile.toml). With Lean and Lake installed, run from the project root.
 
@@ -12,7 +18,7 @@ python scripts/optical_bridge.py
 python scripts/optical_sharp_four.py
 ~~~
 
-The verifier compiles the core in a fresh temporary directory, imports it in the real development, scans the printed axioms of nine results and records source hashes in [checked.json](checked.json). The recorded run used a local mathlib checkout at the pinned revision and the same modules on LEAN_PATH. The numerical scripts use the locked project dependencies. No numerical result is a proof premise.
+The verifier compiles the core in a fresh temporary directory, imports it in the real development, scans the printed axioms of eleven results and records source hashes in [checked.json](checked.json). The recorded run used a local mathlib checkout at the pinned revision and the same modules on LEAN_PATH. The numerical scripts use the locked project dependencies. No numerical result is a proof premise.
 
 ## What the kernel checks
 
@@ -20,6 +26,8 @@ The verifier compiles the core in a fresh temporary directory, imports it in the
 |---|---|
 | seven | Each of two seven-element lists passes the window, independence, midpoint, disjointness and boundary-ray sign checks by kernel reduction. |
 | capacity | With independent integer offsets in the square and positive projection on (1,3), the midpoint is confined to seven possible locations. |
+| survivePair | A complete pair survives whenever the combined lengths of the weakened-site and deletion lists are at most six. |
+| surviveSide | At least one side survives when the weakened-site count plus twice the deletion count is at most thirteen. These two counting lemmas cover the directional budgets. The directional analytic proof remains on paper. |
 | survive | At most three unreliable lower sites and three arbitrarily deleted pair keys leave at least one intact member. The lists may overlap or contain duplicates. |
 | four | Four faulty sites and four deleted pairs still leave a surviving member with at least one reliable side. |
 | protection | If the true signal satisfies the exact normalized square inequalities, retaining outward caps and deleting pairs touched by faulty lower limits preserves acceptance at the true center. |

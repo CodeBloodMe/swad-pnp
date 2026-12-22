@@ -1,8 +1,16 @@
-# Local Optical Bounds for Bright Pixels Under Uncertain Gaussian Blur
+# How Bright Can a Missing Pixel Be? Sharp Optical Bounds with Unreliable Neighbors
+
+[Submission plan](RESEARCH_PLAN.md) · [Remaining experiments and checks](phase4_final/SUBMISSION_TRACKER.csv)
 
 [Read the paper](submission/final/optical_limits.pdf) · [LaTeX source](submission/final/optical_limits.tex) · [Research status](RESEARCH_PROGRESS.md) · [Manuscript audit](phase4_final/MANUSCRIPT_AUDIT.md)
 
-The [Lean 4 supplement](formal/README.md) proves the real-valued linear stability bound and a matching lower example for at most three faulty lower limits. Section VI gives a separate written proof of the sharp two-thirds exponent at four faults. At five the error can remain positive.
+The [main study](phase4_final/OPTICAL_SITE_STUDY.md) determines when knowing a fault budget improves a conservative brightness bound. It gives exact certificates for the measured Hubble response grids, checks individual decisions on science images and tests how reliable lower limits change the error rate. [Rational certificates](phase4_final/optical_response_rational.json) and the [table audit](phase4_final/optical_manuscript_check.json) accompany the paper.
+
+The [earlier minimax study](phase4_final/OPTICAL_MINIMAX.md) treats the separate sparse-reference calculation in the appendices.
+
+The [adaptive calibration study](phase4_final/OPTICAL_ADAPTIVE.md) adds 480 ACS tiles, finite-population warning control, a response uncertainty guard and common-width comparisons. The field-specific gain requires reference masks for the calibration sample.
+
+The [Lean 4 supplement](formal/README.md) checks the earlier real-valued paired estimate through three faults and the finite counting steps for the new site rule. For that rule the paper proves linear order through four faults, two-thirds order at five and six, and a nonvanishing worst case from seven. These rates require accurate caps near a two-source reference.
 
 The [independent ACS study](phase4_final/OPTICAL_ACS.md) covers 16 Hubble exposures. At the transferred width the four-deletion rule flagged 4,374 of 8,760 labelled peaks, one fewer than upper limits alone. Performance depended strongly on the assumed width.
 
@@ -10,7 +18,7 @@ The [fault-tolerance study](phase4_final/OPTICAL_REDUNDANCY.md) compares two way
 
 The [stability study](phase4_final/OPTICAL_STABILITY.md) proves a change in the worst-case error rate for a two-source optical ceiling under interval uncertainty. It covers finite pixel integration, uncertain blur and shot plus read noise. The larger window is better conditioned in this model, but it lost 297 labelled transient detections through abstention at the reported frame-wide setting. The [earlier comparison](phase4_final/OPTICAL_EXTERNAL.md) used different noise allowances.
 
-All commands run from the project root with Python 3.12. Use the local virtual environment or run `uv sync --frozen` to install the locked dependencies. The anonymous 16-page manuscript uses the IEEEtran two-column journal class. Rebuild it with Tectonic from the manuscript directory. The first build may download the class and TeX Gyre Termes fonts.
+All commands run from the project root with Python 3.12. Use the local virtual environment or run `uv sync --frozen` to install the locked dependencies. The anonymous manuscript uses the IEEEtran two-column journal class. Rebuild it with Tectonic from the manuscript directory. The first build may download the class and TeX Gyre Termes fonts.
 
 ~~~powershell
 Set-Location submission/final
@@ -18,6 +26,8 @@ tectonic optical_limits.tex
 ~~~
 
 ## Reproducing the experiments
+
+Start with the [main study and run order](phase4_final/OPTICAL_SITE_STUDY.md). The older studies below support the appendices.
 
 The scripts use the existing data and phase4_final paths. Keep the manuscript inputs together. The data directory holds the local camera files and image sets, which are excluded from Git.
 
@@ -46,3 +56,7 @@ uv run --frozen python scripts/optical_external_check.py
 uv run --frozen python scripts/optical_acs_check.py
 uv run --frozen python scripts/optical_manuscript_check.py
 ~~~
+
+## Directional robustness
+
+Run `python scripts/optical_direction.py` from the repository root. It checks the directional thresholds in the directional-robustness appendix, the simultaneous positive shifts and the exposure-level comparison using the archived ACS counts. See [evidence and scope](phase4_final/OPTICAL_REDUNDANCY.md).

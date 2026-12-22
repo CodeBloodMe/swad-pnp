@@ -35,3 +35,4 @@ def counts():
     for group in ['0m4','2m0','']:
         print(group,{k:sum(r[k] for r in report if group in r['seq']) for k in list(report[0])[2:]})
 if __name__=='__main__':counts()
+

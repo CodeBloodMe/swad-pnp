@@ -34,3 +34,4 @@ for filename,size in [('NGC1342-20221125.zip',1932419204),('M77-20221101.zip',14
                     control_above5000=int((a[np.roll(keep,71,axis=1)]>5000).sum()))
         results.append(info)
         (OUT/'optical_m45_orientation.json').write_text(json.dumps(results,indent=2))
+

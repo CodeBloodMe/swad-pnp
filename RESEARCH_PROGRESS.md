@@ -1,10 +1,46 @@
 # Current research status
 
-The [16-page manuscript](submission/final/optical_limits.pdf) studies local optical upper bounds. **Revise as a theory paper.** The leading candidates are the three-fault rate separation and four-versus-five consistency boundary. Priority remains open.
+## Submission plan
+
+The [research and submission plan](RESEARCH_PLAN.md) and [work queue](phase4_final/SUBMISSION_TRACKER.csv) list the remaining experiments, evidence and decision criteria. This planning update adds no experimental results. Start with R0 to preserve this version, then T1 to test priority and D1 to identify independent observations. The central camera experiment will compare upper bounds with independently estimated brightness intervals. The older detector counts are secondary evidence. The proposed full journal article remains in revision.
+
+[Current manuscript](submission/final/optical_limits.pdf) · [Main evidence, prior work and run order](phase4_final/OPTICAL_SITE_STUDY.md) · [Verification](phase4_final/MANUSCRIPT_AUDIT.md)
+
+**Recommendation — revise as a theory-led imaging paper.** The strongest claim is an exact threshold for when knowing the number of loose neighboring upper limits can improve a protective brightness estimate. Linear programming duality, directed fault counts and two-explanation lower bounds have precedents. Priority for this precise multiplicative result is open. The experiments concern optical consistency of selected peaks. They cannot establish general cosmic-ray detection superiority.
+
+## Completed in the current revision
+
+* Derived the common-cap criterion and the sharp threshold k+ℓ≥d−1 with separate evaluation and protection budgets. For a known budget this becomes 2k≥d−1. Certified all 640 finite-grid programs with [rational witnesses and matching filters](phase4_final/optical_response_rational.json). On both F606W grids the known-budget and unrestricted-protection optima already agree from k=2 through k=7. At k=0 the core factor falls from 2.241 to 1.541 when the budget is known.
+* Capped mixtures using the complete F606W response set. On 480 additional tiles, the pointwise program flagged 12,337 labelled peaks versus 11,436 for per-support calibration, with one unmarked warning each. Earlier exposures were reused. On the spatial split the program excluded 200 of 288,990 held-out expanded responses before the full library was supplied.
+* Extended the comparison to [two more filters](phase4_final/KWON_PROTOCOL.md) with no F606W images. The first 19 complete archive ranges contained seven complete visits. All 20 frames had the required tiles. The [600-tile test](phase4_final/optical_kwon_science.csv) found 2,468 more marked and 15 more unmarked flags than the geometric rule. The [replay](phase4_final/optical_kwon_replay.csv) resolved all 479,565 peaks at both settings. The mask-tuned scalar beat the program by 79 marked peaks on F814W and excluded 1,056 library profiles. Whole-archive coverage and checksum verification remain incomplete after network interruptions.
+* Resolved the earlier four-fault question for accurate caps near a bounded two-source reference. Individual lower-site erasure preserves linear precision while protecting every admissible positive Gaussian mixture. Sharp order for this rule is two thirds at five and six faults and constant from seven. [Lean](formal/site_checked.json) verifies the new counting steps. The analytic proofs and rational optimization checks are separate. The [new 33-exposure LCO test](phase4_final/optical_site_lco.csv) showed no extra marked flags from this mathematical improvement.
+
+## Next research priorities
+
+1. Test simultaneous short- and long-exposure observations with a measured local response, independent saturation and defect information, and uncertainty fixed on different images. Quantify brightness undercoverage and its cost. Compare one shared optical state with mixing across states.
+2. Complete the remaining Kwon ranges and check the published checksum in a separate run. Preserve the pre-scoring prefix cohort as its own result. Do not retune thresholds on the same masks.
+3. Test the sharp threshold against prior results for positive cones with asymmetric contamination. Establish or refute a universal five-fault lower bound for the continuous model.
+
+## Earlier minimax recovery and measured centers
+
+The [axial proof and prior-art assessment](phase4_final/OPTICAL_MINIMAX.md) distinguishes full-window minimax order from a sharp axial constant. The older sparse estimator underestimated 813 of 814 smartphone references at width 0.8 and half-width 0.015. See the appendices for the 12 matched geometries, 336 constructed WFC3 sums and 448 individual profiles. Older section, table and page numbers below refer to the revisions in which the experiments ran.
+
+## Adaptive optical precision
+
+The [adaptive study](phase4_final/OPTICAL_ADAPTIVE.md) tests an optical perturbation guard and randomized warning control. Pages 16 and 17 contain the audit guarantee and Table X. On 480 additional tiles from the same 16 ACS exposures, exposure calibration returned six silent settings. The exploratory field rule recovered 8,866/12,850 labelled peaks at 781/92,247 unmarked warnings. The best single width meeting the same four empirical limits in hindsight reached 7,398 at 65 warnings. One of 100 additional field splits breached a limit. Equal warning counts and transfer to a new instrument are unproven. Paired testing lost two detections at the exposure setting. The new proofs are analytic.
+
+Next freeze the field rule for a genuinely independent dataset with a separate audit sample and measured response range. Previous milestones below refer to the original tile set.
+
+## Directional precision and camera sensitivity
+
+- [Proposition 14](submission/final/optical_direction.tex) separates deletion allowance k from the number s of severely depressed lower endpoints. Linear precision holds for k+s at most six, consistency for 2k+s at most thirteen. Both boundaries are sharp for this specific rule under accurate caps. Four simultaneous positive shifts of both endpoints defeat consistency without cap accuracy. Lean verifies the counting steps. The directional analytic estimates are written proofs.
+- [Numerical replication](scripts/optical_direction.py) checks two solvers on 32 configurations, reconstructs minimum-cost masks and checks the loose-cap example. See [results](phase4_final/optical_direction.csv) and [stress test](phase4_final/optical_loose_caps.csv).
+- [Within-exposure analysis](phase4_final/optical_acs_sensitivity.csv) uses the existing 16 ACS exposures. The median change from width 0.5 to 0.8 is +63.70 percentage points in labelled flags. At width 0.66688 the paired rule with four deletions lost one labelled flag in total versus upper limits alone. There is no new independent camera sample.
+- Next test the cap-accuracy assumption using independently calibrated local response intervals, with width fixed before label evaluation. Measure abstention, labelled gains and unmarked warnings per exposure. Priority and empirical advantage remain open.
 
 ## Real stability, sharpness and independent testing
 
-- [Lean 4 and mathlib](formal/README.md) now prove the real exponential identity, bounds, protection and supremum estimate on the punctured window through budget three. The [nine checked results](formal/checked.json) include a matching lower example. The uniform upper constant is 6 exp(4K).
+- [Lean 4 and mathlib](formal/README.md) now prove the real exponential identity, bounds, protection and supremum estimate on the punctured window through budget three. The [eleven checked results](formal/checked.json) include a matching lower example. The uniform upper constant is 6 exp(4K).
 - [Section VI](submission/final/optical_redundancy.tex) proves the sharp two-thirds exponent at budget four by matching the secant upper estimate. At budget five consistency can fail. The analytic four- and five-budget arguments are written proofs. The [numerical slopes](phase4_final/optical_acs_check.json) were 0.99990 and 0.67000 at budgets three and four.
 - [Hubble ACS/WFC](phase4_final/OPTICAL_ACS.md) adds 160 selected stamps from 16 exposures, scored on 8,760 labelled and 62,362 unmarked peaks. At the transferred width B4 recovered ten labelled peaks over B3 and fell one short of caps alone. Changing the width had a much larger effect. The archive visit identifiers differ from those marked as test cases in the original preprint.
 - Independent review of the matching lower construction and same-camera blur calibration remain priorities. There is no demonstrated overall detector advantage.
@@ -20,7 +56,7 @@ The [16-page manuscript](submission/final/optical_limits.pdf) studies local opti
 
 - The [audit](phase4_final/MANUSCRIPT_AUDIT.md) identifies the corrected 173 repeat-source flags at the frame-wide 80% setting in Table VII, formerly Table IX. The 199 count belongs to the 100% setting.
 - The main argument treats the continuous Gaussian family. Appendix A keeps the finite-kernel model, synthetic textures and smartphone correction comparisons separate.
-- All [240 numerical table entries](phase4_final/optical_manuscript_check.json) match the saved measurements at printed precision. The original measurements were preserved. The mathematical priority and empirical limitations above remain open.
+- All [270 numerical table entries](phase4_final/optical_manuscript_check.json) match the saved measurements at printed precision. The original measurements were preserved. The mathematical priority and empirical limitations above remain open.
 
 ## Stability under measurement uncertainty
 
