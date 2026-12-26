@@ -1,0 +1,191 @@
+\subsection{Calibrating the decision when blur is uncertain}
+\label{sec:adaptive}
+A single peak cannot in general identify optical blur. For
+example, convolution of Gaussian source and blur adds their
+variances. Instead we estimate the precision needed to explain
+the peak. For the 380 upper supports $w$ on the punctured
+square let $h_i>0$ be the unlifted caps and put
+\[
+ r_w=\sum_i w_i\|u_i\|^2,\qquad
+ S(q,h)=\max_w\frac{\log q-\sum_i w_i\log h_i}{r_w}.
+\]
+Set $S=-\infty$ at $q=0$ and omit supports touching infinite
+caps. Here $1\le r_w\le8$. With precision $\rho=1/(2\sigma^2)$
+the upper-only rule flags exactly when $S>\rho$, by taking
+logs in the support minimum. The effective width
+$(2\widehat\rho)^{-1/2}$ therefore calibrates a decision.
+It need not estimate the physical PSF width.
+
+\topic{Optical protection.}
+If a defensible lower width $\sigma_-$ is available, use
+$\rho_*=\max\{\widehat\rho,1/(2\sigma_-^2)\}$. Every optical
+mixture in the model with component widths at least $\sigma_-$
+passes under valid endpoints, even if the data determine
+$\widehat\rho$. Indeed, every lifted support inequality holds
+at the floor and increasing precision preserves it.
+More generally, suppose a response satisfying the inequalities
+at precision $\rho_0$ changes by factors in
+$[\exp(-e_i),\exp(e_i)]$ at each pixel, including $i=0$
+at the center. An additional guard
+\[
+ \rho_*\ \ge\ \rho_0+
+ \max_w (e_0+\textstyle\sum_i w_i e_i)/r_w
+\]
+suffices for every nonnegative sum of such responses. Apply
+the log formula first to each perturbed response, then use
+superadditivity of each geometric mean. In particular a
+uniform log error $e$ costs at most $2e$. A centered Gaussian
+with its center multiplied by $\exp(e)$ and all neighbors
+by $\exp(-e)$ attains this increase on an axial pair.
+This is conditional on the stated uncertainty set. A
+transferred width alone supplies no such certificate.
+
+\topic{Within-exposure warning control.}
+For an exposure with $N$ selected peaks, fix the scores and
+reference masks before sampling. Independently assign each
+peak to calibration or evaluation by a fair coin. Inspect only
+calibration masks. Let $n$ be the number of unmarked calibration
+peaks and $m$ the unknown number of unmarked evaluation peaks.
+For risk $\eta$ set
+\[
+ D=\left\lceil\sqrt{2N\log(4/\eta)}\right\rceil,\;
+ \mathcal M=[n-D,n+D]\cap[1,N-n]\cap\mathbb Z.
+\]
+For $a\in\mathcal M$ let $b_a=\lfloor a/100\rfloor$.
+Choose the largest $1\le j\le n$ for which, for every such $a$,
+\[
+ \Pr\{X_a\le j-1\}\le\eta/2,\quad
+ X_a\sim\operatorname{Hypergeom}(n+a,n,j+b_a),
+\]
+where the arguments are population, successes and draws.
+Take $\widehat\rho$ to be the larger of $1/2$ and the
+$j$th largest unmarked calibration score. With no admissible
+rank or empty $\mathcal M$, issue no flags.
+
+\begin{proposition}[Random audit of a fixed exposure]
+With probability at least $1-\eta$ over the split, at most
+one percent of unmarked evaluation peaks are flagged. Any
+additional conservative precision guard preserves this bound.
+\end{proposition}
+\begin{IEEEproof}
+The difference $n-m$ sums at most $N$ independent fair signs.
+The exponential moment bound $\cosh t\le\exp(t^2/2)$ gives
+$\Pr(|n-m|>D)\le2\exp(-D^2/(2N))\le\eta/2$.
+If $m=0$ there are no warnings to count. Otherwise, conditional
+on $n$, the calibration positions in the descending order of
+all $n+m$ unmarked scores form a uniform subset. Break ties
+in a fixed order. More than $b_m$ strict exceedances in
+evaluation require fewer than $j$ calibration positions
+among the first $j+b_m$. The finite-population rank
+law~\cite{orderstat} gives the displayed tail at $a=m$,
+exact for distinct scores without the floor. On $m\in\mathcal M$
+this costs at most $\eta/2$. Adding the two probabilities
+proves the claim. It suffices to check the largest $a$ in
+each constant-$b_a$ block since inserting an evaluation
+position cannot advance the $j$th calibration position.
+\end{IEEEproof}
+
+This argument allows arbitrary dependence between pixels.
+It requires an audit sample from the exposure. It gives no
+guarantee for a different frame, for the physical false-alarm
+rate under imperfect masks, or for the paired rule at the
+same width. A random split of peaks can share neighborhoods
+and measures performance within the sampled frames.
+
+\topic{Spatial calibration on measured responses.}
+At each odd WFC3 position use only horizontally or vertically
+adjacent even positions. Normalize all profiles to unit center.
+For each support take the maximum of its log score over
+those templates and add $e/r_w$ before maximizing over $w$.
+This allows each normalized neighbor to fall by a factor
+$\exp(-e)$ relative to a convex combination of templates.
+To check this sufficient condition on a held-out profile $v$,
+we minimize $\lambda$ over template mixtures $g$ subject
+to $g_i\le\lambda v_i$ and check $\log\lambda\le e$.
+
+For $e=0,0.005,0.01,0.025,0.05$ the numbers of excluded
+profiles among 448 were respectively 5, 3, 2, 0 and 0.
+The mixture condition covered 94, 130, 163, 272 and 384.
+No covered profile was excluded. At $e=0.025$ the median
+effective width was 0.71447 pixels, with 25 of 28 positions
+above the global upper-only width of 0.67130. This comparison
+illustrates the cost of a shared worst-case setting. Zero
+observed exclusions at that allowance does not certify the
+176 profiles outside the mixture condition or unsampled
+positions. The allowances are a sensitivity analysis.
+
+\topic{New ACS tiles.}
+We selected indices $1,8,\ldots,204$ within each exposure,
+giving 480 tiles disjoint in index from the first 160.
+The exposures and selection criteria are unchanged.
+We used $\eta=0.05/16$ for simultaneous control across the
+16 exposures by a union bound for the adaptive upper rule.
+For comparison we applied the same rank separately to
+the axial and median ratios of the center lower limit to
+neighbor caps. We also evaluated $B_4$ at the adaptive width.
+Of 210,504 peaks, the evaluation half contained 12,850 labelled
+and 92,247 unmarked peaks. The rank was zero in six exposures.
+These contribute no flags and remain in the denominators.
+On the 12 frames with an earlier frame in archive order,
+using its calibrated setting gave 4,627 labelled flags versus
+4,693 at the transferred width and 4,665 using the current
+frame. Earlier-frame transfer has no audit guarantee.
+
+\topic{How much pooling is appropriate?}
+The six zero ranks motivated a secondary analysis. We applied
+the same construction to each of four fields ($\eta=0.05/4$)
+and to the full archive ($\eta=0.05$), keeping the same
+evaluation peaks. The proposition holds for any fixed grouping,
+with control at its own aggregation level. The confidence
+statements are separate for each fixed protocol. They do not
+cover selecting a protocol after inspecting outcomes.
+
+\resulttable{Adaptive precision on new ACS tiles}{tab:adaptive}
+\begin{tabular}{lrrr}
+\toprule
+Setting & Labelled & Unmarked & Fields over 1\%\\
+\midrule
+Fixed 0.66688 &6410&0&0\\
+Fixed 0.8 &8975&639&2\\
+Exposure &6121&599&0\\
+Exposure with $B_4$ &6119&599&0\\
+Archive &9238&833&2\\
+Field &8866&781&0\\
+Field axial ratio &7788&780&0\\
+Field median ratio &4409&762&0\\
+Best common in hindsight &7398&65&0\\
+Best per field in hindsight &9114&921&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a fixed set of evaluation masks, a common precision must
+be at least the maximum over fields of the
+$(1+\lfloor m/100\rfloor)$th largest unmarked score in each
+field to meet all four empirical constraints. This threshold
+is also sufficient because flags use strict inequalities.
+It maximizes labelled detections for that family of common
+thresholds by nesting. The last two rows of
+Table~\ref{tab:adaptive} use evaluation labels only to compute
+these retrospective limits, with separate thresholds in the
+last row. Neither row estimates out-of-sample performance.
+
+Field calibration gave widths 0.8390, 0.7041, 0.7420 and
+1.0000 pixels in archive identifier order. It detected
+1,468 more labelled peaks than the best feasible common width
+while issuing 716 more unmarked warnings. This is a gain
+under four constraints, not at equal total warnings. Relative
+to field-calibrated axial ratios it gained 1,078 labelled
+detections for one additional unmarked warning. One exposure
+within a compliant field reached 14/876 unmarked warnings.
+Archive calibration exceeded one percent in nine exposures.
+
+In 100 additional splits one split exceeded the field limit
+in at least one field. In the other 99, the gain over the
+recomputed common-width limit ranged from 1,315 to 1,651
+(median 1,494). These repeats assess random allocation on
+the same data. They cannot establish transfer to new cameras.
+The practical gain comes from calibrating the upper supports.
+The paired rule at the exposure setting lost two labelled
+peaks through abstention. The two-spot precision advantage
+therefore remains distinct from detection performance.

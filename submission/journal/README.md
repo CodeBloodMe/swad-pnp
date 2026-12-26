@@ -1,8 +1,8 @@
-# Journal review package
+# Historical finite-library edition
 
-**Current paper** — [When does knowing the fault budget help? Sharp optical bounds for a missing pixel](article.pdf)
+Use the [current common paper](../final/optical_limits.pdf) and [matching supplement](../final/optical_supplement.pdf) for review. The files in this directory predate the full-grid analysis and remain inputs to the assembly process.
 
-This is the proposed full article for the SIAM Journal on Imaging Sciences. It is an anonymous working copy. The earlier two-column manuscript in ../final is a preserved baseline. Do not upload that version beside this paper. No portal submission has been made.
+The following checklist applies to the earlier anonymous SIAM working copy. Its prepared letter and checksums do not describe the current release. No portal submission has been made.
 
 | File | Purpose |
 |---|---|
@@ -16,7 +16,7 @@ This is the proposed full article for the SIAM Journal on Imaging Sciences. It i
 
 ## Before any submission
 
-1. Obtain a separate mathematical review of Theorems 1 and 2 and Proposition 3, especially tied maximizers and the scope of the uncertainty model. An instrument specialist should check the exposure transfer, the one-sided measurement assumption and the full-well interpretation. Check independent reproduction outside the development machine. These are research recommendations.
+1. Obtain separate mathematical review of the two-budget theorem, calibration threshold, active faces and noisy minimax rate. An instrument specialist should check the exposure transfer, the one-sided measurement assumption, the photon model and the full-well interpretation. Check independent reproduction outside the development machine. These are research recommendations.
 2. Supply accurate author order, affiliations, corresponding author contact and contributions. Approve funding, competing interests, acknowledgments, archive identifiers, distribution rights and any previous versions. Confirm originality and exclusive submission. No declarations or signatures have been inferred from an acknowledgement.
 3. The draft reports extensive generative assistance. Follow the [journal disclosure policy](https://epubs.siam.org/artificial-intelligence) in force on submission day. Use its prescribed heading, identify tools and roles as required, and add its required author-responsibility statement only after genuine review and approval. All authors must read the cited papers and validate the mathematical and computational claims. Check the [author instructions](https://epubs.siam.org/journal/siims/instructions-for-authors) and [editorial policy](https://epubs.siam.org/journal/siims/editorial-policy) again when submitting.
 4. Update the author block, running header, index and letter privately. Remove the draft note in the approved letter. The public repository should not collect personal correspondence details. Rebuild and check all files and the portal preview. Review the original [HST acknowledgment guidance](https://stdatu.stsci.edu/publishing/mission-acknowledgements) and permissions for any shared measurements. The current ZIP contains derived results and no original imagery.

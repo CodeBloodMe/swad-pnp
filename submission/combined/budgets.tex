@@ -1,0 +1,153 @@
+\subsection{How actual faults and allowed deletions interact}
+Let $\mathcal D=\{-2,\ldots,2\}^2\setminus\{0\}$. Use the
+normalization and the two-atom reference $P$ of
+Proposition~\ref{prop:rate}. For every $u\in\mathcal D$ require
+$H(u)\ge M(u)$ and $|H(u)-P(u)|\le\delta$. Outside at most $k$
+sites require $0\le L(u)\le M(u)$ and $|L(u)-P(u)|\le\delta$.
+The other lower readings may be any nonnegative numbers.
+The rule knows only the protection allowance $\ell$.
+A positive write that also makes a cap very loose can preserve
+protection while violating the precision assumption.
+
+\begin{theorem}[Two budgets on the punctured square]\label{thm:sites}
+For $0\le k\le\ell\le24$, $C_\ell$ protects the true center.
+For fixed $K\ge1$ put $n=k+\ell$. The supremum over the
+preceding class satisfies, as $\delta\downarrow0$,
+\[
+ \sup(C_\ell-1)=
+ \begin{cases}
+ \Theta_K(\delta),& n\le9,\\
+ \Theta_K(\delta^{2/3}),&10\le n\le13,\\
+ \Theta_K(1),&n\ge14.
+ \end{cases}
+\]
+At $k=\ell=4$ the smaller of the two separate ceilings
+$T_{5,4}$ and $B_4$ can still have excess of order
+$\delta^{2/3}$ on the same observations.
+\end{theorem}
+\begin{IEEEproof}
+Erasing the actual faults proves protection. Fix any passing
+trial and mark both the faulty and the erased lower sites.
+There are at most $n$ marks. We count disjoint ways to bound
+the trial using unmarked lower readings.
+
+\topic{Six single sites}
+Reflect and permute axes to write $\Delta v=v_1-v_2=(a,b)$,
+$0\le a\le b$. Use the secant square from
+Proposition~\ref{prop:rate}. For $b>0$ take
+\[
+ h=\frac{(r+p)^\top\Delta v}{(r-p)^\top\Delta v}\ge1.
+\]
+On the atoms $Y=q_0X^h$ for some $q_0>0$. The derivative
+$hY/X$ is monotone and bounded at both endpoints between
+$c_K h$ and $C_K h$. The secant slope $\lambda$ has the
+same bounds and $0\le\beta/\lambda\le\max X$. Thus replacing
+the reference values by endpoints in the square costs
+$O_K(h\delta)$. For $b=0$ a proportional line suffices.
+Use the first two rows below and the applicable last row.
+\[
+\begin{array}{ccccl}
+ p&r&d&h&\\ \hline
+ (1,0)&(1,2)&(1,1)&1+a/b&\\
+ (2,0)&(2,2)&(2,1)&1+2a/b&\\
+ (1,0)&(-1,2)&(0,1)&b/(b-a)&2a\le b\\
+ (-1,1)&(1,1)&(0,1)&b/a&2a>b
+\end{array}
+\]
+These powers are at most three. Simultaneous negation gives
+the other three lower sites. Each site alone, if unmarked,
+bounds the excess by $O_K(\delta)$.
+
+\topic{Seven opposite pairs}
+% PAIR_PROOF
+Three of the seven pairs contain the six single sites.
+The four remaining pairs have representatives
+\[
+ (-1,2),\ (0,2),\ (1,2),\
+ \begin{cases}(-1,1)&2a\le b,\\(1,0)&2a>b.\end{cases}
+\]
+Disabling all six singles and all four other pairs requires
+at least ten marks. Conversely, $M=P=1$, $H=1+\delta$, $L=1$
+admits the constant lift of mass $1+\delta$. This proves
+sharpness of the linear order even among rules protecting
+all compatible mixtures. The same seven pairs give linear
+precision for $B_\ell$ when $k+\ell\le6$.
+
+\topic{One surviving side}
+For $n\le13$ at least one of the fourteen sites survives.
+Put $g=\min_{u\in\mathcal D}|u^\top\Delta v|$. In a minimizing
+direction $u$, $\sqrt{P(u)P(-u)}\le\cosh(g/2)$ by
+$4w_1w_2\le1$. The corresponding cap bound gives excess
+$O_K(g^2+\delta)$, sufficient if $g\le\delta^{1/3}$.
+Otherwise choose the sign of a surviving pair so that $d$
+is unmarked. Interchange $p,r$ to give $r$ the larger absolute
+projection. Ties are excluded by $(r-p)/2\in\mathcal D$ and
+the common projection sign. Now $1\le h\le C_K/g$.
+The fragment with coefficients $(\lambda,1,\beta,0)$ gives
+excess $O_K(\delta/g)$. This also bounds $B_4$ for four faults,
+since the faults can destroy both sides of only two pairs
+and dropping four further pairs leaves at least one usable side.
+An axial pair gives a uniform $O_K(1)$ bound for all budgets.
+
+\topic{Why ten marks change the exponent}
+Let $M=P=\cosh(tu_1+u_2)$, $\delta=t^3$, $H=P+\delta$,
+$L=P-\delta$, for small $t>0$. Suppress both signs of
+$(0,1),(1,1),(2,1)$ and the negative-height side of each
+of the four other pairs above. For $n\ge10$ split these ten
+sites between at most $k$ readings set to zero and at most
+$\ell$ trial erasures. The smallest cap is $\cosh t+\delta$,
+so a constant lift and the horizontal pair give this exact
+upper-only ceiling.
+
+Orient any two projections of the same sign on $(t,1)$
+positively. Their heights are nonnegative and have equal
+parity. If one is zero the other is two by independence.
+The horizontal offset then has positive first coordinate,
+so the integral midpoint is one of the suppressed single
+sites. With both lower readings zero, the two diagonal
+blocks pass up to the smallest cap and all cross terms
+are nonnegative. In all other same-sign cases
+$p_2=r_2=j\in\{1,2\}$. Independence excludes both extreme
+midpoint abscissas, so $L(-d)$ has been suppressed.
+
+% MARGIN_PROOF
+
+\topic{Why fourteen marks prevent consistency}
+Take $M=P=\cosh((u_1+3u_2)/4)$ with exact endpoints.
+Every nonzero offset in $\mathcal D$ has absolute projection
+at least one on $(1,3)$. Orienting same-sign projections
+positively as above gives exactly the possible midpoints
+\[
+ (-1,1),(0,1),(1,1),(2,1),(-1,2),(0,2),(1,2).
+\]
+Indeed equal heights exclude extreme abscissas and unequal
+heights require a positive horizontal offset. Suppress
+both signs of all seven midpoints, splitting the fourteen
+changes between faults and erasures. Those groups pass up to
+$\cosh(1/4)$. With opposite signs the preceding square has
+$|F|\ge\sinh(1/8)$ on the nonnegative unit sphere. Thus
+$z=1+1/64$ passes every test even at zero endpoint error.
+
+\topic{Four faults on common data}
+Return to the $t^3$ family, now zeroing only
+$\pm(0,1),(-1,-2),(0,-2)$. The fragment rule can erase
+$\pm(1,1),\pm(2,1)$. This suppresses every unequal-height
+case above. For equal heights on a three-index face,
+one coefficient vanishes. With $J=E^2+F^2$, the preceding
+subtraction and its sum counterpart give
+$|a-c'|+|b-d'|=O(t+\sqrt J)$. Hence one of $a+c'$,
+$b+d'$ is $O(t+\sqrt J)$ and so is $D_0$. The same margin
+argument applies. The paired rule can instead drop the
+groups represented by $(1,1),(2,1),(-1,1),(1,2)$.
+Only doubly suppressed or height-two groups with a suppressed
+negative side remain among same-sign cases. Both rules admit
+$1+c_0t^2$ for a fixed $c_0>0$. The upper estimate for
+$B_4$ gives the matching order, whereas $C_4-1=O_K(t^3)$.
+\end{IEEEproof}
+
+The two thresholds describe the specified tests. At five
+actual faults and five allowed deletions the best rate among
+all protective procedures remains open. Even at four faults
+the distinction can matter only when a lower reading constrains
+an otherwise plausible center. We test how often this occurs
+on measured patches below.

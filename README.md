@@ -1,14 +1,28 @@
-# When does knowing the fault budget help? Sharp optical bounds for a missing pixel
+# How Bright Can a Missing Pixel Be? Optical Bounds with Unreliable Neighbors
 
-[Journal manuscript](submission/journal/article.pdf) · [Supplement](submission/journal/supplement.pdf) · [TeX source](submission/journal/article.tex) · [Reproduction ZIP](submission/journal/reproduction.zip) · [Review checklist](submission/journal/README.md)
+Krish
 
-The current article asks when the number of unreliable neighboring measurements changes the tightest protective brightness bound. It gives a sharp two-budget criterion, computes the transition under response uncertainty and tests measured Hubble exposures on twelve held-out fields. The angle is a limit on brightness inference. Absolute calibration of saturated charge and general detector performance remain open.
+[Download the complete paper package](submission/final/optical_limits_package.zip) with both PDFs, editable sources, the evidence archive and checksums.
+
+[Two-column manuscript](submission/final/optical_limits.pdf) · [Supplement](submission/final/optical_supplement.pdf) · [Standalone source](submission/final/optical_limits.tex) · [Evidence](submission/final/optical_evidence.zip) · [Verification](submission/combined/README.md)
+
+Run `python scripts/optical_pixel.py --example` from the project root for a worked example using a missing stellar core. The utility reports a conditional upper limit and the neighboring measurements it used. It requires NumPy and the supplied ACS/WFC F606W calibration.
+
+The [full-grid check](phase4_final/fields/grid_summary.csv) compares a fixed bank and unrestricted optimization under the same guard on 336,310 measured response profiles. The [extension preserving the original bank](phase4_final/fields/extension_grid.csv) is a middle option. On six planned WFC3 bands the unrestricted program missed 29 profiles, the extension and fixed bank one each, and the geometric control none. Four additional bands were exploratory. The results do not establish universal physical coverage.
+
+Under identical caps, the extension reduced the geometric bound by 4.89% and 5.35% at the median in two Hubble observing programs. The common deletion rule improved on both separate rules at two of 1,434 comparable Las Cumbres peaks. See [the field results](phase4_final/paper_check.json) and [the proof examples and camera counts](phase4_final/combined_check.json).
+
+The [SIAM edition](submission/journal/article.pdf), [its supplement](submission/journal/supplement.pdf) and [earlier reproduction package](submission/journal/reproduction.zip) cover the finite-library study. The new comparisons and restored proofs are in the combined manuscript.
+
+Keep `submission/final/optical_limits.pdf` in IEEE two-column format. Build it from `submission/final/optical_limits.tex` with Tectonic. After editing the SIAM sources, run `python scripts/optical_twocolumn.py` from the repository root to generate a fresh standalone source in `data/columns`. Compile and inspect the two-column output before replacing the matching TeX and PDF in `submission/final`.
+
+The article asks when the number of unreliable neighboring measurements changes the tightest protective brightness bound. It gives a two-budget criterion, computes the transition under response uncertainty and tests measured Hubble exposures from two programs. Absolute calibration of saturated charge and general detector performance remain open.
 
 [Research status](RESEARCH_PROGRESS.md) · [Prior art and proof checks](phase4_final/PRIOR_ART_OPTICAL.md) · [Frozen study](phase4_final/fields/PROTOCOL.md) · [Reproduction](submission/journal/REPRODUCTION.md) · [Task record](phase4_final/SUBMISSION_TRACKER.csv)
 
 ## Preserved two-column working version and earlier studies
 
-[Earlier working manuscript](submission/final/optical_limits.pdf) · [Earlier source](submission/final/optical_limits.tex) · [Earlier audit](phase4_final/MANUSCRIPT_AUDIT.md)
+[Earlier working manuscript](submission/final/archive/optical_limits.pdf) · [Earlier source](submission/final/archive/optical_limits.tex) · [Earlier audit](phase4_final/MANUSCRIPT_AUDIT.md)
 
 The [main study](phase4_final/OPTICAL_SITE_STUDY.md) determines when knowing a fault budget improves a conservative brightness bound. It gives exact certificates for the measured Hubble response grids, checks individual decisions on science images and tests how reliable lower limits change the error rate. [Rational certificates](phase4_final/optical_response_rational.json) and the [table audit](phase4_final/optical_manuscript_check.json) accompany the paper.
 

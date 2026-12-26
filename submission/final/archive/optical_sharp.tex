@@ -1,0 +1,71 @@
+\section{A sharp one-sided test with unreliable neighbors}
+\label{sec:capmain}
+Consider a nonnegative
+mixture of untruncated Gaussian spots in the plane with arbitrary
+centers and covariance matrices $\Sigma\succeq s^2 I$, $s>0$.
+Assume finite intensities at the stencil. This family also includes
+integration over identical translated nonnegative pixel apertures
+by mixing shifts. Our competing class allows arbitrary spot mixtures.
+A known nonzero aperture restricts that class, so an extremizer
+need not be realizable through that particular aperture.
+Here $s$ is a lower bound on the narrowest standard deviation, not the
+mean width. Retain only positive finite neighbor caps $U_i$ at offsets
+$p_i$ from the origin. Saturated neighbors supply no cap. Positive
+additive defects preserve caps after allowing for bounded readout error.
+Up to $k$ other caps may be arbitrarily wrong.
+
+\begin{proposition}[Exact maximum under cap failures]
+Set $b_i=\log U_i+\|p_i\|^2/(2s^2)$. For retained indices $J$, let
+\[
+ H(J)=\min_{\lambda\in\Lambda_J}\sum_{i\in J}\lambda_i b_i ,
+\]
+where $\Lambda_J$ consists of nonnegative weights on $J$ with
+$\sum_i\lambda_i=1$ and $\sum_i\lambda_i p_i=0$,
+with empty minimum $+\infty$. The largest possible log intensity at
+the center, in the supremum sense, is
+$H_k=\max_{|D|\le k} H(J\setminus D)$.
+It is finite exactly when every deletion of up to $k$ offsets leaves
+the origin in the convex hull. Every finite optimum is achieved by a
+single isotropic spot. A center lower edge $q>0$ rules out optical
+origin exactly when $\log q>H_k$ under these one-sided observations.
+\end{proposition}
+\begin{IEEEproof}
+For nonzero intensity $f$, $g(p)=\log f(p)+\|p\|^2/(2s^2)$ is convex.
+Indeed the adjusted logarithm of each component has Hessian
+$s^{-2}I-\Sigma^{-1}\succeq0$, and H\"older's inequality preserves
+log convexity of their positive sum or integral. This is the familiar
+Gaussian log-semiconvexity mechanism~\cite{loghessian}.
+Jensen gives $g(0)\le H(J)$. Conversely the LP maximizing $t$ under
+$t+v^\top p_i\le b_i$ has this barycentric dual. The primal is feasible,
+so a missing convex combination gives unboundedness. Every feasible
+affine minorant yields the physical spot
+$f(p)=\exp(t+v^\top p-\|p\|^2/(2s^2))$, centered at $s^2v$ with
+unrestricted amplitude. LP duality and taking the union over deletions
+give the result. Scaling down attains every smaller positive value.
+\end{IEEEproof}
+
+\topic{Exact search and interpretation.}
+An optimal basic combination has at most three positive weights in two
+dimensions. Any deletion improving the bound must hit this particular
+support, since otherwise its certificate survives. Thus recursively
+branching only on that support suffices, with at most $3^k$ leaves.
+For $k=1$ the $5\times5$ implementation enumerates 380 basic supports
+and re-evaluates at most three deletions. Of these, 20 are two-point supports. Twelve are symmetric pairs
+$\{p,-p\}$. Eight pair an inner offset with the opposite offset
+at twice the distance. The other 360 are triangles.
+For the cross alone the
+zero-deletion bound is $\exp(1/(2s^2))$ times the smaller geometric
+mean across the two opposite pairs. A triangle can strictly improve on
+every pair. Give offsets $(1,0),(0,1),(-1,-1)$ adjusted caps $b_i=0$
+and all others $b_i=2$. Equal weights yield zero while every opposite
+pair gives at least one. Under a positive additive fault, the exact
+minimum required excess for a center with lower edge $q$ is
+$(q-\exp H_k)_+$, by the scaling argument. None of these sharpness
+claims applies after reinstating neighbor lower limits, bounding source
+locations or replacing the continuous PSF by a truncated stencil.
+
+Optimization with a limited number of violated constraints is an
+established problem~\cite{violations}. The specific claim here is
+physical attainability of the upper envelope for this optical class,
+including its realization by one spot. Neither the general optimization
+principle nor log-semiconvexity is claimed as new.

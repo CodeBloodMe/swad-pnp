@@ -1,0 +1,64 @@
+\section{Measured stellar profiles and persistent hot pixels}
+The camera comparisons below use the continuous upper-only
+ceiling unless stated otherwise. We count flagged readings;
+multiple exposures of one site do not give independent defects.
+We use two 90-second KELT-16 exposures from the Feder Observatory
+Andor Aspen CG16M archive~\cite{andor}. All ten matching dark frames
+and ten bias frames are separate from the science exposures. We subtract
+the median bias and omit a 16-pixel border of the $4096^2$ active region.
+Following the dark-current criterion of the CCD guide~\cite{guide},
+we require both alternating five-frame dark medians to exceed 240 ADU
+above bias ($4$ electrons per second at gain 1.5 electrons per ADU).
+This identifies 4,054 persistent hot sites without using science
+intensities. No defects are injected. Only two sites reach code 65535
+in each exposure, the same two hot sites. There are no remaining white
+sites for testing protection of genuine saturation.
+
+\topic{Calibration.}
+We fit elliptical Gaussian profiles plus constant background on
+$13\times13$ patches of isolated local maxima away from elevated dark
+current. We require at least five samples above half height and
+normalized RMS residual below 0.04. Using 49 and 24 fits, respectively,
+the fifth percentiles of minor-axis widths are 2.065 and 2.977 pixels.
+The other 50 and 24 accepted profiles are controls. The effective widths
+include atmospheric and detector effects. The lower percentile is an
+empirical setting, with no guaranteed coverage. We use
+$e_i=0.5+5\sqrt{15^2+\max(y_i,0)/1.5}$ ADU for bias-subtracted signal
+$y_i$. This sensitivity budget includes a nominal read term and shot
+term. For the finite linear program (LP) in Appendix~\ref{app:finite}
+we use the largest patch allowance and the same fixed width. The continuous envelope uses individual allowances.
+The comparison therefore changes both optics and error treatment.
+
+\resulttable{Dark-confirmed sites flagged in two Andor exposures}{tab:ccd}
+\begin{tabular}{lrr}
+\toprule
+Flagged hot sites & C084 & C125\\
+\midrule
+Envelope / 4054 & 4049 & 3979\\
+12 symmetric pairs / 4054 & 4049 & 3968\\
+One upper deletion / 4054 & 4047 & 3904\\
+Width reduced by 25\% / 4054 & 4040 & 3814\\
+Width 0.4333 / 4054 & 217 & 76\\
+\midrule
+Finite LP / 128 & 123 & 33\\
+Envelope on same sample / 128 & 127 & 122\\
+\bottomrule
+\end{tabular}
+\end{table}
+In Table~\ref{tab:ccd}, the repeated exposures share detector sites. Neither approach flagged
+any of the 74 held-out fitted peaks or the 128 sampled background
+controls per exposure. The saturated sites were tested separately from the 128-site
+sample. Both tests flagged both saturated sites each time.
+Among all 174 eligible local maxima before profile selection, including
+calibration candidates, the envelope flagged six of unknown origin.
+These cannot be counted as confirmed false alarms. A median-neighbor
+cap comparison flagged 48 of 74 fitted controls. The 12 symmetric pairs lost 11 detections in C125. Adding
+the eight unequal-distance pairs recovered two, leaving nine
+additional detections attributable to triangles.
+
+An exploratory fit without the half-height support screen yielded
+a C125 width near 0.4333. The resulting collapse of detections shows
+why calibration matters. A numerical residual check also failed for
+the exploratory truncated LP at that width, so only envelope counts
+are given there. Calibration screening and sample sizes were revised
+during exploration. These are descriptive results from one detector.

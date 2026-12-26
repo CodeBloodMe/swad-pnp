@@ -1,0 +1,54 @@
+\topic{Selecting a smaller bank with one multiplier}
+The most demanding direction needs a factor of 2.257, while
+the median factor is 1.087. Applying the maximum to the entire
+bank gives a weak baseline. A stronger control may drop costly
+directions. For every distinct cutoff $d$ we kept precisely
+those directions with $d_w\le d$, multiplied their even-node
+filters by $d$ and used seven scales with $J$ recomputed for
+the retained count. For a fixed inflation this is the largest
+eligible subset. We chose the cutoff minimizing mean log bound
+on the 552 calibration stars, assigning infinite cost to an
+abstention. The selected factor 1.16148 retained 345 filters.
+We do not claim optimality over arbitrary subsets.
+
+\resulttable{Cost of optical protection. Entries are median paired changes in percent, with twelve fields per program. Negative values mean a tighter numerator.}{tab:costnew}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Numerator relative to comparator & GO-14074 & GO-10775\\
+\midrule
+\multicolumn{3}{l}{Identical deterministic caps}\\
+Restricted bank vs.\ $U_S$ & $+1.14$ & $+1.19$\\
+$U_S$ vs.\ original $\U$ & $+4.60$ & $+3.15$\\
+\midrule
+\multicolumn{3}{l}{Same nominal noise budget}\\
+$V_S$ vs.\ $V_E$ & $+6.10$ & $+4.96$\\
+$V_S$ vs.\ full uniform bank & $-52.99$ & $-53.49$\\
+$V_S$ vs.\ selected subset & $-8.82$ & $-9.71$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:costnew} uses the 540 and 1,706 unsaturated
+targets. Each entry is $100(\exp(\operatorname{median}
+\log(U_1/U_2))-1)$ for the indicated bounds. The selected
+subset returned finite results for all these targets.
+The individually scaled bank improved on that control in
+every field by median amounts ranging from 7.34 to 9.35
+percent in GO-14074 and 8.96 to 12.66 percent in GO-10775.
+These reductions compare methods protecting the same $S$.
+
+Against the original pointwise program the spatially guarded
+noise bound was looser in all 24 fields. Field medians rose by
+4.28 to 7.10 percent and 0.81 to 4.68 percent, respectively.
+Against the geometric rule it was tighter in eight of twelve
+fields in GO-14074 and all twelve in GO-10775. Thus a gain
+against the common-factor control does not imply a gain over
+the original program.
+
+For $U_S$ we checked primal and dual witnesses on all 2,296
+targets, including the 50 full-well cases. The maximum relative
+gap was below $1.2\times10^{-10}$ in floating point. All 50
+had finite deterministic answers. None of the unsaturated
+readings exceeded $U_S$. The matched comparisons were designed
+after inspecting earlier results. The fields share an instrument
+and the target counts do not represent independent cameras.

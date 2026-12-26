@@ -1,5 +1,21 @@
 # Prior-art and proof review for the optical bounds article
 
+## Noise extension and closest overlap
+
+The follow-up search targeted minimax one-sided confidence intervals with quantile loss, between-class moduli, Poisson inverse problems under physical constraints, strict bounds, affine estimation with exponential moments, and adversarial contamination. The following original papers delimit the contribution.
+
+| Prior result | Consequence for our claim |
+|---|---|
+| [Armstrong and Kolesár, Optimal inference in a class of regression models](https://www.princeton.edu/~mkolesar/papers/optimal.pdf), section on one-sided intervals | Already compares a coverage class and a smaller evaluation class using a quantile of excess length in Gaussian regression. The statistical criterion itself is established. Our nonconvex unions, multiplicative loss and Poisson means require a separate argument. |
+| [Kuusela and Stark](https://arxiv.org/abs/1512.00905) and [Stanley, Patil and Kuusela](https://arxiv.org/abs/2111.01091) | Confidence-set inversion and optimized affine endpoints are established. Our square-root intervals are a conservative proof device. We make no claim of shortest finite-flux intervals. |
+| [Juditsky and Nemirovski](https://arxiv.org/abs/0908.3108), especially the Poisson observation example | Exponential-moment design of affine estimators has a strong precedent. Mapping an existing nonnegative filter into the Poisson/read-noise bound is an application. |
+| [Jiang, Raskutti and Willett](https://pages.cs.wisc.edu/~raskutti/publication/PhotonCSMinimax.pdf) | Intensity-dependent minimax analysis is established for sparse reconstruction. The loss and target here are one-sided and the leading ambiguity can remain nonzero. |
+| [Chen, Gao and Ren](https://arxiv.org/abs/1511.04144) | A modulus of contamination and testing lower bounds are classical. Their distributional contamination model differs from a finite set of inflated mean coordinates. |
+
+The strongest additional candidate is the equality of the leading noisy factor to the deterministic two-budget ratio plus matching order of the excess, uniformly over unbounded positive inflation on a fixed stencil. The proof uses an extremal common mean, a small multiplicative perturbation for the lower bound and a finite family of dual multipliers for the upper bound. Positivity, fixed dimension and a fixed finite library are essential to the uniform argument. A direction that approaches zero as brightness grows need not have the same rate. Arbitrary post-read adversarial replacement is outside this experiment.
+
+The spatial guard and its scaling formula are robust optimization adaptations. The finite-bank exponential bound is separate from the rate-attaining procedure. No priority claim is made for the individual transformations, the inverse-square-root rate alone, or choosing fewer directions. A direct prior result for this exact nonconvex class and leading constant would reduce the contribution. The search is targeted and does not certify originality. Independent mathematical review remains necessary.
+
 ## Decision
 
 Proceed to independent review as a limits paper. The most defensible candidate is a joint result giving the exact multiplicative ambiguity for two different budgets, the critical allowance for a particular library including ties, and the way rectangular calibration uncertainty moves that threshold. Each ingredient has close precedents. The short proofs are a reason to expect scrutiny of how much is new. There is no basis for claiming the first use of directed counts, calibration guards, linear programming, or partial identification.

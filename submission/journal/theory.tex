@@ -35,7 +35,8 @@ class with budget $k$. Define
 \]
 Protection is universal for $\ell=d$ and uses the known budget when
 $\ell=k$. Outside the protected class one may signal infeasibility.
-Nothing guarantees validity of a decision if the premise fails.
+Outside this model class, decisions are treated as infeasible rather
+than guaranteed.
 
 \begin{theorem}[Two budgets]\label{thm:two}
 Write $a_{(j)}$ for the $j$th smallest of $a_i=x_i/y_i$ with
@@ -309,5 +310,6 @@ A test on odd-indexed nodes illustrates the cost of trusting a finite
 grid. Using the expanded even-node library only, the pointwise bound
 fell below the unit center on 200 of 288,990 held-out profiles. Scaling
 by $\exp(0.025)$ still left 50 violations. Both geometric
-bounds defined below had none on that split. Exact optimality on the
-training grid does not establish transfer to other responses.
+bounds defined below had none on that split. Optimality is therefore
+specific to the certified response grid; Section~\ref{sec:guard}
+addresses transfer across unseen nodes and bands.

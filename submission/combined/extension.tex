@@ -1,0 +1,163 @@
+\subsection{The smallest extension that preserves an existing bound}
+\label{sec:completion}
+Suppose an instrument team has already accepted every patch
+consistent with a calibrated bank. It now supplies additional
+unit-center profiles $S$. Reoptimizing over $S$ can reverse
+a previous acceptance. Rescaling each filter separately preserves
+it, but may give up more precision than necessary. What is the
+smallest bound that preserves the old decisions, accepts the new
+profiles and respects optical superposition?
+
+Let $A$ have rows $a^\top=w^\top/b_E(w)$, and write
+$B_E(h)=\min_a a^\top h$ for the deterministic bank.
+In this subsection $S$ also denotes the matrix whose columns
+are the additional profiles. Take finite $h\ge0$. For a fixed
+mask first project the profiles onto available sites and keep
+only filters supported there. Assume at least one filter remains.
+
+\begin{proposition}[Preserving a bank under superposition]
+\label{prop:completion}
+Among monotone, positively homogeneous, superadditive bounds
+$C$ satisfying $C\ge B_E$ and $C(v)\ge1$ for every column
+$v$ of $S$, the pointwise smallest is
+\begin{equation}\label{eq:extend}
+\begin{aligned}
+ C_*(h)&=\max_{p\ge0,\ Sp\le h}
+ \{\one^\top p+B_E(h-Sp)\}\\
+ &=\min_{w,\lambda}\{w^\top h:S^\top w\ge\one,\\
+ &\qquad w\ge A^\top\lambda,\ 
+ \lambda\in\Delta\},
+\end{aligned}
+\end{equation}
+where $\Delta$ is the simplex on the retained rows.
+For the spatial guard let $B_S$ be the same bank with each
+row scaled by $d_w$. Then
+\[
+ \max\{U_S(h),B_E(h)\}\le C_*(h)\le B_S(h).
+\]
+\end{proposition}
+\begin{IEEEproof}
+An admissible $C$ must dominate the sum of the masses in
+any new mixture and the old ceiling on the remaining budget
+$h-Sp$. This gives the first lower bound in \eqref{eq:extend}.
+Replace $B_E(h-Sp)$ in the maximum by a free variable $t$
+subject to $t\one\le A(h-Sp)$. Dual multipliers $\lambda$
+of these inequalities sum to one. The multipliers $u$ for
+$Sp\le h$ are nonnegative. Setting $w=u+A^\top\lambda$
+gives the displayed dual. Feasibility and boundedness follow
+from positivity of the profiles and the finite cap vector.
+The dual minimum of nonnegative linear forms is monotone,
+homogeneous and superadditive. The choices $p=0$ and a
+single unit mass give the two required protections.
+Removing the constraint involving $A$ yields $U_S$. Each
+individually rescaled row is feasible because $d_w\ge1$.
+\end{IEEEproof}
+
+For instance take $A=I_2$, $S=\{(1,1),(1/2,2)\}$ and
+$h=(1,3/2)$. Separate rescaling gives $3/2$. The convex
+combination $(2/3,1/3)$ gives $7/6$, attained by mass $1/3$
+on the second profile and residual $(5/6,5/6)$. This is an
+application of classical convex analysis and LP duality
+\cite{boyd}. Its role here is to distinguish preservation
+of an entire optical decision rule from protection of its
+original calibration profiles alone. The result applies to
+deterministic caps. Optimizing a noisy filter after seeing the
+counts would require a separate simultaneous guarantee.
+
+\subsection{Full-grid tests and transfer to a second camera}
+\label{sec:fullgrid}
+We extended the comparison beyond the 200 selected failures.
+To check a block of unit-center responses, first solve $U_S$
+at the coordinatewise minimum of the block. A feasible mixture
+of mass at least one certifies all its members by monotonicity.
+Otherwise bisect along the largest logarithmic range until a
+block passes or a singleton remains. We start with one block
+per source offset. A feasible dual filter returning less than
+$1-10^{-8}$ certifies a miss. We retained feasible mixtures
+and filters for replay. All cases resolved. The ACS F606W
+comparison needed 451 terminal blocks for 288,990 profiles.
+By Proposition~\ref{prop:completion}, only $U_S$ misses need
+a second solve to classify $C_*$. We designed this extension
+after the first spatial-transfer experiments.
+
+We also evaluated STScI standard WFC3/UVIS libraries
+\cite{uvis}, excluding the previously explored F606W product.
+We kept the 424 directions learned on ACS and recalibrated
+their normalizations from each band's even positions.
+For each of the 56 fiducial arrays of size $101\times101$
+sampled at four times the detector resolution, we used the
+same 169 offsets as for ACS. The 28 odd positions supplied
+4,732 positive profiles per band. We retained the nominal
+center even where the largest subpixel sample was displaced
+in F336W. The spatial minimum now
+uses a single plane. Of eight planned bands, six standard
+files were available. F475W and F625W were unavailable.
+We then added the four remaining listed products separately.
+The geometric control uses the barycentric weights in
+Section~\ref{sec:camera} recalibrated on $S$. It was added
+after the planned comparisons. All directions, control
+definitions and numerical checks are supplied with the data.
+
+\resulttable{Underestimates of a unit center. The horizontal groups separate the development camera, six planned UVIS bands and four exploratory bands. The final column is the median ratio of the restricted bank to the matched geometric ceiling.}{tab:gridall}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Band & $B_E$ & $U_S$ & $C_*$ & $B_S$ & Ratio\\
+\midrule
+% GRID_ROWS
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unrestricted program missed nine ACS profiles at two
+positions, all within the original 200. Its smallest value
+was 0.899965. The intermediate
+rule missed one, with value 0.999610. On the six planned
+WFC3 grids the unrestricted, intermediate and restricted
+rules missed 29, one and one profiles, respectively
+(Table~\ref{tab:gridall}). On F555W the restricted bank
+gave a minimum of 0.978212. A separate F467M miss reached
+0.987626. Both the uniform correction and the geometric
+control passed every profile in this table. These results
+do not support universal transfer of the restricted bank.
+The related offsets and positions in an empirical library
+are neither independent stars nor independent measurements
+of saturated charge.
+
+\topic{Price on the same exposures}
+We applied \eqref{eq:extend} to the original five-noise-unit
+caps on all 2,246 unsaturated targets. Three had incomplete
+neighborhoods. We kept the same masks for all comparisons.
+The largest relative primal--dual gap was below $2.1\times
+10^{-7}$. Relative to $B_S$, $C_*$ reduced the median paired
+bound by 1.09 percent in GO-14074 and 1.14 percent in
+GO-10775. It reduced the bound by more than $10^{-5}$ in
+relative units on 540 of 540 and 1,629 of 1,706 targets.
+It agreed with $U_S$ to that tolerance on 422 and 1,183
+targets, respectively. None of the three rules fell below
+any withheld unsaturated reading. The comparisons measure
+the effect of preserving the old bank on a common set of
+inputs. They do not estimate a physical false-alarm rate.
+
+We also recalibrated the twelve geometric supports using
+the same $S$ and the same inputs. The median paired reductions
+relative to this control were 3.59 and 4.07 percent for
+$B_S$, and 4.89 and 5.35 percent for $C_*$. In each program
+one $C_*$ ceiling exceeded the geometric ceiling by more
+than $10^{-5}$ in relative units. The geometric control
+avoided the grid misses at the cost of wider typical bounds.
+This comparison differs from Table~\ref{tab:pairednew},
+where both the calibration and the noise construction change.
+
+\topic{Using the bound}
+The released routine evaluates the restricted spatial bank
+on eight upper limits in detector order. It reports the
+winning filter or abstains if none is supported. For the
+rounded NGC~6569 limits in Section~\ref{sec:camera}, 26
+filters remain and $B_S$ is 156,406 electrons. This differs
+from the original pointwise result because both the optical
+set and the allowed directions have changed. The example
+does not establish the unknown incident charge. When the
+calibration grid itself must be covered, first check each
+filter on that grid and rescale it if necessary. Any claim
+for further unmeasured profiles needs an additional optical
+assumption.

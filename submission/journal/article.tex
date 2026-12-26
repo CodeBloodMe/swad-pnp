@@ -14,26 +14,24 @@ Sharp optical bounds for a missing pixel}
 \begin{document}
 \maketitle
 \begin{abstract}
-How bright can a missing detector pixel be if an unknown subset of its
-neighbors supplies valid but arbitrarily loose upper limits?
-We study nonnegative mixtures of a finite optical response library.
-We distinguish the number of loose limits at which we assess precision
-from the number against which the estimator must protect.
-Two order statistics determine the optimal worst-case brightness ratio.
-Once the two budgets sum to at least the number of neighbors minus one,
-additional knowledge of the protection budget cannot help.
-We derive the exact library-specific transition as a function of measurement
-slack and independent multiplicative response uncertainty.
-We certify the transitions on two sampled Hubble response grids using
-rational arithmetic. With eight neighbors and one loose limit, the
-critical slack is 4.7 percent for expanded offsets and 31.9 percent for
-central offsets. On 540 unsaturated targets in twelve held-out fields,
-the pointwise bound was 5.9 percent tighter than a geometric comparison
-with identical library protection. Short-exposure reference intervals
-were available for 532 of these targets and 33 full-well targets.
-The latter check requires extrapolation of the reference model.
-The optical guarantees are conditional on valid measurements and the
-specified response class.
+How bright can a missing detector pixel be when some neighbors
+provide valid but arbitrarily loose upper limits? For nonnegative
+mixtures of a finite optical library, we separate the number of loose
+limits used to assess precision from the number against which a rule
+must protect. Two order statistics determine the optimal worst-case
+brightness ratio. We derive a sharp threshold beyond which knowing the
+fault budget cannot improve this ratio and certify the threshold on two
+measured Hubble response grids. Under independent Poisson counts and
+Gaussian read noise the minimax confidence bound has the same leading
+ratio, with excess of order inverse square root of brightness.
+A pointwise linear program underestimated 200 of 288,990 held-out
+F606W responses. A spatially guarded filter bank covered all these
+responses. On 1,706 unsaturated targets from twelve additional Hubble
+fields, its noise bound was 3.23 percent tighter than a geometric
+baseline but 3.89 percent looser than the original program at the
+median. A separate noise rule calibrated on the full library improved
+on the program by 0.96 percent. These reductions describe bound size; direct validation of saturated
+charge requires independent short-exposure ground truth.
 \end{abstract}
 \begin{keywords}
 optimal recovery, saturation, point spread functions, inverse problems, robust estimation
@@ -78,9 +76,10 @@ also uses the support of competing explanations \cite{fawzi}.
 Here the intensities are positive, the relative brightness is unknown,
 and both shapes range over a convex hull. Optimizing this continuous
 ratio leads to a sharp threshold for the value of the budget and a
-computable tolerance for response error. We make no priority claim
-for the counting argument, linear programming duality or feasible-set
-inference.
+computable tolerance for response error. The counting argument, linear
+programming duality, and feasible-set formulation are classical tools;
+our contribution is the continuous-ratio optimization over a convex
+hull and the resulting certified transition.
 
 Optical rejection filters \cite{rhoads}, Laplacian edge tests
 \cite{lap} and learned detectors \cite{deep,kwon} aim to identify
@@ -98,13 +97,16 @@ optical mixture can coexist with a temporal artifact label.
 Section~\ref{sec:model} gives a sharp ambiguity formula and separates
 universal from known-budget protection. Section~\ref{sec:error}
 derives an exact uncertainty threshold. Section~\ref{sec:algorithm}
-constructs computable certificates. We then study measured response
-grids and independent short and long exposures. The supplement reports
+constructs computable certificates. Section~\ref{sec:photon} establishes
+the high-flux limit. We then study paired exposures and test the
+transfer of optical certificates to unseen nodes. The supplement reports
 controlled faults, model sensitivity and a secondary comparison with
 temporal masks.
 
 \input{theory.tex}
+\input{noise.tex}
 \input{camera.tex}
+\input{transfer.tex}
 \input{discussion.tex}
 \input{references.tex}
 \end{document}

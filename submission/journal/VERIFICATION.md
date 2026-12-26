@@ -1,5 +1,23 @@
 # Journal verification record
 
+## Spatial transfer and photon-noise revision
+
+This revision adds a high-flux minimax theorem, an exponential-moment calculation and a second observing program. The historical page and file counts below refer to the preceding release. See SHA256SUMS.txt for the current deliverables.
+
+| Check | Reproduction evidence under phase4_final/fields |
+|---|---|
+| Original 200 failures | box_misses.csv and direction_old.csv preserve the profile indices. Restricted directions alone missed 41. The spatial minimum bank without symmetries missed five |
+| Calibration directions | direction_train.json records supporting combinations and filters from 552 calibration targets using even nodes only. The earlier all-node calibration filters were excluded from the final method |
+| Cross-filter selection | robust_transfer.csv includes the three main ablations and a diagnostic extrapolation when positive. focus_guard.csv shows the post hoc independent-focus variant. The latter protected all 669,240 sampled profiles. Neither test establishes a population guarantee |
+| Additional exposures | EXTRA_PROTOCOL.md, extra_screen.csv, extra_frames.csv, extra_hashes.csv, extra_selection.csv and extra_stars.csv. These were new fields on the same Hubble instrument. Exposure information was recorded locally before outcome computation. This was not an external registration |
+| Additional LP replay | extra_bounds.csv, extra_proofs.json and extra_recheck.csv. The largest relative gap was below 1.11e-10 for 1,721 queries |
+| Noise comparisons | test_noise.csv, extra_noise.csv and the corresponding paired tables. Reported ratios are paired medians on common finite cases. Additional field resampling uses 20,000 replicates, seed 14074. Conditional full-well reference accuracy remains unknown |
+| Rate illustration | rate.csv reports five brightnesses for each of two budgets on the same simulated data. The observed scaled excess stabilizes for this rule. The minimax lower bound follows from the proof |
+
+The spatial guard costs 3.89% relative to the original pointwise method on the new unsaturated cases. A separate pooled directional comparison improved bound size by 0.96%. Neither comparison demonstrates a reduction in true reconstruction error. The alternative full-focus guard is exploratory. Recheck the prior-art discussion and the independence assumptions before release.
+
+## Record of the preceding release
+
 ## Scope and provenance
 
 * Baseline branch commit d0ae022229983f7a5d3876fe32603644ee94977b retained the original manuscript and evidence. The earlier PDF has SHA-256 a8abf9574ad818b534e62fbcae8425b7d4ffad1dc094d660d2b44bce291a559d. The journal article is a separate revision of that research.
