@@ -1,0 +1,54 @@
+\section{Checking the price of optical protection}
+Table~\ref{tab:abs} gives absolute ceilings on the unit-center
+profiles from Section VII of the article. The spatial guard
+and the geometric rule use the same lower envelopes. The
+uniform control inflates the entire even-node bank by its
+largest required factor. The middle group was specified before
+scoring the WFC3 comparison. The bottom group was added after
+inspecting the first six results. The geometric comparison
+and the extension preserving the old bank were retrospective.
+These analyses cannot substitute for testing on an independent
+measurement of pre-clipping charge.
+
+\begin{table}[!t]\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Held-out calibration profiles. The LP column counts
+positions with at least one underestimate. The next three
+columns give median ceilings for a unit center.}
+\label{tab:abs}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Band & LP sites & Uniform & Restricted & Geometric\\
+\midrule
+% MEDIAN_ROWS
+\bottomrule
+\end{tabular}
+\end{table}
+
+The article reports the median of paired ratios. The ratio of
+the two medians here can differ from it. For example the two
+statistics fall on opposite sides of one in F775W. Neither
+statistic implies that every patch favors the same rule.
+
+\subsection{Numerical certificates}
+For a proposed extension filter we store its nonnegative
+coefficients, its convex weights on the old bank and the
+mixture of additional profiles for the lower certificate.
+The checker projects onto the same valid coordinates and
+verifies that the filter dominates the weighted old filter,
+has unit or larger response on every extra profile, and that
+the mixture respects the observed caps. The lower value is
+the total mass plus the old bound at the residual caps.
+The upper value is the dot product with the observed caps.
+All 70 unrestricted grid misses and all 2,246 unsaturated
+targets have certificates. The other grid profiles are
+covered by the unrestricted mixture witnesses and the order
+of the three bounds. These are floating-point checks. The
+rational certificates in Section I apply to the earlier
+finite-grid optimization.
+
+\subsection{Practical interpretation}
+Report the minimum ceiling on withheld profiles alongside the
+failure count. Once profiles determine a correction, treat
+them as calibration data. Keep abstentions in the denominator
+when reporting how often the bank returns an answer.

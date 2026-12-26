@@ -1,0 +1,29 @@
+\section{From a response library to a blur floor}
+\label{sec:bridge}
+The finite model uses calibration data to constrain the ratios
+between neighboring signals and the missing center. What can we
+still infer without a calibrated library? Write $f$ for a possible
+optical scene and $l_i,h_i$ for neighbor endpoints. For any optical
+class $\mathcal F$ consider the same optimization,
+\[
+\begin{aligned}
+ \sup_{f\in\mathcal F,\,|F|\le\ell}\quad & f(0)\\
+ \text{subject to}\quad & f(p_i)\le h_i \quad\text{for all }i,\\
+ & f(p_i)\ge l_i \quad\text{for }i\notin F .
+\end{aligned}
+\]
+For the library, setting $f(p_i)=cx_i$, $h_i$ equal to the
+observed cap and $l_i=h_i/\gamma$ recovers the feasible set
+in Theorem~\ref{thm:two}. With general intervals the same
+set $F$ still has to explain every discarded lower reading.
+This matters when several optical constraints share a pixel.
+
+We now replace the library by a known lower bound on blur.
+We first solve the problem with upper limits alone, then derive
+necessary inequalities when lower limits are available. The
+resulting tests protect arbitrary positive mixtures. We study
+their precision near two-source scenes with small endpoint
+errors. This is a local stability question. The minimax ratio in
+Section~\ref{sec:model} allows unbounded increases at loose sites.
+The two calculations therefore address different regimes of the
+same missing sample problem.

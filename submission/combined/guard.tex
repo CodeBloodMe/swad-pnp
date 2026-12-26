@@ -1,0 +1,68 @@
+\subsection{Separating the cost of protection from the cost of a finite bank}
+The comparison with the pointwise program changes both the
+calibration set and the noise rule. We therefore made two
+retrospective comparisons. In each one the competitors must
+protect the same set $S$ of rotated and reflected spatial
+minima. We used the original 424 directions throughout the
+first comparison and allowed arbitrary nonnegative filters
+in the second.
+
+\topic{A matched uniform correction}
+Let $E$ be the even profiles and $d_w=b_E(w)/b_S(w)\ge1$.
+For $A=E,S$, denote by $V_A$ the noisy bound in
+\eqref{eq:lift} with direction $w/b_A(w)$ and the same seven
+relative scales per direction. Use the same mask and tail
+budget for each bank. Let $V_{E,w}$ be the minimum for that
+direction alone, with the full multiplicity penalty retained.
+For a nonempty set of usable directions,
+\[
+ V_S=\min_w d_w V_{E,w},\qquad
+ V_E\le V_S\le (\max_w d_w)V_E .
+\]
+Indeed multiplying a direction by $d_w$ divides its scale
+$s$ by $d_w$. The product $sw$ in the transform is invariant
+under this rescaling, so the numerator is unchanged and the
+whole candidate is multiplied by $d_w$. Taking positive parts
+and minima proves the identity. The right endpoint is the
+smallest common inflation making every direction satisfy
+the optical support constraint on $S$. The left endpoint
+uses only $E$ and need not protect $S$. Thus this comparison
+isolates the benefit of scaling each direction separately.
+It makes no optimality claim over other confidence procedures.
+
+\topic{An unrestricted control}
+With the same five-noise-unit caps $h$ for both methods we
+also solved
+\[
+ U_S(h)=\min_{a\ge0}\{a^\top h:a^\top v\ge1,\ v\in S\}.
+\]
+Weights on missing coordinates are zero. By duality this is
+the sharp upper endpoint for mixtures of the lower envelopes
+themselves. They can be more adverse than any physical response.
+The restricted bank bound $B_{\mathcal W}(h)$ is at least
+$U_S(h)$. Their ratio measures the cost of the direction
+restriction alone. This second comparison uses deterministic
+caps, so optimizing the direction after observing the patch
+does not invoke a simultaneous noise guarantee.
+
+\topic{Why restricting filters can prevent a miss}
+Let $T$ be a finite set of new unit-center responses. The
+smallest common correction of $U_S$ that protects their
+mixtures is
+\[
+ \max\{1,1/\min_{v\in T}U_S(v)\}.
+\]
+Necessity follows by testing individual profiles. Sufficiency
+follows because the minimum of nonnegative linear functionals
+is positively homogeneous, monotone and superadditive.
+Equivalently $U_S(v)\ge1$ exactly when $v$ dominates a convex
+combination of profiles in $S$. Indeed the primal optimum then
+has mass at least one and can be scaled down to one. In the
+opposite direction the combination itself is feasible.
+For a finite bank one need only check the selected supporting
+inequalities. The inclusion of the two acceptance regions can
+be strict even for measured responses.
+
+In the ACS comparison the same 51,376 constraints define
+both rules. The full-grid calculation below tests whether
+restricting the filters helps on profiles outside this set.

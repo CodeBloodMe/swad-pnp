@@ -1,0 +1,62 @@
+\section{Transfer to bright transients}
+\label{sec:lco}
+\subsection{Original peak comparison}
+We selected fields and thresholds before scoring the Las Cumbres
+Observatory (LCO) test set~\cite{lco}. For each site and telescope class (0.4 or 2~m),
+we took the alphabetically first masked sequence. The seven sequences
+contain 21 calibrated, aligned exposures at five sites. These test
+transient particle events. The temporal labels exclude astronomical
+sources and isolated hot pixels. They cannot validate the attribution
+of clipped codes to fixed defects.
+
+We selected finite $5\times5$ neighborhoods around $3\times3$
+local maxima more than five noise units above the frame median.
+In pipeline units we used $\sigma(I)=\sqrt{|I|+R^2}$ with header
+read noise $R$, evaluating this at the median for selection and
+at each reading for the interval half-width $5\sigma(I)$.
+We capped readings at the lesser of linearity and saturation
+thresholds and removed their upper limits there.
+We set $s$ to 0.8 times the header FWHM in pixels divided by
+2.35482. Neither width nor error allowance is a coverage guarantee.
+We ran Astro-SCRAPPY at its default thresholds with unit gain, the same
+read noise and the same cutoff.
+
+Of 64,992 candidate peaks, 2,910 had cosmic-ray (CR) labels with
+zero ignore mask, and 25,626 were unmarked with zero ignore mask.
+We separately counted 22,914 source-mask peaks with a value above
+the selection threshold within one pixel in both other frames.
+Only three reached header saturation. The remaining 13,542 peaks were outside the three reported groups.
+These repeated sources are proxies. Unmarked peaks may include genuine unlabelled events.
+
+\resulttable{LCO peak flags at the frozen settings}{tab:lco}
+\begin{tabular}{lrrrr}
+\toprule
+Rule & Labelled & Unmarked & Repeated & Skipped\\
+\midrule
+Two-point &2139&107&421&0\\
+Upper only &2153&107&421&0\\
+All lower sites &1215&105&176&984\\
+One lower deletion &1701&105&186&452\\
+Upper fallback &2153&107&428&0\\
+L.A.Cosmic &2700&19555&696&0\\
+\bottomrule
+\multicolumn{5}{l}{Skipped counts abstentions among labelled peaks.}
+\end{tabular}
+\end{table}
+In Table~\ref{tab:lco}, one deletion lost 452 labelled peaks
+relative to upper limits alone, with losses in every sequence
+and no gains. Reverting to upper limits on contradiction restored
+all 452 but added seven repeated-source flags. A post hoc check
+found two or more other labelled pixels within the window of
+every lost peak, versus 2,325 of 2,910 overall. The reference
+procedure grows masks around detections, so the number of labels
+does not count independent corruptions.
+
+At width fractions 0.6 and 1.0 the one-deletion test added zero
+and one labelled peak and lost 259 and 601, respectively.
+At three noise units and fraction 0.8 it added none and lost 754.
+L.A.Cosmic flagged 19,530 of 23,311 unmarked peaks on the
+0.4~m instruments versus 25 of 2,315 on the 2~m instruments.
+These are disagreements at default thresholds. Pooling them as
+false alarms or comparing the methods at equal sensitivity
+would require additional evidence.

@@ -90,6 +90,29 @@ preserved the unit center within $10^{-7}$. This exercises the
 implementation inside its model. Actual charge transfer can depress
 neighbor values and need not obey this construction.
 
+\subsection{A small high-flux check}
+Take responses $(1,1)$ and $(2,3)$, $\gamma=1$ and $k=0$.
+The two means have form $(c+t,c+2t)$ with $0\le t\le c$.
+The known-budget center equals twice the first mean minus the
+second. The unrestricted answer is the smaller mean. Thus the
+two deterministic worst-case factors are one and two. We generated
+50,000 independent observations at $t=c$ for each of five
+brightnesses with Gaussian read standard deviation five and
+$\alpha=\beta=0.05$. For the square-root intervals in the proof,
+choose the smaller upper endpoint as the first mean, then the
+larger of that mean and the second lower endpoint as the second
+mean. This maximizes the known-budget center whenever feasible,
+because increasing the first mean by a unit raises the least possible
+second mean by at most one unit. Empty sets give zero.
+
+At $c=10^5,10^6,10^7$, the empirical 95th percentile of the ratio,
+minus its deterministic factor and multiplied by $\sqrt c$, was
+63.35, 63.17, 63.13 under known-budget protection and 20.41,
+20.24, 20.23 under universal protection. At $c=10^3$ both
+unscaled percentiles were about 2.695. The limit can give little
+guidance at low flux. This is a simulation of one conservative
+procedure and one generating profile.
+
 \section{Paired exposure protocol}
 The pilot used the F814W pair at 40 and 616 seconds from program
 10424. The analysis then used the 16 fields of program 14074 in

@@ -1,0 +1,7 @@
+# Additional camera test
+
+Recorded before running target extraction or scoring on GO-10775. The earlier F606W odd split was used to develop the method. The two other band splits were inspected for sensitivity. They are diagnostic, without a claim of blind validation.
+
+Use the first 16 ordered visits in the recorded GO-10775 catalog, removing 06 through 09 from prior mask studies. For each take the first F606W short and next long exposure and require matching commanded offsets. All twelve pairs passed the header check. Use the previous selection, transfer model and 15-star rule with no replacement. Report missing outputs. Programs 10775 and 14074 differ in era. Keep the earlier empirical reference radius fixed for diagnostics only.
+
+Evaluate the 424 directions from the earlier GO-14074 calibration stars and even nodes. Compare spatial and dihedral protection on even nodes with pooled full-library normalization and era-specific full-library normalization. Use pre-service for GO-10775 and post-service for GO-14074. Include the original full-library pointwise program, geometric rule, and a per-site Poisson/read control. The proposed simultaneous filter rule uses seven scales spanning 1/2 to 1/128 of the positivity boundary. Compare at nominal per-patch error 8 times the one-sided normal tail at five. Assert no physical coverage for processed data. Report the median of paired ratios and undercuts of withheld unsaturated readings as well as proxy agreement. Keep all saturation outcomes separate. No adjustment of parameters based on the new scores.

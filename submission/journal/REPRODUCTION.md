@@ -55,8 +55,29 @@ The recorded ESA observation tables fix the catalog selection. The optional opti
 
 The first command verifies the entire publisher file. Prefix extraction intentionally processes only the seven earlier visits. The extension verifies the complete stream, confirms the earlier peak identities and scores the remaining visit separately. The classical comparison is run on all selected tiles. Do not replace the prefix output with full-stream results. Keep phase4_final/extension separate. Historical KWON_PROTOCOL.md describes the initial study. These results are secondary.
 
+## 5. Spatial transfer, additional fields and noise
+
+Run from a clean extraction with the same environment. The tables for these stages are included. The first three commands are needed only to reacquire and process the second observing program. They use the frozen GO-10775 inventory. Confirm the 120 range hashes against the distributed copy.
+
+~~~powershell
+& $py scripts/optical_extra.py
+& $py scripts/optical_reference.py extra
+& $py scripts/optical_caps.py extra
+& $py scripts/optical_spatial.py
+& $py scripts/optical_bank_study.py
+& $py scripts/optical_robust.py
+& $py scripts/optical_noise.py
+& $py scripts/optical_focus_guard.py
+& $py scripts/optical_photon_rate.py
+& $py scripts/optical_extension_check.py --replay
+~~~
+
+The last command alone checks the shipped numerical outputs, recomputes paired comparisons, and replays the 1,721 extra full-library certificates with the two F606W arrays. For reproducible transfer tests reuse direction_train.json when checking a different solver version. A new optimization can select different directions on a flat face. The robust script materializes a matrix of profile scores. Allow several GB of available memory. The simulated rate check uses no astronomical inputs.
+
+The extra protocol and screen are in fields/EXTRA_PROTOCOL.md and fields/extra_screen.csv under phase4_final. In the paired files, pool uses both eras, era uses the acquisition era, safe uses the spatial guard with square symmetries, and broad adds independent focus extrema. The latter was investigated after observing a transfer failure. The direct and site suffixes distinguish simultaneous directional and per-coordinate noise rules. These names identify experimental settings only. Infinite values are retained for unsupported masks.
+
 ## Inputs and permissions
 
-* [STScI ACS calibration](https://www.stsci.edu/hst/instrumentation/acs/data-analysis/psf) provides focus-dependent F606W, F435W and F814W grids. [ESA HST catalog](https://hst.esac.esa.int/) and [MAST public mirror](https://registry.opendata.aws/hst/) provide the exposure metadata and native arrays from programs 10424 and 14074. Cite the archive and the observing teams. Each source retains its own terms.
+* [STScI ACS calibration](https://www.stsci.edu/hst/instrumentation/acs/data-analysis/psf) provides focus-dependent F606W, F435W and F814W grids. [ESA HST catalog](https://hst.esac.esa.int/) and [MAST public mirror](https://registry.opendata.aws/hst/) provide the exposure metadata and native arrays from programs 10424, 10775 and 14074. Cite the archive and the observing teams. Each source retains its own terms.
 * [Kwon, Zhang and Bloom test archive](https://doi.org/10.5281/zenodo.4295902) supplies the public temporal masks and held-out tiles. Its complete compressed size is 2,174,736,880 bytes. Allow several GB of working disk space, plus the Python environment. Network speed dominates acquisition. Full optimization takes longer than certificate checking.
 * The ZIP contains analysis source, numerical measurements, manifests and derived results. Raw frames, image tiles, calibration files, third-party packages and the journal class are excluded. No new license to third-party material is implied. Refer to the original data and software terms for reuse. The source repository retains the separate manuscript inputs and archive builder.

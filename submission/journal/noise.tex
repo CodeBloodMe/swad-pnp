@@ -1,0 +1,136 @@
+\section{The high-flux cost under photon and read noise}
+\label{sec:photon}
+So far the limits $h$ have been observed directly. Suppose instead that
+$h\in\mathcal H_j(c,x)$ is the unknown vector of mean electron counts.
+Independently across neighbors observe
+\[
+ Z_i=N_i+E_i,\qquad N_i\sim{\rm Poisson}(h_i),\quad
+ E_i\sim\mathcal N(0,\sigma_i^2),
+\]
+with independent counts and errors and fixed known read variances.
+In this model extra light adds to the Poisson mean. Negative defects,
+digitizer clipping and a deterministic write after readout do not
+generally follow this law.
+
+Fix $0<\alpha,\beta<1$ with $\alpha+\beta<1$. Require
+$\Pr_h\{U(Z)\ge c\}\ge 1-\alpha$ for all positive centers, shapes
+and means at protection budget $\ell$. At brightness $c$, define
+\[
+ R(c)=\inf_U\inf\{r:\ \sup_{x\in\V,\,h\in\mathcal H_k(c,x)}
+       \Pr_h\{U(Z)>rc\}\le\beta\},
+\]
+where the first infimum is over rules satisfying this coverage
+requirement. Thus $r$ limits how conservative the answer can be
+with high probability at the smaller budget. Armstrong and
+Koles\'ar \cite{armstrong} already optimize quantiles of excess
+length for one-sided intervals over different classes in Gaussian
+regression. We study a multiplicative criterion on unions of
+one-sided mean constraints with signal-dependent noise.
+
+\begin{theorem}[Noisy minimax limit]\label{thm:rate}
+For a fixed finite positive library and fixed budgets and allowance
+as in Theorem~\ref{thm:two}, there are constants $0<C_1\le C_2<\infty$
+such that for all sufficiently large $c$,
+\[
+ D_{k,\ell}(\gamma)+C_1 c^{-1/2}
+ \ \le\ R(c)\ \le\
+ D_{k,\ell}(\gamma)+C_2 c^{-1/2}.
+\]
+The upper bound is achieved in order by one rule independent of $c$.
+There is no upper bound on the amount of inflation at loose sites.
+\end{theorem}
+
+\begin{proof}
+Write $D=D_{k,\ell}(\gamma)$. Take a common unit-scale mean $h^*$
+from a maximizing pair in Theorem~\ref{thm:two}, with centers 1 and
+$D$. Compare the first explanation at mean $ch^*$ with the second
+scaled to mean $(1+t/\sqrt c)ch^*$ for fixed $t>0$. The Kullback--Leibler
+divergence in this order before adding read noise is
+\[
+ c\|\smash{h^*}\|_1\{t/\sqrt c-\log(1+t/\sqrt c)\}
+ \le t^2\|h^*\|_1/2 .
+\]
+Read noise cannot increase total variation. By Pinsker's inequality
+the total variation distance is at most $t\sqrt{\|h^*\|_1}/2$.
+Choose $t$ so this is strictly below $1-\alpha-\beta$.
+Coverage for the second explanation forces the first to return
+at least $cD(1+t/\sqrt c)$ with probability greater than $\beta$.
+This proves the lower bound with $C_1=Dt$.
+
+For the upper bound take $A=\sqrt{d/\min(\alpha,\beta)}$. Form
+the set of candidate means $h'$ satisfying, at every coordinate,
+\[
+ \left|\sqrt{h'_i+\sigma_i^2}
+       -\sqrt{\max(0,Z_i+\sigma_i^2)}\right|\le A .
+\]
+The true mean belongs to the set with probability at least
+$1-\min(\alpha,\beta)$ by Chebyshev's inequality and a union bound.
+Indeed the square-root discrepancy for $h_i$ is at most
+$|Z_i-h_i|/\sqrt{h_i+\sigma_i^2}$. Return the supremum of centers
+explaining a candidate mean at budget $\ell$, or zero for the empty
+set. This gives coverage. The intervals on means reduce to
+\eqref{eq:point} with their upper endpoints in the upper constraints
+and their lower endpoints divided by $\gamma$ in the lower ones.
+
+On the same event, true and candidate square roots are within $2A$.
+Since $\min_i h_i\ge c\min_{ij} V_{ij}$, squaring yields
+$(1-\eta)h\le h'\le(1+\eta)h$ with $\eta=K/\sqrt c<1/2$
+for a fixed $K$ and sufficiently large $c$. This relative estimate
+holds even at an arbitrarily inflated site. If $x$ and $y$ have
+centers $c$ and $rc$ respectively, and loose sets $G,F$, then
+\[
+ r y_i\le(1+\eta)\gamma x_i\quad(i\notin G),\qquad
+ x_i\le\gamma r y_i/(1-\eta)\quad(i\notin F).
+\]
+One site outside $G$ bounds $r$ uniformly by positivity. Both
+constraints of \eqref{eq:paired}, with $Vq=x$ and $Vp=ry$,
+therefore hold up to an additive $O(\eta)$, uniformly in both
+profiles. Multiply by an optimal pair of nonnegative dual
+multipliers $u,v$ from Section~\ref{sec:algorithm} and sum.
+This gives $r\le D+O(\eta)(\|u\|_1+\|v\|_1)$. There are only
+finitely many support pairs, each with finite optimal multipliers.
+Taking their maximum proves the upper bound.
+\end{proof}
+
+The proof uses standard distributional testing and interval inversion
+\cite{chen,kuusela}. The specific conclusion is the leading
+two-budget factor and the matching order of its excess for this
+one-sided mean model. Existing Poisson minimax results for sparse
+reconstruction \cite{jiang} concern a different risk. We do not
+identify the optimal coefficient of $c^{-1/2}$. The theorem implies
+that the library threshold governs the leading term under noise.
+Above threshold the two risks may still differ at finite flux.
+
+\subsection{A practical simultaneous bound}
+The preceding Chebyshev construction is conservative. For universal
+protection let $\mathcal W$ be a fixed finite set of nonnegative
+filters with $V^\top w\ge\one$. For each $w$ fix finitely many
+$s$ with $0<s<1/\|w\|_\infty$. For $J$ total pairs set
+$q_i=-\log(1-sw_i)$ and use
+\begin{equation}\label{eq:lift}
+ U_{\rm dir}(Z)=\max\left(0,\min_{w,s}
+ \frac{q^\top Z+\tfrac12\sum_i\sigma_i^2 q_i^2+\log(J/\alpha)}{s}
+ \right).
+\end{equation}
+For every profile $x$ the exact identity
+\[
+ \sup_{h\ge cx}\log\mathbb E_h
+ \exp\!\left(sc-q^\top Z-\tfrac12\sum_i\sigma_i^2q_i^2\right)
+ =sc(1-w^\top x)
+\]
+follows by multiplying the Poisson and Gaussian transforms and
+taking $h=cx$. Thus the optical support test is necessary and
+sufficient for this exponential moment to be at most one uniformly
+in brightness. Markov's inequality and a union bound give
+$1-\alpha$ coverage. Filters using unavailable coordinates may be
+discarded while retaining the original $J$, with an empty minimum
+equal to infinity. This argument assumes the retained observations
+come from the specified model. It does not give conditional coverage
+after selecting bright targets.
+
+Affine estimation with exponential moments and choice of a bound
+using prior information have precedents \cite{juditsky,stanley}.
+Here the change of variables lets the same optical support audit
+serve both deterministic and noisy rules. The fixed finite bank is
+a computational alternative. The rate theorem does not assert its
+minimax optimality.

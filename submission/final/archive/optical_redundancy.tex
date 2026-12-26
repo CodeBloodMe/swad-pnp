@@ -1,0 +1,345 @@
+\section{Precision with unreliable lower limits}
+\label{sec:faults}
+A deletion allowance is different from a measurement fault.
+A faulty lower limit can suppress one useful constraint, while
+the rule itself discards a second, accurate constraint.
+The familiar $2k$ count for correcting $k$ errors occurs in
+other problems, including state estimation~\cite{fawzi}.
+Recovery of spikes with sparse outliers from Gaussian samples
+also has established guarantees~\cite{bernstein}. Our question
+is how many \emph{well-conditioned} estimates of the same
+endpoint survive in a fixed square.
+
+For each of the 24 lower sites in the $5\times5$ window, take the
+minimum of the upper-only ceiling and all five-neighbor bounds
+using that lower site. Set the group value to $-\infty$ on any
+detected contradiction in the group. Let $T_{5,k}$ be the
+$(k+1)$st smallest group value, abstaining if it is $-\infty$.
+This maximizes the surviving minimum over deletions of $k$ sites,
+since deleting the $k$ smallest values is optimal. As before,
+upper limits stay in force. The same definition gives $T_{3,k}$.
+
+\begin{proposition}[Fault threshold for the fragment rule]
+\label{prop:faults}
+Use the normalized mixture and reference of
+Proposition~\ref{prop:rate}. All caps are valid and within
+$\delta$ of $P$. All but at most $k$ lower limits are valid
+and within $\delta$ of $P$, and the rest can be arbitrary.
+Then the rule does not abstain, $T_{5,k}\ge1$, and for fixed
+$K\ge1$ as $\delta\downarrow0$ the worst excess satisfies
+\[
+ \sup (T_{5,k}-1)=
+ \begin{cases}
+ \Theta_K(\delta),& k=1,2,\\
+ \Theta_K(\delta^{2/3}),& k=3 .
+ \end{cases}
+\]
+For $T_{3,1}$ the worst excess need not vanish.
+\end{proposition}
+\begin{IEEEproof}
+Deleting the actual faulty sites proves protection. To prove an
+upper estimate for \emph{every} deletion it suffices to find
+$2k+1$ distinct lower sites with that estimate when accurate.
+
+Orient the slope difference as $\Delta v=(a,b)$ as before.
+For $b>0$ use the secant argument with
+$h=(r+p)^\top\Delta v/((r-p)^\top\Delta v)\ge1$.
+On the two atoms $Y=qX^h$. The endpoint derivatives $hY/X$
+lie between $c_K h$ and $C_K h$, and
+$0\le\beta/\lambda\le\max X$. Thus $J=O_K(h)$.
+For $b=0$ take a proportional line for each choice.
+The following triples list $p,r$ and the lower site:
+\[
+\begin{array}{ccc}
+ (1,0)&(1,2)&(1,1)\\
+ (2,0)&(2,2)&(2,1)\\
+ (1,0)&(-1,2)&(0,1)\quad(2a\le b)\\
+ (-1,1)&(1,1)&(0,1)\quad(2a>b).
+\end{array}
+\]
+Use the first two rows and the applicable last row.
+The powers are $1+a/b$, $1+2a/b$, and either
+$b/(b-a)$ or $b/a$. All are at most three. Negating both
+offsets gives three more sites. These six suffice for $k\le2$.
+For $k=3$, add $p=(0,2),r=(2,2)$ with lower site $(1,2)$
+and power $1+2b/a$ when $a>\delta^{1/3}$. For smaller $a$
+the horizontal pair alone gives $1+O_K(a^2+\delta)$.
+
+For the reverse bounds take $M=P=\cosh(tu_1+u_2)$,
+$\delta=t^3$ and $L,H=M\mp\delta$. The feasible lift
+$M+\delta$ gives the linear lower bound. For $k=3$ set
+$L=0$ at $(0,1),(1,1),(2,1)$ and consider deleting their
+negatives. The upper-only ceiling is $\cosh t+\delta$ for small
+$t$, by the horizontal pair and the constant lift at the smallest
+cap. We show every surviving fragment gives at least
+$1+\Omega(t^2)$.
+
+Write $P_p=p^\top(t,1)$ and similarly $P_r$.
+At exact data $x,y$ have common denominator
+$Q=\sqrt{\cosh P_p\cosh P_r}$ and numerators
+$\cosh((P_p+P_r)/2)$ and $\cosh((P_p-P_r)/2)$.
+If $p_2=0$, negate both offsets as needed so $r_2=2$.
+For $p_1>0$ the lower site is among the six suppressed sites,
+by integer parity. For $p_1<0$ we have $x\le y$ for small $t$.
+Either way the pair bound is at least $\cosh t$.
+If $p_2\ne0$ and $p_2r_2\le0$, the bound tends to
+$\cosh p_2>1$ by continuity.
+
+Otherwise parity forces $p_2=r_2=m\ne0$. Independence gives
+$p_1\ne r_1$. Now
+\[
+ 1-x^2=\sinh^2((P_p-P_r)/2)/Q^2=\Theta(t^2),
+ \quad y\to 1/\cosh m .
+\]
+Decreasing just $D$ by $t^3$ decreases $x$ by $t^3/Q$.
+Throughout this interval the negative derivative of the
+correlation bound with respect to $x$ is
+$x\sqrt{(1-y^2)/(1-x^2)}-y=\Theta(1/t)$.
+The exact bound is at least one. This relaxation therefore adds
+$\Omega(t^2)$, and all other relaxations can only increase it.
+There are finitely many fragments.
+
+Finally fix $0<t<1/2$ with exact data on the inner square.
+Zero the lower limit at $(0,1)$ and delete $(0,-1)$.
+All remaining informative candidates would need a horizontal
+lower site, where $x\le y$. The horizontal pair wins at
+$\cosh t>1$ even with $\delta=0$.
+\end{IEEEproof}
+
+The integrated-spot argument transfers by bounding the errors of
+the accurate endpoints only. At a faulty lower site a separate
+bound on $|H-P|$ is still required. A large positive defect can
+also make the cap loose, taking the patch outside the precision
+theorem even when protection holds. The threshold concerns this
+particular fragment rule, not all estimators.
+
+\topic{Numerical checks.}
+On the displayed family with $t=2^{-3},\ldots,2^{-12}$ we
+set the first $k$ listed lower limits to zero. Regressing the last five
+log excesses against log error gave slopes $1.001,1.001,0.668$
+for $k=1,2,3$. Exhaustive deletion agreed with sorting on
+96 random patches at all three budgets.
+
+\subsection{Restoring linear precision with opposite pairs}
+Consider all independent $p,r$ with both midpoints in the
+window. Put $d=(p+r)/2$, $e=(p-r)/2$. For a trial center $z$
+form
+\[
+ Q(z)=\begin{pmatrix}
+ H(p)&-z&-L(d)&H(e)\\
+ -z&H(-p)&H(-e)&-L(-d)\\
+ -L(d)&H(-e)&H(r)&-z\\
+ H(e)&-L(-d)&-z&H(-r)
+ \end{pmatrix}.
+\]
+Use only matrices with finite caps. Test copositivity, i.e.,
+$u^\top Q(z)u\ge0$ for all $u\ge0$. This is necessary at the
+true center by integrating the square of the exponential sum
+with exponents $(p,-p,r,-r)/2$ and coefficients
+$(u_1,-u_2,-u_3,u_4)$, then relaxing each term outward.
+Each test is monotone in $z\ge0$. The largest passing value is
+an upper bound, with $-\infty$ assigned on failure at zero.
+Group the 26 distinct tests by the ten participating unordered
+pairs $\{d,-d\}$, taking the minimum with the upper-only ceiling.
+Use the same order statistic as before to obtain $B_k$.
+One faulty site spoils at most one pair. This rule may discard
+both lower limits even when only one is unreliable.
+
+\begin{proposition}[Seven disjoint lower pairs]
+Under the assumptions of Proposition~\ref{prop:faults}, for
+$k=1,2,3$ the rule protects the center and
+$\sup(B_k-1)=\Theta_K(\delta)$.
+\end{proposition}
+\begin{IEEEproof}
+It suffices to find seven disjoint lower pairs with
+$(p^\top\Delta v)(r^\top\Delta v)\ge0$.
+Indeed, with $m=(v_1+v_2)/2$ choose $A,B\ge0$,
+$\max(A,B)=1$, so that
+\[
+ A\sinh(p^\top(v-m)/2)-B\sinh(r^\top(v-m)/2)
+\]
+vanishes on both reference atoms. Such coefficients exist
+because the two hyperbolic sines at $v_1$ have the same weak sign and the
+values at $v_2$ are their negatives. This is an allowed square.
+To quantify the error, double the displayed expression before
+squaring. For $X=\sinh(p^\top\Delta v/4)$ and
+$Y=\sinh(r^\top\Delta v/4)$ the integrated reference square
+is $4(AX-BY)^2$. With $N=2(A^2+B^2)$ its center coefficient
+is $-N$. The four exponential coefficient magnitudes are
+$A e^{\mp p^\top m/2}$ and $B e^{\mp r^\top m/2}$.
+Each is at most $e^{2K}$. After division by $N$, there are
+twelve noncentral products counting multiplicities. Their
+magnitudes are at most $W=e^{4K}/2$, since $N\ge2$.
+The signed endpoint sum at the reference therefore equals
+$1+4(AX-BY)^2/N$. Choosing $AX=BY$ bounds the group ceiling
+by $1+6e^{4K}\delta$ when both lower limits are accurate.
+This explicit constant is conservative.
+
+With $0\le a\le b$, use the following offset pairs:
+\[
+\begin{array}{cc|cc}
+ p&r&p&r\\ \hline
+ (-2,2)&(0,2)&(-1,1)&(1,1)\\
+ (-1,2)&(1,2)&(0,1)&(2,1)\\
+ (0,2)&(2,2)&(2,0)&(2,2)
+\end{array}
+\]
+Add $(-2,1),(0,1)$ if $2a\le b$, and $(0,1),(2,-1)$
+otherwise. All projections are nonnegative, and the seven
+midpoints are distinct up to sign. At most six pairs can be
+spoiled or deleted. Protection follows by deleting spoiled
+pairs, and the constant mass perturbation gives sharpness.
+\end{IEEEproof}
+The square is the earlier two-diagonal construction with
+controlled signs. The gain comes from the choice of offsets and
+grouping. Copositivity testing is classical~\cite{kaplan}.
+We normalize the diagonal and examine the smallest eigenvalue
+and the sign of its eigenvector on every principal face.
+A negative minimum on the nonnegative unit sphere gives a
+positive eigenvector on its support. A repeated minimum can
+be moved to a smaller face. We use a $10^{-12}$ numerical
+tolerance. For flags only $z=0$ and $z=q$ need testing.
+
+On the three-fault example the paired log slope was $1.000$
+over the last five of eight scales $t=2^{-3},\ldots,2^{-10}$.
+Across 1,024 random two-atom patches with exact caps and three
+altered lower sites, the rule accepted $z=1$ and rejected
+$1+10^{-6}$ in every case. Extreme lower limits above their
+own caps are algebraic stress tests, not sensor intervals.
+
+\subsection{How many lower faults permit vanishing error?}
+There is a distinction between retaining linear precision and
+retaining consistency. Here consistency means that the worst
+excess goes to zero as the reliable endpoint error tends to zero.
+
+\begin{proposition}[Consistency boundary for the paired rule]
+\label{prop:boundary}
+Under the same reference and cap conditions with $K\ge1$,
+\[
+ \sup (B_4-1)=\Theta_K(\delta^{2/3})\quad(\delta\downarrow0).
+\]
+For $B_5$ the excess can stay strictly positive even at
+$\delta=0$.
+\end{proposition}
+\begin{IEEEproof}
+Write $g=\min_{u\ne0}|u^\top\Delta v|$ over the 24 neighbors.
+The opposite caps in a minimizing direction alone give
+$1+O_K(g^2+\delta)$ as in Proposition~\ref{prop:rate}.
+Use this bound if $g\le\delta^{1/3}$. Otherwise the seven
+pairs have strictly positive projections after orientation.
+Four lower faults can erase both sides of at most two pairs.
+Even after deleting four more pairs, at least one remaining
+pair has a reliable side.
+
+For this pair choose the common sign so that $d$ is reliable,
+and interchange $p,r$ if necessary so $|r^\top\Delta v|$
+is larger. Equality is impossible since $(r-p)/2$ is a
+nonzero neighbor. The secant exponent from the proof of
+Proposition~\ref{prop:faults} is now
+\[
+ 1\le h=\frac{(r+p)^\top\Delta v}{(r-p)^\top\Delta v}
+ \le C_K/g .
+\]
+The secant square is included in the paired test by taking
+coefficients $(\lambda,1,\beta,0)$ in $Q$. Its only lower
+endpoint is $L(d)$. Thus its excess is at most
+$O_K(\delta/g)$, as required. The argument at zero error uses
+the same split at $g=0$.
+
+
+\topic{Matching lower bound.}
+Set $M=P=\cosh(tu_1+u_2)$, $\delta=t^3$, $t\downarrow0$,
+and take $H,L=M\pm\delta$. Replace the lower limits at
+$(-1,-2),(0,-2),(1,-2)$ by zero. Consider deleting the four
+groups represented by $(-1,1),(0,1),(1,1),(2,1)$.
+We show that $1+c t^2$ passes every remaining test for some
+fixed $c>0$. The upper-only ceiling is $\cosh t+\delta$.
+For a pair of same-sign projections on $(t,1)$, orient both
+positively. As in the midpoint count below, only the three
+height-two groups can remain, and $p_2=r_2=2$.
+
+Write $(a,b,c',d')$ for a nonnegative unit vector, let
+$P_0=p^\top(t,1)/2$, $R_0=r^\top(t,1)/2$, and put
+\[
+\begin{aligned}
+ E&=(a-b)\cosh P_0-(c'-d')\cosh R_0,\\
+ F&=(a+b)\sinh P_0-(c'+d')\sinh R_0,\\
+ D_0&=2(ab+c'd').
+\end{aligned}
+\]
+At exact endpoints and center one the quadratic form equals
+$E^2+F^2$. All endpoint relaxations increase it on the
+orthant, including at least $t^3$ from the diagonal. Raising
+the trial center by $x$ subtracts $xD_0$, with $D_0\le1$.
+For opposite-sign projections, $|F|\ge t/2$ because every
+nonzero projection has magnitude at least $t$ for small $t$.
+This gives the required margin in those groups.
+
+In the height-two groups, suppressing $L(-d)$ adds at least
+$2bd'$ relative to exact data. Write
+$J=E^2+F^2+2bd'$. Both arguments are $1+O(t)$.
+Replacing them by one in $E,F$ costs $O(t)$ uniformly on
+the unit sphere. Dividing by $\cosh 1,\sinh 1$ and subtracting
+therefore gives $|b-d'|\le C(t+\sqrt J)$.
+Since $(b+d')^2=(b-d')^2+4bd'$, we get
+$D_0\le 2(b+d')\le C'(t+\sqrt J)$. Consequently
+$t^2D_0\le C''(t^3+J)$ by $2t^2\sqrt J\le t^4+J$.
+Taking $x$ a sufficiently small fixed multiple of $t^2$
+works simultaneously for every remaining matrix. The supremum
+over at most four faults includes this three-fault example.
+An additional zero lower limit in a deleted group gives
+exactly four faults without affecting the construction.
+
+\topic{Failure at budget five.} Take $M=P=\cosh((u_1+3u_2)/4)$.
+No neighbor has zero projection on $(1,3)$. If both projections
+have the same sign, negate both offsets to make them positive.
+Then $p_2,r_2\ge0$, and the midpoint cannot have second
+coordinate zero by independence. At height two the extreme
+abscissas $\pm2$ require identical offsets. At height one,
+abscissa $-2$ would require both offsets to be $(-2,1)$.
+Thus the only possible midpoints are
+\[
+ \{(-1,1),(0,1),(1,1),(2,1),(-1,2),(0,2),(1,2)\}.
+\]
+All seven occur. Set both lower endpoints to zero in the
+pairs represented by $(0,1)$ and $(1,1)$ and delete the five
+other listed groups. This uses four bad readings, within budget.
+
+In each suppressed group at $z=1$ the two diagonal blocks of
+$Q$ are positive definite since both lifted caps in each block
+are equal and exceed one. The cross terms are nonnegative on
+the orthant. In any other surviving group the projections have
+opposite signs. At exact data the signed exponential sum in
+the square cannot vanish at both atoms. Indeed, subtracting its
+values there gives four terms with a common strict sign whenever
+their respective coefficients are nonzero. Thus every surviving
+quadratic form is strictly positive on the nonnegative unit
+sphere. By compactness and finiteness this persists for some
+$z>1$. Every upper cap also exceeds one, so the upper-only
+ceiling cannot remove the gap.
+\end{IEEEproof}
+
+\topic{Scope of formal verification.}
+The Lean~4 supplement uses mathlib to prove the linear
+estimate for the paired ceiling through three deletions on the
+punctured square. It treats normalized finite convex mixtures of
+exponentials and their pointwise limits, in oriented coordinates.
+It verifies the real square identity, cancellation, coefficient
+bounds, protection, the supremum estimate and an example attaining
+linear order. It also checks the finite survival argument at
+budget four and the midpoint restriction for the five-budget
+example. The analytic four- and five-budget results are written
+proofs. The implementation's eigenvalue tolerance and its handling
+of infinite caps are outside the formal model.
+
+On the four-budget sharpness family, bisection at
+$t=2^{-3},\ldots,2^{-10}$ gave log slopes of 1.000 and
+0.670 at budgets three and four over the five smallest errors.
+At the smallest error the four-budget excess was
+$0.50098\,t^2$. We checked the signed endpoint identity on 15,008 squares across
+all signed coordinate permutations. The largest absolute residual
+was $1.56\times10^{-15}$ or less. On the zero-error construction
+above, bisection gave excess below $3\times10^{-12}$ at budget
+four and 0.031413 at budget five. The four faulty lower endpoints
+were identical in both runs. This is a controlled mathematical
+test, separate from the camera comparison.

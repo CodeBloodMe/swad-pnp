@@ -1,0 +1,94 @@
+\subsection{The exact loss at fixed width}
+We now fix the sensor ceiling, the width and the window size.
+The generating scene consists of two isotropic spots of width
+exactly $s$, with arbitrary positive strengths and locations.
+Competing explanations may use the entire mixture class with
+width floor $s$. Suppose the center is $c\in(0,1)$ and all
+noncentral values on $\{-n,\ldots,n\}^2$, $n\ge1$, are known
+exactly and do not exceed one. A value of one here denotes a
+known intensity, not a censored code.
+
+\begin{proposition}[Exact center ceiling from eight neighbors]
+With exact caps, even after deleting any one lower limit, the
+largest feasible center is $c$. The inner $3\times3$ window suffices.
+\end{proposition}
+\begin{IEEEproof}
+The lifted measure has at most two atoms. By reflecting and
+permuting axes, write the difference of their slopes as
+$(a,b)$ with $0\le a\le b$. Take $p=(-1,1)$ and $r=(1,1)$.
+In the five-neighbor proof, divide the first two Gram functions
+by the third and use probability measure $e^{v^\top r}d\mu/M(r)$.
+The resulting functions $X,Y$ have log changes $-a,-b$ between
+atoms. Their normalized means are $x,y$. For probability $t$
+on the second atom the normalized mean at log change $-z$ is
+\[
+ g(z)=\frac{1-t+t e^{-z}}{\sqrt{1-t+t e^{-2z}}}.
+\]
+Differentiation gives $g'(z)\le0$ for $z\ge0$, hence $x\ge y$.
+The centered functions are proportional with the same sign
+or one is zero. Thus their covariance equals the product of their
+standard deviations, attaining the five-neighbor ceiling. Reflecting
+both offsets and exchanging the atom order gives the same conclusion
+using the opposite lower site. One test survives any single deletion.
+The actual scene supplies feasibility. A single atom gives $x=y=1$.
+\end{IEEEproof}
+
+\begin{proposition}[Worst upper-only ceiling]
+Write $U$ for the largest center consistent with the caps alone.
+Over these generating scenes,
+\[
+ \max U=c\cosh m_n,\qquad
+ m_n=\min_{\substack{0\le i,j\le n\\i+j>0}}
+ \frac{\operatorname{arcosh}(e^{\rho(i^2+j^2)}/c)}{i+(n+1)j},
+\]
+where the indices are integers. With strict subwhite neighbors
+the same expression is the supremum.
+\end{proposition}
+\begin{IEEEproof}
+Write the two slopes as $w\pm v$ with fractions $\lambda,1-\lambda$
+of the central intensity. By symmetry take $v=(a,b)$ with
+$0\le a\le b$. For $k=2\sqrt{\lambda(1-\lambda)}$ and
+$H(z)=\operatorname{arsinh}(k\sinh z)$, the opposite-pair cap is
+\[
+ \sqrt{M(u)M(-u)}=c\cosh H(|v^\top u|).
+\]
+For $z\ge0$, $H$ is increasing and convex since
+$H''(z)=k(1-k^2)\sinh z/(1+k^2\sinh^2 z)^{3/2}$.
+Let $d$ be the minimum absolute projection over nonzero offsets.
+Then $U\le c\cosh H(d)$ by the opposite pair at this minimum.
+If $d=0$ the upper bound follows immediately. Otherwise $a\ge d$
+and $b\ge(n+1)d$. Indeed, place $0,a,\ldots,na$ modulo $b$ on
+a circle of circumference $b$. Two consecutive points have gap
+at most $b/(n+1)$. That gap is $|ia-jb|$ for $1\le i\le n$
+and $0\le j\le n$, by $a\le b$. This is the elementary Dirichlet
+approximation argument.
+
+For a nonnegative offset $(i,j)\ne(0,0)$ let $K=i+(n+1)j$.
+Convexity and $H(0)=0$ give $H(ia+jb)\ge K H(d)$.
+The physical cap of one on both sides implies
+$c\cosh(KH(d))\le e^{\rho(i^2+j^2)}$. Thus $H(d)\le m_n$.
+For equality set $w=0$, $\lambda=1/2$ and
+$v=m_n(1,n+1)$. The defining minimum ensures all physical caps,
+including mixed signs. Every nonzero projection has magnitude
+at least $m_n$, with equality at $(1,0)$. A constant lift of
+height $c\cosh m_n$ meets every cap. Taking slightly smaller
+slopes proves the strict case.
+\end{IEEEproof}
+
+At fixed $c,s$, the price of one-sided information is therefore
+$O((n+1)^{-2})$ in this family, by using $i=0,j=1$ in the
+minimum. For $n=2,c=0.9$, the largest ceiling falls from 1.020
+at $s=0.8$ to 0.975 at $s=1$. In the latter case all such
+white overwrites are already excluded by upper limits. Finite
+precision, broader spots and clipped neighbors require separate tests.
+
+We checked 210 extremizers by linear programming. Of 12,000
+random trials, 4,401 had all neighboring samples below one.
+Each width in $\{0.57,0.8,1,1.5,2\}$ had 2,400 trials, with
+$c$ uniform on $[0.4,0.98]$, central fraction uniform on
+$[0.01,0.99]$ and positions uniform on $[-1.75,1.75]^2$.
+The first 100 pairs per width shared a coordinate and the next
+100 coincided. The maximum absolute error of the $3\times3$
+ceiling was $1.2\times10^{-6}$ including numerical relaxation.
+Only one retained exact scene admitted white under the upper-only
+test. Worst-case separation can be rare even under the assumed model.

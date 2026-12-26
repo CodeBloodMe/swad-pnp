@@ -6,6 +6,7 @@ import zipfile
 
 def dependencies():
     todo=['optical_'+name for name in (
+        'extra','spatial','bank_study','robust','noise','photon_rate','focus_guard','extension_check',
         'universal','response_signed','response_exact','allowance','field_inventory','field_fetch',
         'reference','caps','field_results','budget_tests','journal_sensitivity','journal_check','journal_replay',
         'restricted','state','local_test','kwon_fetch','kwon_extract','kwon_score','kwon_check','kwon_extension')]

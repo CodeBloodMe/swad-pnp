@@ -1,0 +1,147 @@
+\section{Spatial transfer and a second observing program}
+\label{sec:guard}
+A protective filter on a finite library can exploit an unusually small
+response at one detector position. Only 12 of 45 omitted spatial nodes
+contributed to the 200 failures in Section~\ref{sec:algorithm}.
+A uniform multiplier penalizes every observation, even those that do
+not rely on those directions. We investigated a more selective change
+to the set of allowed filters, targeting the failure mode identified
+on the omitted F606W nodes.
+
+\subsection{Fix the directions, then test their support}
+We solved \eqref{eq:pointdual} on the 552 calibration patches of
+GO-14074 using only the even F606W nodes. The returned numerical
+filters gave 424 distinct vectors after exact duplicate removal.
+For a direction $w$ and positive uncertainty set $S$ use
+\[
+ b_S(w)=\min_{v\in S}w^\top v,\qquad
+ \widetilde w=w/b_S(w).
+\]
+For each focus $f$ and offset $p$ define a spatial lower envelope by
+$m_{fpi}=\min_{a\ {\rm even}} v_{fapi}$, where $a$ indexes detector
+position. For the guarded bank take $S$ to contain all eight rotations
+and reflections of every $m_{fp}$. Each original profile dominates
+one of these vectors. This normalized bank protects all nonnegative
+mixtures of profiles that dominate such vectors, even after additional
+positive increases. A small upward numerical margin of $10^{-10}$
+was included. The use of square symmetries broadens the uncertainty
+set without assuming the physical instrument has those symmetries.
+
+For a finite bank, checking a new set $T$ costs only dot products.
+With $B_{\mathcal W}(h)=\min_w\widetilde w^\top h$, its smallest
+uniform multiplier at least one for protection of $T$ is
+\[
+ \max\left\{1,\ \max_w b_S(w)/b_T(w)\right\}.
+\]
+Indeed the minimum over profiles and filters commutes, and a single
+failing profile witnesses necessity. Passing a support check suffices
+for all mixtures and for \eqref{eq:lift}. We used this identity to
+audit transfer, without rescaling on the test nodes.
+
+\begin{table}[ht]
+\centering
+\caption{Numbers of held-out profiles below a unit center.
+All rows use the same 424 directions. Only the even-node normalizer
+changes. Each band uses its own measured responses.}
+\label{tab:transfer}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Calibration & F606W & F435W & F814W\\
+\midrule
+Held-out profiles &288,990&136,890&243,360\\
+Even responses &41&3&67\\
+Spatial minima &5&3&11\\
+Spatial minima and symmetries &0&0&1\\
+Spatial and focus minima with symmetries &0&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:transfer} separates two effects. Keeping a finite
+set of directions reduced the F606W count from 200 to 41. The
+guard eliminated the remaining misses, with minimum bound 1.00874.
+Simply replacing the original profiles by their spatial lower
+envelopes and reoptimizing over unrestricted directions still missed
+106 of the original 200. The guarded bank gave minimum 1.01086 in
+F435W but 0.99809 in F814W. After observing the latter failure we
+also minimized over focus independently in each coordinate at fixed
+offset before taking the eight symmetries. The resulting broader
+guard had minimum values 1.03840, 1.04187 and 1.01265 across the
+three bands. This last comparison is post hoc. The result certifies
+the sampled profiles numerically and does not extend to arbitrary
+unmeasured responses.
+
+\subsection{An additional exposure study}
+For each calibrated direction in \eqref{eq:lift} we took
+$s=2^{-j}/\|\widetilde w\|_\infty$ for $j=1,\ldots,7$,
+so $J=2968$. We set $\alpha=8\Phi(-5)$, where $\Phi$ is the
+standard normal distribution function. This matches the nominal
+union budget of eight one-sided Gaussian tails. It does not validate
+the original five-noise-unit plug-in intervals. A matched control
+applies the same construction to eight coordinate directions to
+bound individual means ($J=56$), then applies the calibrated bank
+to those upper endpoints. The same servicing era or pooled
+library is used within each paired comparison.
+
+We obtained twelve additional pairs from GO-10775 \cite{survey},
+a different observing program from GO-14074. From the first 16
+ordered visits we excluded 06--09 that were present in the earlier
+mask study. All remaining first F606W short and following long
+frames had matching commanded offsets. The earlier extraction
+and transfer rules were applied unchanged. We retained 1,706
+unsaturated and 15 full-well targets. Three unsaturated PALOMAR1
+targets lacked references because only three transfer stars were
+available. The exposure-transfer radius was kept fixed across
+programs as a diagnostic.
+
+Among the 1,703 available unsaturated references, 1,668 withheld
+readings fell within the earlier interval. These observations predate
+the servicing era of GO-14074. Neither program supplies ground truth
+for the charge in a saturated center.
+
+\begin{table}[ht]
+\centering
+\caption{Median paired ratios on unsaturated targets. Denominators
+are the original geometric ($B$) and pointwise ($\U$) bounds using
+five-noise-unit limits. The noise rules use \eqref{eq:lift}. Larger
+ratios mean looser bounds.}\label{tab:pairednew}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{GO-14074 ($n=540$)}&
+\multicolumn{2}{c}{GO-10775 ($n=1706$)}\\
+Rule & vs.\ $B$ & vs.\ $\U$ & vs.\ $B$ & vs.\ $\U$\\
+\midrule
+Original $\U$ &0.9418&1&0.9329&1\\
+Pooled directions &0.9314&0.9926&0.9220&0.9904\\
+Era-specific directions &0.9280&0.9891&0.9174&0.9870\\
+Spatial guard &0.9949&1.0543&0.9677&1.0389\\
+Spatial and focus guard &1.0225&1.0862&1.0011&1.0764\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:pairednew} shows the cost of transfer protection.
+The pooled rule uses all nodes and both eras for normalization.
+The era-specific rule uses all nodes of the applicable era. On the
+additional fields the pooled directional rule reduced the median
+paired bound by 0.96 percent relative to the original pointwise
+program. Against the per-coordinate noise control with the same
+directions it reduced the bound by 2.93 percent. The spatial guard
+also improved on its matched control by 2.79 percent, at a cost of
+3.89 percent in median bound size relative to the original program.
+Extending protection independently across focus planes brought the
+median ratio to parity with the geometric rule (1.0011 on GO-10775). These changes are in bound
+size, without a demonstrated improvement in coverage.
+
+All four directional rules were finite on every unsaturated target
+in both programs. None fell below a withheld unsaturated reading.
+For GO-10775, 362 pooled and 154 spatially guarded bounds ended
+inside the reference interval, compared with 316 for $\U$.
+No finite directional answer fell below the lower reference endpoint.
+Three of 35 and one of 15 full-well targets respectively had no
+applicable direction. The original pointwise program returned finite
+answers for all of them. Missing directions count as abstentions.
+The directional calculations apply an ideal count model to processed
+FLT data. Flat-field corrections, background subtraction, correlated
+readout and selection can invalidate its assumptions. The observed
+counts do not establish the nominal tail probability.

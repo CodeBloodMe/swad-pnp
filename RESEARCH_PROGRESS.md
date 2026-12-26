@@ -1,5 +1,34 @@
 # Current research status
 
+## Venue-neutral manuscript by Krish
+
+[Paper](submission/final/optical_limits.pdf) · [Supplement](submission/final/optical_supplement.pdf) · [Archive](submission/final/optical_evidence.zip) · [Paper checks](phase4_final/paper_check.json)
+
+* Completed the full ACS F606W audit of 288,990 held-out profiles. The unrestricted program, least superadditive extension and spatially guarded fixed bank missed 9, 1 and 0 respectively. The earlier selection of 200 has been superseded. Saved block witnesses and checked every classification.
+* Checked six available planned WFC3 bands and all four remaining eligible standard products separately. F475W and F625W were unavailable at the indexed source. The earlier F606W WFC3 library was excluded. The controls, amendments and split are in the [protocol](phase4_final/fields/GRID_PROTOCOL.md). The geometric control had zero misses in this comparison. Both F555W and F467M exposed a restricted-bank failure.
+* Derived a minimal extension that preserves an existing optical ceiling under superposition. The implementation verifies 70 difficult optical profiles and 2,246 unsaturated camera targets. It reduced median paired ceilings relative to matched geometric protection by 4.89% and 5.35%. The comparison is retrospective. No fresh ground truth for pre-clipping charge is available.
+* The [pixel tool](scripts/optical_pixel.py) reproduces the rounded NGC 6569 example, returns the active coefficients and abstains on unsupported masks. It reproduced all 2,296 stored fixed-bank answers, including four abstentions.
+* Recompiled the article and supplement, corrected bibliography details and separated pooled from equal-field statistics. Both sources carry the supplied author name. Prior SIAM material is historical. No venue was chosen and no upload was made. Contact details, declarations, independent review and venue formatting remain author or venue decisions.
+
+## Combined two-column study
+
+[Current manuscript](submission/final/optical_limits.pdf) · [Source](submission/final/optical_limits.tex) · [Evidence archive](submission/final/optical_evidence.zip) · [Verification instructions](submission/combined/README.md)
+
+* The combined article retains the finite-library threshold and photon-noise proof and restores the continuous optical envelope, five-neighbor attainment, pixel integration, seven-pair argument and four-fault separation. The new written proof counts actual faulty lower readings and allowed deletions separately. For their combined count the transitions occur at 10 and 14. The guarantee requires accurate upper endpoints near the two-source reference. Lean coverage remains limited to the previously documented checks.
+* [Camera and proof checks](phase4_final/combined_check.json) recount Andor, Stellina, Las Cumbres and Hubble measurements. In the additional Las Cumbres sample the common rule improved over the smaller separate bound on only two of 1,434 comparable peaks. It added no labelled transient detections. These checks use the saved observations.
+* [New matched Hubble analysis](phase4_final/fields/guard_cost_summary.csv) used 51,376 spatial and symmetry constraints. [Replay](phase4_final/fields/guard_cost_replay.csv) checked both sides of each optimization on 2,296 targets. Unrestricted filters still missed 9 of the 200 known difficult profiles, with minimum bound 0.899965. The fixed bank passed those profiles at a median restriction cost of 1.14% and 1.19% on unsaturated targets in GO-14074 and GO-10775 respectively.
+* [Subset comparison](phase4_final/fields/guard_subset_summary.csv) used 552 calibration stars to select 345 of 424 filters with a common factor and a smaller multiplicity penalty. Individual scaling gave median reductions of 8.82% and 9.71% against that control. The guarded noise rule remained looser than the original pointwise program in all 24 fields. These new analyses are retrospective.
+* Independent replication of the guard and validation against measured pre-clipping charge remain open. The F814W miss and the limits of the processed-data noise model remain in the paper. No new acquisition, journal submission or external publication was performed.
+
+## Spatial transfer and photon-noise revision
+
+[Finite-library edition](submission/journal/article.pdf) · [Proof and prior-art review](phase4_final/PRIOR_ART_OPTICAL.md) · [Additional camera protocol](phase4_final/fields/EXTRA_PROTOCOL.md) · [Results](phase4_final/fields/extra_paired.csv)
+
+* The new high-flux result proves that the deterministic ambiguity factor is the leading minimax ratio for independent Poisson counts plus Gaussian read noise, with excess of order inverse square root of center brightness. A separate simultaneous bound applies to a finite filter bank. A five-level simulation tested the proof procedure, without establishing detector coverage.
+* Direction selection used 552 earlier calibration stars and even F606W nodes. The original 200 missed profiles were covered by the spatial guard. It missed one F814W profile. The broader post hoc guard covered all 669,240 sampled profiles across three filters. The [optical outcomes](phase4_final/fields/robust_transfer.csv) and [broader guard](phase4_final/fields/focus_guard.csv) remain separate.
+* Twelve GO-10775 fields supplied 1,706 unsaturated and 15 full-well targets. On unsaturated stars the full-grid directional method reduced the median paired ratio by 0.96% versus the old pointwise method. The spatial guard was 3.89% looser than the old method and 3.23% tighter than the geometric comparator. The broader guard was 7.64% looser than the old method. One full-well target lacked an applicable direction. No general improvement in safety is established.
+* Decision remains external review before submission. Additional tests are retrospective wherever stated. The original protocol, camera outputs and baseline remain unchanged.
+
 ## Journal version prepared for author and external review
 
 [Article](submission/journal/article.pdf) · [Supplement](submission/journal/supplement.pdf) · [Verification and evidence map](submission/journal/VERIFICATION.md) · [Open items](submission/journal/README.md) · [Tracker](phase4_final/SUBMISSION_TRACKER.csv)
@@ -14,7 +43,7 @@
 
 ## Earlier two-column baseline, retained for traceability
 
-[Earlier manuscript](submission/final/optical_limits.pdf) · [Earlier run order](phase4_final/OPTICAL_SITE_STUDY.md) · [Earlier verification](phase4_final/MANUSCRIPT_AUDIT.md)
+[Earlier manuscript](submission/final/archive/optical_limits.pdf) · [Earlier run order](phase4_final/OPTICAL_SITE_STUDY.md) · [Earlier verification](phase4_final/MANUSCRIPT_AUDIT.md)
 
 The following notes describe the earlier snapshot. The later journal results above supersede its status and archive limitations.
 

@@ -1,0 +1,167 @@
+\section{Independent optical and exposure checks}
+\label{sec:librarycheck}
+\subsection{A response library without a Gaussian fit}
+One can check the actual inequalities instead of fitting a
+width. For a finite collection of positive $5\times5$ stamps,
+lift each stamp at $\rho$ and check every upper-only support
+inequality at the true center. Also require positive
+semidefiniteness of the exact moment matrices indexed by
+$p,-p,r$ for the fragment rule and $p,-p,r,-r$ for the paired
+rule. Entry $(u,v)$ equals $M((u+v)/2)$.
+
+\begin{proposition}[Transfer from a response library]
+These checks are monotone in $\rho$ and, at a common passing
+value, hold for all nonzero nonnegative combinations of the
+checked stamps. The associated rules protect the center of
+every such combination under valid caps and at most $k$ faulty
+lower limits with budget $k$.
+\end{proposition}
+\begin{IEEEproof}
+For an increase $\eta$ in precision the upper support products
+increase. Each diagonally normalized moment matrix is multiplied
+entrywise by the positive semidefinite Gaussian kernel
+$\exp(-\eta\|u-v\|^2/4)$. Apply the Schur product theorem.
+Before normalization the matrices add linearly. For each support
+the weighted geometric mean is concave and homogeneous, hence
+superadditive. Thus all tests hold for the sum. Enlarge the
+endpoints outward and delete the affected groups.
+\end{IEEEproof}
+
+We used the empirical Hubble WFC3/UVIS F606W library~\cite{hst}.
+At each of 56 positions we extracted native-spacing core stamps
+at all 16 quarter-pixel phases with indices $-2,-1,0,1$ on each
+axis. All 896 were positive. We normalized by the central value
+and split the $7\times8$ grid by checkerboard parity, with
+448 stamps per half. For each test family we took the maximum
+required precision on even positions plus $10^{-9}$.
+
+The equivalent width $(2\rho)^{-1/2}$ was 0.67130 pixels for
+380 upper supports alone and 0.66828 after adding 104 ordered
+three-vector tests. The upper calibration alone led $T_{5,2}$
+to flag one calibration stamp. Adding four-vector matrices in
+a subsequent check gave 0.66688. Two calibration stamps had
+failed this stronger matrix requirement at 0.66828, although
+$B_3$ flagged neither. All 448 odd-position stamps passed each
+family at its respective setting. We tested 2,000 positive sums
+for the three-vector calibration. The positions share library
+construction. This checks the sampled responses only, without
+certifying other phases, wings or another telescope's blur.
+
+\subsection{Transfer to four additional one-metre cameras}
+We froze a separate protocol for the first masked test sequence
+by filename at each 1~m LCO site~\cite{lco}. The paired test
+was added after this protocol and is exploratory. The first of
+each three aligned frames supplied the width estimate. We scored
+only the other two, with the original peak, mask, cutoff and
+five-noise-unit definitions of Section~\ref{sec:lco}.
+Temporal masks and repeated-source checks share the calibration
+exposure. Their labels are proxies.
+
+On each first frame we fit circular pixel-integrated Gaussians
+plus constant background to at most 300 bright peaks in
+$13\times13$ patches. The width reference was the fifth percentile
+among fits with RMS below 4\% of peak excess and width between
+0.5 and 6 pixels. CPT and LSC supplied 249 and 177 accepted fits.
+COJ and ELP supplied only one and seven, below the minimum of
+ten. We used their first-frame header widths as planned.
+The primary floor was 80\% of each reference. None is a certified
+minimum. Among 51,019 selected peaks there were 2,212 CR labels,
+7,934 unmarked peaks and 30,149 repeated-source proxies.
+No repeated proxy reached header saturation.
+
+\resulttable{Eight evaluation frames from four 1~m cameras}{tab:transfer}
+\begin{tabular}{lrrrr}
+\toprule
+Rule & Labelled & Unmarked & Repeated & Skipped\\
+\midrule
+Upper only &2180&1&292&0\\
+$T_{5,1}$ &1428&1&65&752\\
+$T_{5,2}$ &1725&1&107&455\\
+$T_{5,3}$ &1956&1&147&224\\
+$B_3$ &2093&1&185&87\\
+$T_{5,2}$ fallback &2180&1&293&0\\
+Axial mean &2161&5&510&0\\
+Neighbor median &2209&5&1912&0\\
+L.A.Cosmic &2199&218&207&0\\
+\bottomrule
+\multicolumn{5}{l}{Skipped counts abstentions among labelled peaks.}
+\end{tabular}
+\end{table}
+In Table~\ref{tab:transfer}, increasing the allowance from one to
+two reduced labelled abstentions by 297 and added 42 warnings
+at repeated sources. Neither rule added a labelled detection
+over upper limits alone. The exploratory paired rule gained
+137 labelled detections over $T_{5,3}$, losing none, with gains
+in all eight frames. Repeated-source warnings increased by 38.
+It still flagged 87 fewer labelled peaks than upper limits alone.
+The paired and single-site rules group contradictions differently.
+The gain cannot be attributed to the precision exponent.
+At fractions 0.6 and 1.0, $T_{5,2}$ flagged 1,811 and 1,619
+labelled peaks, respectively.
+
+For an inspection budget we sorted by center lower limit
+divided by ceiling, with abstentions last and ties in pixel
+order. At 100 inspections per exposure, upper limits alone
+returned 599 labelled peaks. The three fragment budgets returned
+664, 667 and 655. Dividing instead by the mean of the four axial
+caps or the median of all 24 caps returned 670 and 669.
+The simple scores remain competitive. With only four sequences,
+closely spaced counts are descriptive. These frames measure
+transient detection, not the two-spot precision exponent.
+
+\subsection{Independent Hubble ACS/WFC science exposures}
+We used the released F606W test archive of Zhang and
+Bloom~\cite{deep}. ACS/WFC differs from the WFC3 detector used
+for the earlier response library. We sampled every 21st stamp
+starting at zero from each of 16 exposures, yielding 160
+$256\times256$ crops across four fields. We retained archive
+identifiers 10775\_07 and 10775\_08 for the two cluster fields.
+Table~1 of the original preprint marks visits 06 and 09 as
+test visits. We therefore make no claim about overlap with
+their training split. We did not train or run a network.
+
+We used only single exposures, selecting local maxima as in
+Section~\ref{sec:lco} with the stamp median and a working
+read allowance of five electrons. We excluded neighborhoods
+containing a supplied bad pixel, a nonfinite sample or any
+reading at least 70,000 electrons. The primary width of 0.66688
+pixels tests transfer of the WFC3 setting without an ACS fit.
+The reference masks are pipeline estimates. Among 71,122
+eligible peaks, 8,760 had CR labels and 62,362 were unmarked.
+
+\resulttable{ACS/WFC peak decisions at the transferred width}{tab:acs}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Flags} & \multicolumn{2}{c}{Abstentions}\\
+Rule & Labelled & Unmarked & Labelled & Unmarked\\
+\midrule
+Upper only &4375&0&0&0\\
+$B_3$ &4364&0&11&0\\
+$B_4$ &4374&0&1&0\\
+$B_5$ &4375&0&0&0\\
+Axial mean &8407&17455&0&0\\
+Neighbor median &8578&34683&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:acs}, $B_4$ recovered ten labelled peaks
+relative to $B_3$ through fewer abstentions. No paired budget
+gained a labelled peak over caps alone. At widths 0.5 and 0.8,
+$B_4$ flagged 1,169 and 6,118 labelled peaks and zero and
+506 unmarked peaks, respectively. Width choice mattered more
+than deletion budget. The galaxy field contributed 53,569
+unmarked peaks. Its $B_4$ detection fraction was 823/3,200,
+versus 738/914 in the first cluster field. Peak counts within
+a field are dependent. Zero unmarked flags at the primary
+setting cannot establish a zero false-alarm rate.
+
+We also compared net counts within each exposure. Increasing
+the width from 0.5 to 0.8 raised the fraction of labelled peaks
+flagged by $B_4$ in all 16 exposures (median increase 63.70
+percentage points, range 37.05 to 68.02). At the transferred
+width, switching from caps to $B_4$ left the labelled count
+unchanged in 15 exposures and reduced it by one peak in the
+other. These are paired descriptive comparisons on the same
+archive. They measure sensitivity to the assumed width and
+cannot identify the true blur or the direction of a defect.

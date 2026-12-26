@@ -1,0 +1,137 @@
+\documentclass[10pt,journal,letterpaper]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{xcolor}
+\definecolor{optics}{RGB}{0,82,104}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[
+ Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+ ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Bright Can a Missing Pixel Be? Sharp Optical Bounds with Unreliable Neighbors},pdfauthor={Anonymous}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\resulttable}[2]{\begin{table}[!t]\caption{#1}\label{#2}\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.14}}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\title{How Bright Can a Missing Pixel Be?\\Sharp Optical Bounds with Unreliable Neighbors}
+\author{Anonymous Manuscript}
+\markboth{Image Processing \textperiodcentered\ Manuscript for Review}{Optical Bounds with Unreliable Neighbors}
+\maketitle
+\begin{abstract}
+A positive sensor artifact can leave a valid but uninformative
+upper limit on optical intensity. We quantify the resulting
+ambiguity at a withheld central pixel. Given a finite response
+library, we derive the exact worst-case brightness ratio under
+sparse inflation of neighboring caps. One bank of nonnegative
+filters attains the optimum for every inflation budget.
+Knowing the budget cannot improve this factor once the
+budget reaches half the neighbor count rounded down.
+This threshold is sharp. On two Hubble response grids with eight neighbors
+the gain already disappears at two loose caps. The
+pointwise tight bound admits explicit optical witnesses or
+separating filters. On 480 science tiles it flagged 12,337
+labelled transients under an expanded response model, versus
+11,436 for separately calibrated geometric supports, with
+one unmarked warning each. On 600 additional tiles in two
+other filters the gain was 2,468 labelled flags with 15
+extra unmarked warnings. A mask-tuned scalar surpassed the
+program in one filter while excluding measured profiles.
+For a continuous Gaussian mixture
+model we additionally use lower limits. Counting individual
+faults instead of discarding whole pairs restores linear
+precision through four faults near a bounded two-source
+reference with accurate caps. The sharp exponent changes to
+two thirds at five. This improvement in worst-case precision
+did not yield additional labelled detections on 33 new
+ground-based exposures.
+\end{abstract}
+\begin{IEEEkeywords}
+Optical imaging, robust estimation, point spread functions,
+sensor defects, inverse problems.
+\end{IEEEkeywords}
+\input{optical_price.tex}
+\input{optical_site.tex}
+\input{optical_site_results.tex}
+\section{Conclusion}
+Knowing the number of unreliable neighbors can help only
+while enough readings constrain both competing scenes. For valid but loose caps, measured optical profiles
+give both a computable limit and examples forcing it. A
+worst-case optimal bank can leave useful information unused
+on a particular image. The pointwise program exploits it.
+For a failed lower reading with an accurate cap, keeping the
+opposite endpoint changes the stability threshold. These
+results apply under different measurement assumptions.
+
+The principal experimental limitation is transfer. The
+pointwise program excluded held-out response profiles before
+the full library was supplied. Its advantage over calibrated
+controls is conditional on that library and the selected
+peaks. The next test should use independent short exposures
+for brightness reference, measure the local PSF at acquisition,
+and assess the cost of allowing only sources with a shared
+focus and position.
+\clearpage
+\appendices
+\input{optical_sharp.tex}
+\input{optical_pairs.tex}
+\input{optical_lower.tex}
+\input{optical_redundancy.tex}
+\input{optical_direction.tex}
+\input{optical_mass.tex}
+\input{optical_andor.tex}
+\input{optical_m45.tex}
+\input{optical_high.tex}
+\input{optical_validation.tex}
+\input{optical_lco.tex}
+\input{optical_stability_results.tex}
+\input{optical_transfer.tex}
+\input{optical_adaptive.tex}
+\input{optical_mass_results.tex}
+\input{optical_finite.tex}
+\IEEEtriggeratref{27}
+\begin{thebibliography}{10}
+\bibitem{rhoads} J. Rhoads. \href{https://arxiv.org/abs/astro-ph/0002041}{Cosmic Ray Rejection by Linear Filtering of Single Images}. PASP, 2000.
+\bibitem{lap} P. van Dokkum. \href{https://arxiv.org/abs/astro-ph/0108003}{Cosmic-Ray Rejection by Laplacian Edge Detection}. PASP, 2001.
+\bibitem{deep} K. Zhang and J. Bloom. \href{https://arxiv.org/abs/1907.09500}{deepCR: Cosmic Ray Rejection with Deep Learning}. 2020. \href{https://github.com/kmzzhang/deepCR-paper/tree/264fc21341d0ea0afa7075ed4d0429459c8863c1/paper/data}{ACS test archive}.
+\bibitem{lco} C. Xu et al. \href{https://arxiv.org/abs/2106.14922}{Cosmic-CoNN: A Cosmic Ray Detection Deep-Learning Framework, Dataset, and Toolkit}. \href{https://doi.org/10.5281/zenodo.5034763}{LCO CR dataset}, 2021.
+\bibitem{stark} P. B. Stark. \href{https://www.stat.berkeley.edu/~stark/Preprints/resolution07.pdf}{Generalizing resolution}. Inverse Problems 24, 034014, 2008.
+\bibitem{cho} S. Cho, J. Wang and S. Lee. \href{https://cg.postech.ac.kr/papers/deconv_outliers.pdf}{Handling Outliers in Non-Blind Image Deconvolution}. ICCV, 2011.
+\bibitem{korolev} Y. Korolev and J. Lellmann. \href{https://arxiv.org/abs/1708.01244}{Image reconstruction with imperfect forward models and applications in deblurring}. 2017 preprint.
+\bibitem{bungert} L. Bungert et al. \href{https://arxiv.org/abs/2005.14131}{Variational regularisation for inverse problems with imperfect forward operators and general noise models}. 2020 preprint.
+\bibitem{fault} F. Harirchi, S. Z. Yong and N. Ozay. \href{https://arxiv.org/abs/1704.05947}{Guaranteed Fault Detection and Isolation for Switched Affine Models}. 2017 preprint.
+\bibitem{cailow} T. T. Cai and M. G. Low. \href{https://arxiv.org/abs/math/0503662}{An adaptation theory for nonparametric confidence intervals}. Annals of Statistics 32, 1805--1840, 2004.
+\bibitem{etzion} T. Etzion. \href{https://etzion.net.technion.ac.il/files/2016/02/P18.pdf}{New lower bounds for asymmetric and unidirectional codes}. IEEE Trans. Inf. Theory 37, 1991.
+\bibitem{fawzi} H. Fawzi, P. Tabuada and S. Diggavi. \href{https://arxiv.org/abs/1205.5073}{Secure estimation and control for cyber-physical systems under adversarial attacks}. 2012 preprint.
+\bibitem{bernstein} B. Bernstein and C. Fernandez-Granda. \href{https://arxiv.org/abs/1707.00808}{Deconvolution of Point Sources: A Sampling Theorem and Robustness Guarantees}. 2018 preprint.
+\bibitem{kaplan} W. Kaplan. \href{https://doi.org/10.1016/S0024-3795(00)00138-5}{A test for copositive matrices}. Linear Algebra Appl. 313, 203--206, 2000.
+\bibitem{acspsf} Space Telescope Science Institute. \href{https://www.stsci.edu/hst/instrumentation/acs/data-analysis/psf}{ACS point spread functions}. Focus-diverse ACS/WFC F435W, F606W and F814W libraries (SM3 and SM4).
+\bibitem{kwon} K. J. Kwon, K. Zhang and J. S. Bloom. \href{https://doi.org/10.3847/2515-5172/abf6c8}{DEEPCR on ACS/WFC: Cosmic-Ray Rejection for HST ACS/WFC Photometry}. Research Notes of the AAS 5, 98, 2021. \href{https://doi.org/10.5281/zenodo.4295902}{Test archive}.
+\bibitem{loghessian} N. Gozlan et al. \href{https://arxiv.org/abs/1907.10896}{Log-Hessian and Deviation Bounds for Markov Semi-Groups, and Regularization Effect in $L^1$}. 2019 preprint.
+\bibitem{violations} J. Matou\v{s}ek. \href{https://doi.org/10.1007/BF02570713}{On geometric optimization with few violated constraints}. Discrete Comput. Geom. 14, 365--384, 1995.
+\bibitem{cct} K. Zhang, E. Crooks and A. Orlando. \href{https://arxiv.org/abs/1609.09015}{Compensated Convexity Methods for Approximations and Interpolations of Sampled Functions in Euclidean Spaces: Theoretical Foundations}. 2016 preprint, Eq.~(1.1).
+\bibitem{mirebeau} J.-M. Mirebeau. \href{https://arxiv.org/abs/1402.1561}{Adaptive, Anisotropic and Hierarchical Cones of Discrete Convex Functions}. 2014 preprint, Definition 1.3 and Theorem 1.4.
+\bibitem{midpoint} S. Moriguchi et al. \href{https://arxiv.org/abs/1708.04579}{Discrete Midpoint Convexity}. 2017 preprint.
+\bibitem{prony} G. Plonka, K. Stampfer and I. Keller. \href{https://num.math.uni-goettingen.de/plonka/pdfs/general-Prony-revised-sw.pdf}{Reconstruction of Stationary and Non-stationary Signals by the Generalized Prony Method}. 2018 manuscript.
+\bibitem{mixtures} P. J. di Dio. \href{https://arxiv.org/abs/1804.07058}{The Multidimensional Truncated Moment Problem: Gaussian and Log-Normal Mixtures, Their Carath\'eodory Numbers, and Set of Atoms}. 2018 preprint.
+\bibitem{angle} D. Castano, V. E. Paksoy and F. Zhang. \href{https://arxiv.org/abs/1407.2800}{Angles, Triangle Inequalities, Correlation Matrices and Metric-Preserving and Subadditive Functions}. 2014 preprint, Proposition 1.
+\bibitem{cp} W. So and C. Xu. \href{https://arxiv.org/abs/1308.3193}{When does cp-rank equal rank?} 2013 preprint, Corollary 2.4.
+\bibitem{ebt} A. Eftekhari, T. Bendory and G. Tang. \href{https://arxiv.org/abs/1805.09513}{Stable Super-Resolution of Images: A Theoretical Study}. Preprint.
+\bibitem{multi} B. Kurmanbek and E. Robeva. \href{https://arxiv.org/abs/2210.09979}{Multivariate Super-Resolution without Separation}. 2022 preprint.
+\bibitem{collision} P. Liu and H. Ammari. \href{https://arxiv.org/abs/2212.00536}{Super-resolution of positive near-colliding point sources}. 2022 preprint.
+\bibitem{truncated} M. Barreto, O. Marchal and J. Arbel. \href{https://arxiv.org/abs/2403.08628}{Optimal sub-Gaussian variance proxy for truncated Gaussian and exponential random variables}. 2024 preprint.
+\bibitem{beurling} Y. de Castro and F. Gamboa. \href{https://ydecastro.github.io/research/paper4.pdf}{Exact reconstruction using Beurling minimal extrapolation}.
+\bibitem{zalar} A. Zalar. \href{https://arxiv.org/abs/2101.00486}{The strong truncated Hamburger moment problem with and without gaps}.
+\bibitem{wuyang} Y. Wu and P. Yang. \href{https://arxiv.org/abs/1807.07237}{Optimal estimation of Gaussian mixtures via denoised method of moments}.
+\bibitem{remez} P. Borwein and T. Erd\'elyi. \href{https://people.tamu.edu/~terdelyi/papers-online/remez7.pdf}{Pointwise Remez- and Nikolskii-type inequalities for exponential sums}.
+\bibitem{copothree} J.-B. Hiriart-Urruty and A. Seeger. \href{https://www.math.univ-toulouse.fr/~jbhu/Copositivity_SIREV.pdf}{A variational approach to copositive matrices}, Proposition 2.2.
+\bibitem{andor} M. Craig. \href{https://doi.org/10.5281/zenodo.3245296}{Feder Observatory Andor Aspen CG16M observations}. Zenodo, 2019.
+\bibitem{guide} Astropy CCD Data Reduction Guide. \href{https://www.astropy.org/ccd-reduction-and-photometry-guide/notebooks/08-01-Identifying-hot-pixels.html}{Identifying hot pixels}.
+\bibitem{milan} O. Parisot et al. \href{https://www.sciencedirect.com/science/article/pii/S2352340923002524}{MILAN Sky Survey, a dataset of raw deep sky images captured during one year with a Stellina automated telescope}. Data in Brief 48, 109133, 2023. \href{https://doi.org/10.5281/zenodo.7399412}{November archive}.
+\bibitem{scrappy} Astro-SCRAPPY developers. \href{https://astroscrappy.readthedocs.io/en/latest/api/astroscrappy.detect_cosmics.html}{Cosmic ray detection implementation and parameters}.
+\bibitem{hst} Space Telescope Science Institute. \href{https://www.stsci.edu/hst/instrumentation/wfc3/data-analysis/psf}{WFC3 point spread functions}. UVIS F606W standard library.
+\bibitem{orderstat} B. O'Neill. \href{https://doi.org/10.1007/s44199-025-00125-y}{The Distribution of Order Statistics Under Sampling Without Replacement}. J. Stat. Theory Appl., 24, 663--698, 2025.
+\bibitem{siddcc} M. Mohammadi et al. \href{https://arxiv.org/abs/2607.11090}{Why Low-Light Cameras Go Color Blind: Removing Color Bias in Raw Denoising}. 2026 preprint.
+\bibitem{scale} T. Lindeberg. \href{https://www.csc.kth.se/~tony/book-ch4.html}{Scale-Space Theory in Computer Vision}, ch. 4.
+\bibitem{sidd} A. Abdelhamed, S. Lin and M. Brown. \href{https://abdokamel.github.io/sidd/}{A High-Quality Denoising Dataset for Smartphone Cameras}. CVPR, 2018.
+\end{thebibliography}
+\end{document}

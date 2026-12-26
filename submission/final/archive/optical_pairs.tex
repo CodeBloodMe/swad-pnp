@@ -1,0 +1,159 @@
+\section{When do two neighbors suffice?}
+For $k=0$ write $\rho=1/(2s^2)$, and let $\mathcal B$ be the basic
+barycentric combinations using finite caps. For a positive center lower
+limit $q$ define the critical precision
+\[
+ \tau=\max\left(0,\ \max_{\lambda\in\mathcal B}
+ \frac{\log q-\sum_i\lambda_i\log U_i}{\sum_i\lambda_i\|p_i\|^2}\right)
+\]
+with empty inner maximum $-\infty$. By rearranging the envelope,
+exclusion holds exactly for $\tau>\rho$. A known optical sample therefore
+gives a \emph{lower} bound on admissible precision. Even many such
+one-sided examples cannot certify an upper bound on precision without
+another assumption. Taking their maximum is an empirical operating
+point, not a physical guarantee.
+
+\begin{proposition}[Sharp regime for opposite pairs]
+On the unit square lattice with all four axial unit neighbors capped,
+let $m$ be the smallest finite cap anywhere in the stencil. Put
+$L=\log(\max_{\|p_i\|=1} U_i/m)$. If
+\[
+                    L\le 2\rho/3 ,
+\]
+then the exact zero-deletion envelope is given by the better of the
+two axial unit pairs. The constant is best possible on the $5\times5$
+stencil, even allowing all opposite pairs as competitors.
+\end{proposition}
+\begin{IEEEproof}
+Subtract $\log m$ from each log cap and call the result $b_i\ge0$.
+Let $P$ be the smaller axial opposite-pair mean of $b_i$, so $P\le L$.
+Every axial $b_i$ is at least $(2P-L)_+$. Consider any basic combination
+other than a unit pair. It cannot contain an antipodal unit pair
+since that pair alone represents the origin. Write $p$ for its total
+unit mass and $R$ for its mean squared radius. We have $R\ge 2-p$.
+Also the unit vectors used are at most two orthogonal directions,
+so their weighted sum has norm at least $p/\sqrt{2}$. Cancellation
+and Cauchy--Schwarz imply $R\ge p+p^2/(2(1-p))$. Splitting at
+$p=2/3$ gives $R\ge4/3$.
+The saving on log caps relative to $P$ is bounded by
+\[
+ P-p(2P-L)_+\le L\max(1/2,1-p).
+\]
+This follows by maximizing the piecewise linear expression over
+$0\le P\le L$. For $p\ge1/2$ the extra radius cost
+$\rho(R-1)\ge\rho/3$ pays for this saving. For $p<1/2$ use
+$\rho(R-1)\ge\rho(1-p)$. Thus no combination beats $P+\rho$.
+For sharpness assign $b_i=0$ to $(1,0),(0,1),(-1,-1)$ and $L$
+elsewhere. Their equal-weight cost is $4\rho/3$. The best axial
+cost is $\rho+L/2$, and every other two-point support costs at least
+$2\rho$. For $L>2\rho/3$ all pairs lose.
+\end{IEEEproof}
+This is a sufficient test of equality for each patch, with a sharp
+uniform constant. Failure of the test alone never warrants rejection.
+The argument concerns the continuous spot model, not truncated kernels.
+\begin{figure}[!t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(240,111)
+\footnotesize
+\put(39,101){\makebox(0,0){(a) Local support}}
+\put(165,101){\makebox(0,0){(b) Worst-case gap}}
+{\color{black!30}
+\multiput(13,28)(25,0){3}{\line(0,1){50}}
+\multiput(13,28)(0,25){3}{\line(1,0){50}}
+\multiput(13,28)(0,25){3}{\circle*{3}}
+\multiput(38,28)(0,25){3}{\circle*{3}}
+\multiput(63,28)(0,25){3}{\circle*{3}}
+\multiput(143,24)(40,0){2}{\line(0,1){60}}
+\put(103,44){\line(1,0){80}}
+\put(103,84){\line(1,0){120}}}
+\put(38,53){\circle{8}}
+\put(38,53){\circle*{3}}
+\put(103,24){\line(0,1){65}}
+\put(103,24){\line(1,0){123}}
+\put(92,82){\makebox(0,0){$1$}}
+\put(92,44){\makebox(0,0){$1/3$}}
+\put(95,24){\makebox(0,0){$0$}}
+\put(143,15){\makebox(0,0){$2/3$}}
+\put(183,15){\makebox(0,0){$4/3$}}
+\put(223,15){\makebox(0,0){$2$}}
+\put(166,3){\makebox(0,0){Contrast $L/\rho$}}
+\put(121,75){\makebox(0,0){$G/\rho$}}
+{\color{optics}\linethickness{1.1pt}
+\put(13,28){\line(1,2){25}}
+\put(13,28){\line(2,1){50}}
+\put(38,78){\line(1,-1){25}}
+\put(13,28){\circle*{6}}
+\put(38,78){\circle*{6}}
+\put(63,53){\circle*{6}}
+\put(103,24){\line(1,0){40}}
+\put(143,24){\line(2,1){40}}
+\put(183,44){\line(1,1){40}}
+\put(143,24){\circle*{4}}
+\put(183,44){\circle*{4}}}
+\end{picture}
+\caption{The three highlighted neighbors in (a) have the center as their centroid. With equal low caps at those neighbors, this triangle can beat every pair. In (b) the exact worst-case axial gap is zero up to $L/\rho=2/3$ and changes slope again at $4/3$.}
+\label{fig:gap}
+\end{figure}
+\topic{Relation to discrete convexity.}
+Let $h$ equal $\log U_i$ at finite caps and $+\infty$ elsewhere.
+Then $H(J)$ at zero is precisely the lower compensated convex
+transform $\operatorname{co}[h+\rho\|\cdot\|^2](0)$ in the
+extended-data formulation of Zhang, Crooks and Orlando~\cite{cct}.
+Here $\operatorname{co}$ denotes the lower convex envelope.
+Mirebeau~\cite{mirebeau} already gives segment and triangle
+inequalities for convex extension of lattice values. Even the equal-weight
+triangle used above is an instance of that geometry. Discrete midpoint
+convexity also has a substantial theory~\cite{midpoint}. We study a
+different quantitative question within this framework. How much can the
+axial bound overestimate a single missing value when the other data
+are upper limits with known contrast?
+
+\begin{proposition}[Exact worst-case log gap]
+On the $5\times5$ stencil with four finite axial caps, let $A$ be
+the minimum log bound from the two unit pairs. At each fixed $L\ge0$,
+\[
+ \max(A-H(J))
+ =G(L,\rho)=\max\{0,L/2-\rho/3,L-\rho\}.
+\]
+\end{proposition}
+\begin{IEEEproof}
+For unit mass fraction $p\ge1/2$ the preceding savings and radius
+bounds give at most $L/2-\rho/3$ for nonaxial supports. For $p<1/2$
+they give at most $(1-p)(L-\rho)$, bounded above by
+$\max(0,L-\rho)$. Unit pairs themselves give no positive improvement.
+The preceding triangle construction attains at least $L/2-\rho/3$.
+Assigning normalized log caps $L$ to all four axial sites and zero
+to the four diagonals permits an opposite diagonal pair of cost
+$2\rho$, saving $L-\rho$. All remaining caps can have normalized
+log value $L$. The maximum therefore attains the upper bound shown in Fig.~\ref{fig:gap}.
+\end{IEEEproof}
+
+\begin{proposition}[Sharp conditional lower endpoint]
+Keep the axial normalized log caps and $m$ fixed. For axis $j=1,2$
+write $c_j$ for the smaller of its two normalized log caps. With $P$
+as above, the minimum possible $H(J)$ over all remaining caps is
+\[
+\begin{aligned}
+ B&=\log m+\rho+\min\{P,\rho,u,v\},\\
+ u&=(\rho+\min_j c_j)/2,\quad v=(\rho+c_1+c_2)/3.
+\end{aligned}
+\]
+\end{proposition}
+\begin{IEEEproof}
+Monotonicity places every nonaxial cap at $m$. Write the affine
+minorant in normalized coordinates as $\rho+z+\xi^\top p$. The
+axial constraints require $z\le P$ and then allow minimum absolute
+slope $(z-c_j)_+$ independently on each axis. The four diagonal
+constraints require $z+|\xi_1|+|\xi_2|\le\rho$. No other point limits
+the optimum. Indeed $z=0$ with zero slope is feasible, and for
+$z\ge0$ any point with maximum coordinate magnitude two has affine
+value at most $\rho+z+2(\rho-z)\le3\rho$, below its quadratic
+cost of at least $4\rho$. Expanding the positive parts gives the formula.
+\end{IEEEproof}
+For $q>0$, retain if $\log q\le B$, reject if $\log q>A$, and
+compute the full hull only between these thresholds. This exactly
+reproduces the envelope decision. With a missing axial cap use the full
+test. The formulas concern upper limits only. We checked the gap at
+12 contrasts with 4,560 support LPs and the lower endpoint with 512
+independent affine-minorant LPs. Numerical checks supplement the proofs.

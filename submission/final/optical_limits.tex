@@ -1,111 +1,2770 @@
 \documentclass[10pt,journal,letterpaper]{IEEEtran}
-\usepackage{amsmath,amssymb,booktabs}
-\usepackage{xcolor}
-\definecolor{optics}{RGB}{0,82,104}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
 \usepackage{fontspec}
 \setmainfont{texgyretermes}[
  Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How Bright Can a Missing Pixel Be? Sharp Optical Bounds with Unreliable Neighbors},pdfauthor={Anonymous}}
-\newtheorem{proposition}{Proposition}
-\newcommand{\topic}[1]{\par\smallskip\noindent\textit{#1}\enspace}
-\newcommand{\resulttable}[2]{\begin{table}[!t]\caption{#1}\label{#2}\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.14}}
+\hypersetup{pdftitle={How Bright Can a Missing Pixel Be? Optical Bounds with Unreliable Neighbors},pdfauthor={Krish}}
+\definecolor{accent}{RGB}{0,88,114}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\setlength{\emergencystretch}{1em}
+\title{How Bright Can a Missing Pixel Be?\\Optical Bounds with Unreliable Neighbors}
+\author{Krish}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{U_{\rm all}}
+\newcommand{\R}{\mathbb R}
+\colorlet{optics}{accent}
+\newcommand{\resulttable}[2]{\begin{table}[!t]\caption{#1}\label{#2}\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.14}}
 \begin{document}
-\title{How Bright Can a Missing Pixel Be?\\Sharp Optical Bounds with Unreliable Neighbors}
-\author{Anonymous Manuscript}
-\markboth{Image Processing \textperiodcentered\ Manuscript for Review}{Optical Bounds with Unreliable Neighbors}
+\markboth{Krish \textperiodcentered\ Optical Bounds with Unreliable Neighbors}{Optical Bounds with Unreliable Neighbors}
 \maketitle
 \begin{abstract}
-A positive sensor artifact can leave a valid but uninformative
-upper limit on optical intensity. We quantify the resulting
-ambiguity at a withheld central pixel. Given a finite response
-library, we derive the exact worst-case brightness ratio under
-sparse inflation of neighboring caps. One bank of nonnegative
-filters attains the optimum for every inflation budget.
-Knowing the budget cannot improve this factor once the
-budget reaches half the neighbor count rounded down.
-This threshold is sharp. On two Hubble response grids with eight neighbors
-the gain already disappears at two loose caps. The
-pointwise tight bound admits explicit optical witnesses or
-separating filters. On 480 science tiles it flagged 12,337
-labelled transients under an expanded response model, versus
-11,436 for separately calibrated geometric supports, with
-one unmarked warning each. On 600 additional tiles in two
-other filters the gain was 2,468 labelled flags with 15
-extra unmarked warnings. A mask-tuned scalar surpassed the
-program in one filter while excluding measured profiles.
-For a continuous Gaussian mixture
-model we additionally use lower limits. Counting individual
-faults instead of discarding whole pairs restores linear
-precision through four faults near a bounded two-source
-reference with accurate caps. The sharp exponent changes to
-two thirds at five. This improvement in worst-case precision
-did not yield additional labelled detections on 33 new
-ground-based exposures.
+A saturated or masked pixel may be consistent with several
+optical scenes. We ask how bright its unclipped signal can be
+when neighboring measurements can themselves be inflated.
+For mixtures of calibrated responses we distinguish the number
+of unreliable measurements in the observed scene from the
+number a bound must tolerate. Two order statistics determine
+the exact worst-case ratio. We derive its transition under
+calibration error and its high-flux limit with photon and read
+noise. A sharp bound on a calibration library can underestimate
+a center elsewhere. We characterize the smallest extension
+of an existing filter bank that preserves its decisions under
+optical superposition. On 288,990 withheld Hubble ACS response
+profiles, unrestricted optimization, the extension and separate
+filter rescaling underestimated nine, one and zero centers under
+the same spatial guard. On 2,246 unsaturated science targets
+the extension tightened the rescaled bound by about one percent
+at the median in each of two programs. On six previously unused
+WFC3 calibration bands the corresponding miss counts were 29,
+one and one. A geometric control had no misses on these grids.
+When only a blur floor is known, a common set of discarded
+lower readings gives linear stability through four faults near
+two-source scenes with accurate upper limits. The advantage over
+separate tests appeared on only two of 1,434 comparable peaks.
+The results quantify the cost of protection. Saturated charge
+remains unobserved.
+
 \end{abstract}
 \begin{IEEEkeywords}
-Optical imaging, robust estimation, point spread functions,
-sensor defects, inverse problems.
+optimal recovery, saturation, point spread functions, inverse problems, robust estimation
 \end{IEEEkeywords}
-\input{optical_price.tex}
-\input{optical_site.tex}
-\input{optical_site_results.tex}
-\section{Conclusion}
-Knowing the number of unreliable neighbors can help only
-while enough readings constrain both competing scenes. For valid but loose caps, measured optical profiles
-give both a computable limit and examples forcing it. A
-worst-case optimal bank can leave useful information unused
-on a particular image. The pointwise program exploits it.
-For a failed lower reading with an accurate cap, keeping the
-opposite endpoint changes the stability threshold. These
-results apply under different measurement assumptions.
 
-The principal experimental limitation is transfer. The
-pointwise program excluded held-out response profiles before
-the full library was supplied. Its advantage over calibrated
-controls is conditional on that library and the selected
-peaks. The next test should use independent short exposures
-for brightness reference, measure the local PSF at acquisition,
-and assess the cost of allowing only sources with a shared
-focus and position.
-\clearpage
-\appendices
-\input{optical_sharp.tex}
-\input{optical_pairs.tex}
-\input{optical_lower.tex}
-\input{optical_redundancy.tex}
-\input{optical_direction.tex}
-\input{optical_mass.tex}
-\input{optical_andor.tex}
-\input{optical_m45.tex}
-\input{optical_high.tex}
-\input{optical_validation.tex}
-\input{optical_lco.tex}
-\input{optical_stability_results.tex}
-\input{optical_transfer.tex}
-\input{optical_adaptive.tex}
-\input{optical_mass_results.tex}
-\input{optical_finite.tex}
+
+\section{Introduction}
+\label{sec:intro}
+A short exposure can reveal the core of a star whose center saturates
+in a longer exposure. Without the short image, a useful question is
+whether any plausible optical scene can be as bright as a proposed
+central intensity. The value of a neighboring pixel may itself be
+inflated by a transient event. Such a measurement can retain a valid
+upper limit while losing almost all precision. Knowing that only a few
+neighbors are affected sounds valuable. We determine when that
+information changes the best possible worst-case bound.
+
+Consider two explanations for the same observation. The dimmer source
+may need a few unusually large positive disturbances. The brighter
+source has less room for such disturbances, yet may need them at
+different sites. A universal upper bound must allow the brighter source
+even if it requires many disturbances. A known budget limits both
+explanations. We show that their compatibility is determined by the
+overlap of two intervals in a single unknown scale.
+
+\topic{Relation to prior work}
+Extremizing a functional over a feasible set is fundamental to
+conservative inference and optimal recovery
+\cite{stark,ettehad}. Cai and Low \cite{cai} distinguish coverage and
+performance classes using a between-class modulus for statistical
+confidence intervals. We study a deterministic, multiplicative loss
+with different budgets for the two explanations.
+
+The directed counts used below have a close precedent. Cassuto et
+al.~\cite{cassuto}, Definition~2 and Proposition~3, compare two discrete
+words under one-sided errors. At unit slack and a fixed pair of
+brightnesses our equal-budget compatibility test reduces to the same
+directed comparison without a magnitude limit. Sparse state estimation
+also uses the support of competing explanations \cite{fawzi}.
+Here the intensities are positive, the relative brightness is unknown,
+and both shapes range over a convex hull. Optimizing this continuous
+ratio leads to a sharp threshold for the value of the budget and a
+computable tolerance for response error. The counting argument, linear
+programming duality and feasible-set formulation are classical tools. Our contribution is the continuous-ratio optimization over a convex
+hull and the resulting certified transition.
+
+Optical rejection filters \cite{rhoads}, Laplacian edge tests
+\cite{lap} and learned detectors \cite{deep,kwon} aim to identify
+contaminated pixels. Sparse deconvolution \cite{bernstein} seeks
+source locations and amplitudes. For saturated stars, Anderson's
+hst1pass routine \cite{anderson} uses charge redistributed along
+columns to recover stellar flux. Total stellar flux and a single
+pre-clipping pixel mean are different quantities. Our input can
+exclude the entire central column. We require an upper bound on one
+optical sample. A lower measurement above that bound rules out the
+declared model but cannot identify the contaminant. A compatible
+optical mixture can coexist with a temporal artifact label.
+
+
+\topic{Information in the neighboring readings}
+A positive disturbance can make a reading useless as a lower
+limit while preserving it as an upper limit. We study two ways
+of using this asymmetry. With calibrated responses, we derive
+the optimal ambiguity factor, its sensitivity to calibration
+error and its high-flux limit. A second question arises when
+calibration changes. Which previous decisions can we preserve
+while protecting additional optical profiles? We derive the
+smallest extension compatible with superposition and examine
+its cost on two Hubble observing programs and a second camera.
+With only a Gaussian blur floor,
+we ask which combinations of neighboring intervals determine
+a tight ceiling. Counting the readings used in common by
+several constraints yields three stability regimes on a
+punctured square. We separate the precision of these bounds
+from the frequency with which they change a decision on camera
+data. The accompanying supplement documents the Hubble selection
+and sensitivity studies and a separate temporal-mask comparison.
+
+\section{A sharp limit on the value of budget information}
+\label{sec:model}
+Let $c>0$ be the pre-clipping mean signal at the target pixel.
+Divide every optical response by its positive central value.
+Write $V$ for the matrix of the resulting $d$ neighboring values
+$v^j\in(0,\infty)^d$, $1\le j\le N$. A nonnegative mixture has
+neighbor signal $cx$ with $x\in\V=\operatorname{conv}\{v^1,\ldots,v^N\}$.
+Indeed, the normalized weights are the fractions of the central
+signal contributed by individual components. Conversely every such
+combination is realizable by rescaling the components. The unknowns
+need not have equal total flux. This finite model may omit off-grid
+shifts, wings of distant stars or background structure.
+
+A cap is a positive finite upper limit. For a tightness factor
+$\gamma\ge1$ define the observations at budget $j$ by
+\[
+ \mathcal H_j(c,x)=
+ \{h\in(0,\infty)^d: cx\le h,\quad
+            \#\{i:h_i>\gamma cx_i\}\le j\}.
+\]
+A loose site can incur an arbitrarily large increase. Even there the
+upper limit must be valid. A depressed reading, trapped charge or an
+unrecognized clipped neighbor can invalidate the model. A missing
+coordinate can be removed by projecting the library and recomputing the
+budget on the remaining coordinates. With no usable cap the upper bound
+is infinite. Below $0\le k<d$ and $k\le\ell\le d$.
+
+A rule $U$ protects budget $\ell$ if $U(h)\ge c$ whenever
+$h\in\mathcal H_\ell(c,x)$. Its precision is evaluated on the smaller
+class with budget $k$. Define
+\[
+ D_{k,\ell}(\gamma)=
+ \inf_{U\ {\rm protecting}\ \ell}
+ \sup_{c>0,\,x\in\V,\,h\in\mathcal H_k(c,x)} U(h)/c.
+\]
+Protection is universal for $\ell=d$ and uses the known budget when
+$\ell=k$. Outside the protected class one may signal infeasibility.
+A false premise can invalidate the decision.
+
+\begin{theorem}[Two budgets]\label{thm:two}
+Write $a_{(j)}$ for the $j$th smallest of $a_i=x_i/y_i$ with
+$a_{(0)}=0$, and put $M_k=\max_{x,y\in\V}a_{(k+1)}$. Then
+\begin{equation}\label{eq:two}
+ D_{k,\ell}(\gamma)=\gamma
+ \max_{\substack{x,y\in\V\\a_{(d-\ell)}\le\gamma^2 a_{(k+1)}}}
+ a_{(k+1)} .
+\end{equation}
+In particular $D_{k,d}(\gamma)=\gamma M_k$. If $k+\ell\ge d-1$,
+$D_{k,\ell}=D_{k,d}$ for every library. For each smaller sum and each
+finite $\gamma$ there is a positive library with strict inequality.
+\end{theorem}
+
+\begin{IEEEproof}
+The largest center compatible at budget $\ell$ is the smallest
+protective answer. For fixed $h$ the possible centers are bounded above
+by positivity and compactness of $\V$. Any nonempty set of feasible
+positive centers has an attained maximum by taking a maximizing
+sequence and using the finite union of closed support constraints away
+from zero.
+
+Divide both explanations by the first center. The neighbor vectors
+become $x$ and $ry$, where $r>0$ is the center ratio.
+The smallest common limits are $h_i=\max(x_i,ry_i)$. Any increase
+can only consume more budget. Hence it is necessary and sufficient that
+\[
+ \#\{i:ry_i>\gamma x_i\}\le k,\qquad
+ \#\{i:x_i>\gamma ry_i\}\le\ell .
+\]
+Equivalently $a_{(d-\ell)}/\gamma\le r\le\gamma a_{(k+1)}$.
+Equality at a threshold consumes no budget. The largest upper endpoint
+of the nonempty intervals is \eqref{eq:two}. The set of eligible
+pairs is compact and contains $x=y$. If $d-\ell\le k+1$, every
+interval is nonempty.
+
+For sharpness let $\V$ be the segment between $\one$ and a vector $b$
+with $k$ entries $3/2$, one entry $2$, and $d-k-1$ entries
+$3\gamma^2$. The $k$ small coordinates have ratio at most $3/2$,
+the middle one at most two. Thus $M_k=2$ and equality requires
+$x=b$, $y=\one$. At these endpoints $a_{(d-\ell)}=3\gamma^2$ when
+$k+\ell<d-1$. No maximizing pair is eligible. Compactness gives strict
+inequality.
+\end{IEEEproof}
+
+In particular, knowing the budget offers no worst-case improvement
+from $k=\lfloor d/2\rfloor$ onwards. The sharpness example concerns
+arbitrary positive libraries. How early can the improvement disappear
+on a particular measured library?
+
+\section{A library-specific tolerance for response error}
+\label{sec:error}
+Suppose that, before mixing, each ratio is multiplied by an unknown
+factor in $[e^{-\epsilon},e^\epsilon]$, independently across coordinates
+and responses in the sense of a rectangular uncertainty set. This is
+a deterministic set, with no probability model. Competing explanations
+may choose different elements of that set. A shared optical state or
+known correlations can give a smaller set.
+
+Denote the perturbed pointwise maximum by
+$U_{\ell,\gamma,\epsilon}(h)$ and the associated minimax value by
+$D^\epsilon_{k,\ell}(\gamma)$. Write
+$\mathcal A_k=\{(x,y)\in\V^2:a_{(k+1)}=M_k\}$.
+
+\begin{theorem}[Allowance and calibration]\label{thm:allow}
+Let $\Gamma=\gamma e^{2\epsilon}$. On its feasibility domain,
+\begin{equation}\label{eq:reduction}
+ U_{\ell,\gamma,\epsilon}(h)=
+ e^\epsilon U_{\ell,\Gamma,0}(h),\qquad
+ D^\epsilon_{k,\ell}(\gamma)=D_{k,\ell}(\Gamma).
+\end{equation}
+The feasible domains of the two pointwise programs agree. The exact
+threshold for equality with unrestricted protection is
+\begin{equation}\label{eq:crit}\begin{gathered}
+ D^\epsilon_{k,\ell}(\gamma)=D^\epsilon_{k,d}(\gamma)
+ \quad\Longleftrightarrow\quad
+ \Gamma\ge \Gamma_{k,\ell}^{*},\\ \Gamma_{k,\ell}^{*}
+ :=\sqrt{\max\left(1,\min_{(x,y)\in\mathcal A_k}
+                            a_{(d-\ell)}/M_k\right)} .\end{gathered}
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+For fixed mixing weights the attainable profile coordinates range over
+the entire box $[e^{-\epsilon}x,e^\epsilon x]$.
+The endpoints bound any mixture. To realize an intermediate point,
+multiply every column in each coordinate by that coordinate's requested
+factor. Thus at a site required to be tight, some signal in the box can
+explain $h_i$ precisely when
+\[
+ e^{-\epsilon}cx_i\le h_i\le\gamma e^\epsilon cx_i .
+\]
+At a loose site only the first inequality remains. Substitute
+$c'=e^{-\epsilon}c$. The measurement class becomes exactly
+$\mathcal H_j(c',x)$ at factor $\Gamma$, simultaneously for both
+budgets. The pointwise maximum rescales and the ratio of two
+centers is unchanged. This proves \eqref{eq:reduction}.
+By \eqref{eq:two}, equality of the optima requires and suffices that
+at least one unrestricted maximizing pair pass the remaining
+inequality. The minimum over $\mathcal A_k$ is attained. Solving for
+$\Gamma$ proves \eqref{eq:crit}.
+\end{IEEEproof}
+
+The factor of two in the exponent is important. The lower end of the
+box protects against underestimating a center while its upper end
+relaxes the tightness requirement. In contrast, a scalar error common
+to both explanations cancels in their coordinatewise ratios.
+The threshold concerns maxima over patches. It does not imply equality
+at all observed $h$.
+
+
+\section{Computing and certifying the transition}
+\label{sec:algorithm}
+For observed caps, each candidate set $F$ of loose sites gives a
+linear program in nonnegative component masses. With zero response
+error the answer is
+\begin{equation}\label{eq:point}
+ U_{\ell,\gamma,0}(h)=
+ \max_{\substack{|F|=\ell,\,\lambda\ge0\\ V\lambda\le h\\
+ (V\lambda)_{F^c}\ge h_{F^c}/\gamma}}\one^\top\lambda .
+\end{equation}
+Here $V\lambda$ denotes the vector of neighboring signals. Padding $F$
+leaves all explanations with fewer loose sites eligible. The program
+with $\ell=d$ loses the lower constraints, so its answer $\U$ is
+independent of $\gamma$. By linear programming duality,
+\begin{equation}\label{eq:pointdual}
+ \U(h)=\min_{w\ge0,\, V^\top w\ge\one} w^\top h .
+\end{equation}
+A feasible mixture and a feasible filter bracket the answer without
+requiring the optimization software to be trusted for optimality.
+
+\subsection{Uniform filters and opposing witnesses}
+For a possible set $G$ of $k$ loose sites in the first explanation put
+\begin{equation}\label{eq:filter}
+ r_G=\min_{w\ge0,\,w_G=0,\,\one\le V^\top w\le b\one} b .
+\end{equation}
+Here and below $b$ is also optimized. Its linear programming dual
+maximizes $\one^\top p$ over $p,q\ge0$ with $\one^\top q=1$ and
+$(Vp)_{G^c}\le(Vq)_{G^c}$. Positivity and $k<d$ guarantee a finite
+optimum, at least one by taking $p=q$. Writing $x=Vq$ and
+$y=Vp/(\one^\top p)$, or scaling the weights of any $y$ up to the
+first binding coordinate, gives
+\[
+ r_G=\max_{x,y\in\V}\min_{i\notin G}x_i/y_i,
+ \qquad M_k=\max_{|G|=k} r_G.
+\]
+The second equality follows by discarding the $k$ smallest ratios.
+The minimum of $(w^G)^\top h$ over the filters solving
+\eqref{eq:filter} for all proper $G$ is protective. A filter ignoring
+the actual loose sites returns at most $\gamma c r_G$. This bank
+therefore achieves all unrestricted minimax values simultaneously.
+The pointwise bound \eqref{eq:pointdual} can only be tighter.
+
+To compute the protected value directly, fix $G,F$ of sizes
+$k,\ell$ respectively. Maximize $\one^\top p$ for $p,q\ge0$ with
+$\one^\top q=1$ and
+\begin{equation}\label{eq:paired}
+ (Vp)_{G^c}\le\gamma(Vq)_{G^c},\qquad
+ (Vq)_{F^c}\le\gamma(Vp)_{F^c}.
+\end{equation}
+These are exactly the two directed constraints of Theorem~\ref{thm:two}.
+The dual minimizes $b$ over $u,v\ge0$, $u_G=v_F=0$, with
+$V^\top(u-\gamma v)\ge\one$ and
+$V^\top(\gamma u-v)\le b\one$. At $\gamma=1$ only $w=u-v$
+matters. The filter in \eqref{eq:filter} now obeys $w_G\le0$,
+$w_F\ge0$, and has unrestricted signs elsewhere. The intersection
+$G\cap F$ has zero coefficients. Maximizing the optimal values over
+both supports gives $D_{k,\ell}$. Enumeration costs
+$\binom dk\binom d\ell$ programs, practical here because $d=8$.
+If the unrestricted optimum already passes the compatibility test,
+a single eligible pair and an unrestricted upper certificate suffice.
+
+\subsection{How to avoid a false transition from tied optima}
+One pair with a large ratio spread need not minimize the threshold
+in \eqref{eq:crit}. The following certificate tests whether we have
+accounted for all pairs.
+
+\begin{proposition}[Active responses]\label{prop:faces}
+For every $G$ attaining $M_k$, fix any optimizer $w$ of
+\eqref{eq:filter}. In its dual restrict $q$ to columns with
+$w^\top v^j=M_k$ and $p$ to columns with $w^\top v^j=1$.
+Impose
+\[
+ \one^\top q=1,\qquad \one^\top p=M_k,\qquad
+ (Vq)_i=(Vp)_i\quad (w_i>0).
+\]
+Retain nonnegativity and all the dual inequalities. The union of the
+images $(Vq,Vp/M_k)$ of these systems is exactly $\mathcal A_k$.
+\end{proposition}
+\begin{IEEEproof}
+For an unrestricted maximizing pair choose $G$ removing its $k$
+smallest ratios. Then $r_G=M_k$ and, for $p,q$ representing
+$M_k y,x$ respectively,
+\[
+ M_k\ge w^\top Vq\ge w^\top Vp\ge M_k .
+\]
+The extreme equalities force the stated column supports. Equality in
+the middle forces equality on every positive coefficient. Conversely
+every feasible pair has at least $d-k$ ratios at or above $M_k$ and
+hence attains the maximum.
+\end{IEEEproof}
+
+Full column rank of the displayed equalities on the retained columns
+proves uniqueness for that $G$. Otherwise, a trial $t\ge1$ passes the
+threshold test exactly when at least one retained system admits
+$(Vq)_{F^c}\le t^2(Vp)_{F^c}$ for some $|F|=\ell$. This follows by
+counting the ratios exceeding $t^2 M_k$. The monotone feasibility
+test permits bracketing even when the optimal face is not a point.
+
+\topic{A tied optimum}
+Let $d=2$ and $k=\ell=0$. The three columns are $(1,1)$,
+$(2,2)$ and $(2,8)$.
+The first coordinate forces $M_0\le2$. Pairing either of the last
+two columns with the first attains two. Using only the last one
+in \eqref{eq:crit} would suggest a critical factor of
+$\sqrt{8/2}=2$, yet the middle column certifies the true threshold
+of one. Now observe $h=(1,4)$ with $\gamma=1$. The universal answer
+is one, attained by the first column. A completely tight explanation
+must have second-to-first coordinate ratio four. Only the last
+column has this ratio, so the known-budget answer is $1/2$. Equal
+minimax values can coexist with a twofold pointwise difference.
+
+\subsection{Measured response grids}
+We used the Space Telescope Science Institute (STScI) ACS/WFC F606W
+focus libraries \cite{psf}. Each of the 18 pre-service and 20
+post-service focus planes has 90 spatial nodes. We took an
+eight-neighbor stencil one detector pixel apart, at stride four in
+the oversampled arrays. In each axis the central offsets in pixels
+were $\{-2,-1,0,1\}/4$, the expanded offsets $\{-6,\ldots,6\}/4$.
+Using even-indexed spatial nodes gave 27,360 and 288,990 columns.
+The expanded hull contains the central hull and permits more extreme
+brightness ratios. The grids are finite even though the physical
+shifts and focus are continuous.
+
+\begin{table}[!t]\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\centering
+\caption{Unit-slack minimax factors and critical effective allowance
+for a known budget. Values are rounded from rational factors and
+rational squared thresholds.}\label{tab:threshold}
+\begin{tabular}{@{}crrrcrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Central offsets}&&\multicolumn{3}{c}{Expanded offsets}\\
+\cmidrule{2-4}\cmidrule{6-8}
+$k$ & $M_k$ & $D_{k,k}(1)$ & $\Gamma^*_{k,k}$ &&
+$M_k$ & $D_{k,k}(1)$ & $\Gamma^*_{k,k}$\\
+\midrule
+0 & 2.241408 & 1.541179 & 1.311968 && 7.799606 & 7.376541 & 1.320783\\
+1 & 2.404943 & 2.237295 & 1.319444 && 10.829897 & 10.829735 & 1.047155\\
+2 & 2.834449 & 2.834449 & 1 && 15.960350 & 15.960350 & 1\\
+4 & 4.633712 & 4.633712 & 1 && 37.148582 & 37.148582 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The original binary32 samples were interpreted as rationals before
+division by the central sample. The verification checks 510 unsigned
+and 130 signed programs, with equal objective values on the two sides.
+For each grid and each $k=0,\ldots,7$, exactly one support won and the
+restricted equalities in Proposition~\ref{prop:faces} had full column
+rank. This yielded all 88 thresholds for $k\le\ell\le8$.
+Table~\ref{tab:threshold} illustrates two different notions of a
+small gain. At $k=1$ on the expanded grid, the unit-slack gain is
+already below 0.002 percent. Moreover it vanishes exactly once
+$\Gamma$ reaches about 1.0472. With $\gamma=1$ this takes only
+$\epsilon=\tfrac12\log(1.0472)\approx0.023$ of log response uncertainty.
+For central offsets the corresponding tolerance is about 0.139.
+For both grids equality holds from $k=2$ through $7$, earlier
+than the library-independent guarantee of $k=4$.
+
+A test on odd-indexed nodes illustrates the cost of trusting a finite
+grid. Using the expanded even-node library only, the pointwise bound
+fell below the unit center on 200 of 288,990 held-out profiles. Scaling
+by $\exp(0.025)$ still left 50 violations. Both geometric
+bounds defined below had none on that split. Optimality is therefore
+specific to the certified response grid. Section~\ref{sec:guard}
+addresses transfer across unseen nodes and bands.
+
+\section{The high-flux cost under photon and read noise}
+\label{sec:photon}
+So far the limits $h$ have been observed directly. Suppose instead that
+$h\in\mathcal H_j(c,x)$ is the unknown vector of mean electron counts.
+Independently across neighbors observe
+\[
+ Z_i=N_i+E_i,\qquad N_i\sim{\rm Poisson}(h_i),\quad
+ E_i\sim\mathcal N(0,\sigma_i^2),
+\]
+with independent counts and errors and fixed known read variances.
+In this model extra light adds to the Poisson mean. Negative defects,
+digitizer clipping and a deterministic write after readout do not
+generally follow this law.
+
+Fix $0<\alpha,\beta<1$ with $\alpha+\beta<1$. Require
+$\Pr_h\{U(Z)\ge c\}\ge 1-\alpha$ for all positive centers, shapes
+and means at protection budget $\ell$. At brightness $c$, define
+\[
+ R(c)=\inf_U\inf\{r:\ \sup_{x\in\V,\,h\in\mathcal H_k(c,x)}
+       \Pr_h\{U(Z)>rc\}\le\beta\},
+\]
+where the first infimum is over rules satisfying this coverage
+requirement. Thus $r$ limits how conservative the answer can be
+with high probability at the smaller budget. Armstrong and
+Koles\'ar \cite{armstrong} already optimize quantiles of excess
+length for one-sided intervals over different classes in Gaussian
+regression. We study a multiplicative criterion on unions of
+one-sided mean constraints with signal-dependent noise.
+
+\begin{theorem}[Noisy minimax limit]\label{thm:rate}
+For a fixed finite positive library and fixed budgets and allowance
+as in Theorem~\ref{thm:two}, there are constants $0<C_1\le C_2<\infty$
+such that for all sufficiently large $c$,
+\[
+ D_{k,\ell}(\gamma)+C_1 c^{-1/2}
+ \ \le\ R(c)\ \le\
+ D_{k,\ell}(\gamma)+C_2 c^{-1/2}.
+\]
+The upper bound is achieved in order by one rule independent of $c$.
+There is no upper bound on the amount of inflation at loose sites.
+\end{theorem}
+
+\begin{IEEEproof}
+Write $D=D_{k,\ell}(\gamma)$. Take a common unit-scale mean $h^*$
+from a maximizing pair in Theorem~\ref{thm:two}, with centers 1 and
+$D$. Compare the first explanation at mean $ch^*$ with the second
+scaled to mean $(1+t/\sqrt c)ch^*$ for fixed $t>0$. The Kullback--Leibler
+divergence in this order before adding read noise is
+\[
+ c\|\smash{h^*}\|_1\{t/\sqrt c-\log(1+t/\sqrt c)\}
+ \le t^2\|h^*\|_1/2 .
+\]
+Read noise cannot increase total variation. By Pinsker's inequality
+the total variation distance is at most $t\sqrt{\|h^*\|_1}/2$.
+Choose $t$ so this is strictly below $1-\alpha-\beta$.
+Coverage for the second explanation forces the first to return
+at least $cD(1+t/\sqrt c)$ with probability greater than $\beta$.
+This proves the lower bound with $C_1=Dt$.
+
+For the upper bound take $A=\sqrt{d/\min(\alpha,\beta)}$. Form
+the set of candidate means $h'$ satisfying, at every coordinate,
+\[
+ \left|\sqrt{h'_i+\sigma_i^2}
+       -\sqrt{\max(0,Z_i+\sigma_i^2)}\right|\le A .
+\]
+The true mean belongs to the set with probability at least
+$1-\min(\alpha,\beta)$ by Chebyshev's inequality and a union bound.
+Indeed the square-root discrepancy for $h_i$ is at most
+$|Z_i-h_i|/\sqrt{h_i+\sigma_i^2}$. Return the supremum of centers
+explaining a candidate mean at budget $\ell$, or zero for the empty
+set. This gives coverage. The intervals on means reduce to
+\eqref{eq:point} with their upper endpoints in the upper constraints
+and their lower endpoints divided by $\gamma$ in the lower ones.
+
+On the same event, true and candidate square roots are within $2A$.
+Since $\min_i h_i\ge c\min_{ij} V_{ij}$, squaring yields
+$(1-\eta)h\le h'\le(1+\eta)h$ with $\eta=K/\sqrt c<1/2$
+for a fixed $K$ and sufficiently large $c$. This relative estimate
+holds even at an arbitrarily inflated site. If $x$ and $y$ have
+centers $c$ and $rc$ respectively, and loose sets $G,F$, then
+\[
+ r y_i\le(1+\eta)\gamma x_i\quad(i\notin G),\qquad
+ x_i\le\gamma r y_i/(1-\eta)\quad(i\notin F).
+\]
+One site outside $G$ bounds $r$ uniformly by positivity. Both
+constraints of \eqref{eq:paired}, with $Vq=x$ and $Vp=ry$,
+therefore hold up to an additive $O(\eta)$, uniformly in both
+profiles. Multiply by an optimal pair of nonnegative dual
+multipliers $u,v$ from Section~\ref{sec:algorithm} and sum.
+To see the constant, let $M$ and $m$ be the largest and
+smallest entries of $V$ and $R=3\gamma M/(2m)$. Then $r\le R$.
+The first residual is at most $\eta\gamma M$ and the second
+at most $2\eta\gamma RM$. Dual feasibility gives
+\[
+ r\le D+\eta\gamma M(\|u\|_1+2R\|v\|_1).
+\]
+There are only
+finitely many support pairs, each with finite optimal multipliers.
+Taking their maximum proves the upper bound.
+\end{IEEEproof}
+
+The proof uses standard distributional testing and interval inversion
+\cite{chen,kuusela}. The specific conclusion is the leading
+two-budget factor and the matching order of its excess for this
+one-sided mean model. Existing Poisson minimax results for sparse
+reconstruction \cite{jiang} concern a different risk. We do not
+identify the optimal coefficient of $c^{-1/2}$. The theorem implies
+that the library threshold governs the leading term under noise.
+Above threshold the two risks may still differ at finite flux.
+
+\subsection{A practical simultaneous bound}
+The preceding Chebyshev construction is conservative. For universal
+protection let $\mathcal W$ be a fixed finite set of nonnegative
+filters with $V^\top w\ge\one$. For each $w$ fix finitely many
+$s$ with $0<s<1/\|w\|_\infty$. For $J$ total pairs set
+$q_i=-\log(1-sw_i)$ and use
+\begin{equation}\label{eq:lift}
+ U_{\rm dir}(Z)=\max\left(0,\min_{w,s}
+ \frac{q^\top Z+\tfrac12\sum_i\sigma_i^2 q_i^2+\log(J/\alpha)}{s}
+ \right).
+\end{equation}
+For every profile $x$ the exact identity
+\[
+ \sup_{h\ge cx}\log\mathbb E_h
+ \exp\!\left(sc-q^\top Z-\tfrac12\sum_i\sigma_i^2q_i^2\right)
+ =sc(1-w^\top x)
+\]
+follows by multiplying the Poisson and Gaussian transforms and
+taking $h=cx$. Thus the optical support test is necessary and
+sufficient for this exponential moment to be at most one uniformly
+in brightness. Markov's inequality and a union bound give
+$1-\alpha$ coverage. Filters using unavailable coordinates may be
+discarded while retaining the original $J$, with an empty minimum
+equal to infinity. This argument assumes the retained observations
+come from the specified model. It does not give conditional coverage
+after selecting bright targets.
+
+Affine estimation with exponential moments and choice of a bound
+using prior information have precedents \cite{juditsky,stanley}.
+Here the change of variables lets the same optical support audit
+serve both deterministic and noisy rules. The fixed finite bank is
+a computational alternative. The rate theorem does not assert its
+minimax optimality.
+
+\section{A withheld-center experiment with paired exposures}
+\label{sec:camera}
+The minimax result concerns the most ambiguous possible patch.
+We asked two empirical questions. How much smaller is the pointwise
+bound than simple bounds with the same optical protection? How much
+further can a credible tightness constraint reduce it? Only the first
+comparison was designated primary.
+
+\subsection{A saturated star}
+Consider the first full-well target in the held-out list, in NGC~6569
+at zero-based detector location $(1120,892)$. The recorded central
+value of 82,408 electrons is saturated. Withholding it and dropping the
+two adjacent sites in its column leaves the following rounded upper
+limits in electrons, in detector array order.
+\[
+ \begin{bmatrix}
+ 11934&\text{--}&20837\\
+ 36476&?&58127\\
+ 37521&\text{--}&48119
+ \end{bmatrix}.
+\]
+The pointwise maximum is 154,565 electrons, compared with 164,350
+from the geometric construction below. A separate exposure suggests
+137,540 electrons. Its empirical interval reaches approximately
+155,680 electrons. The smaller upper bound cuts through the interval.
+This is an unresolved measurement, even though the two estimators
+differ by nearly 10,000 electrons. The distinction matters whenever
+reference errors are comparable to the gain.
+
+\subsection{Data and separation of roles}
+We examined native, calibrated ACS/WFC frames from the Hubble Space
+Telescope (HST). A pair from program GO-10424 in F814W served only
+for development. Program GO-14074 \cite{cohen} provided 16 F606W
+fields. In each field we used the initial short exposure and the first
+following long exposure at the same commanded offset. We reserved
+visits 01, 09, 24 and 27 for calibration. All other 12 fields were
+retained for testing. The design and reference checks were recorded
+before scoring test targets. The nearest distance from these new
+pointings to the 15 older comparison pointings checked exceeded 95
+arcminutes. This tests new fields on the same instrument.
+
+Each input was a $320\times4096$ strip of chip 2 in an FLT data
+product. We used the science array in electrons and the corresponding
+data-quality (DQ) flags \cite{dq}, without registration or resampling.
+Target locations came from short-image local maxima and a fixed
+morphology screen. Long-exposure centers with flags other than
+full-well saturation (bit value 256) were excluded, including
+digitizer saturation. Flagged neighbors were removed. We also dropped
+the two vertical neighbors of a saturated center to reduce sensitivity
+to charge bleeding. The supplement gives the complete selection rules in Section~II.
+For 9,141 initial test peaks, 1,606 passed the short-image screen.
+Of these, 595 served as transfer stars and 575 became evaluation
+targets. The remaining peaks were outside the chosen spatial blocks
+or failed eligibility checks. All 540 unsaturated targets had eight
+usable neighbors. Of the 35 full-well targets, 28 had six, four had
+five and three had four.
+
+\topic{Reference construction}
+Let $s$ denote the short center after local background subtraction,
+$T$ the ratio of exposure durations and $b$ the long background from
+an outer annulus. Estimate the reference $P$ by
+\[
+ P=b+Ts\exp(\beta_0+\beta_1 g_y+\beta_2 g_x).
+\]
+The two $g$ values are first spatial moments of the eight
+background-subtracted short neighbors divided by $s$. They allow a
+first-order correction for a small exposure-dependent displacement.
+Each field has a separate robust fit to unsaturated transfer stars.
+Their columns have residues 0--38 modulo 96, separated from target
+columns with residues 50--84. Predictions use the long background,
+but exclude the target's long center and its eight immediate neighbors.
+The optical bound uses neither the short amplitudes nor this fit.
+The two calculations share a field and long-image conditions, so
+their errors may be correlated.
+
+For the 530 unsaturated targets among 552 calibration targets, take
+the empirical 95th percentile of $|\log(Y/P)|$, rounding the quantile
+index up, with $Y$ the withheld long observation. The radius
+$\delta=0.123883$ defines $[L,H]=P[e^{-\delta},e^\delta]$.
+This compares noisy readings. It is neither a simultaneous confidence
+set nor a calibrated interval for an unobserved saturated center.
+FSR-1735 had only seven eligible transfer stars, below the required
+15. We kept all ten of its bounds and marked eight unsaturated and
+two saturated references unavailable. No other field replaced it.
+
+\subsection{Estimators on equal inputs}
+For a neighbor value $z_i$ in electrons and header read noise $\sigma_r$
+we used working endpoints
+\[
+ \begin{gathered}s_i=5\sqrt{|z_i|+\sigma_r^2},\\
+ l_i=\max(0,z_i-s_i),\qquad h_i=\max(1,z_i+s_i).\end{gathered}
+\]
+The allowance approximates counting and read noise. It has no proven
+joint coverage for these processed frames. All three estimators use
+the same 577,980 expanded responses, pooling both spatial splits.
+We evaluated \eqref{eq:pointdual} by adding violated response constraints,
+then checked the final filter on every response and evaluated a
+matching feasible mixture. Across 1,127 calibration and test
+targets, the largest relative dual-to-primal gap was below
+$1.11\times10^{-10}$ in floating point.
+
+For comparison let $w$ be nonnegative barycentric weights with
+$\one^\top w=1$ and zero spatial first moment. Use the 12 minimal
+supports from opposite pairs and triangles on the eight neighbors,
+retaining only fully usable supports. Define
+\[
+ b_w=\max_j(-w^\top\log v^j),\quad
+ B(h)=\min_w \exp(w^\top\log h+b_w).
+\]
+The log acts componentwise on the support. For $h\ge cx$,
+concavity gives $w^\top\log h\ge\log c-b_w$. Thus every support
+protects all mixtures and $\U\le B$. A scalar Gaussian calibration
+replaces $b_w$ by $\rho w^\top R$, with $R_i$ the squared spatial
+radius and $\rho=\max_w b_w/(w^\top R)$ on the full stencil. Its
+bound $B_{\rm sc}$ satisfies $B\le B_{\rm sc}$. An empty minimum
+is infinite. The ordering is mathematical. Its size, the number of
+ambiguous outcomes and sensitivity to missing sites are empirical.
+
+\begin{figure}[!t]\footnotesize\setlength{\tabcolsep}{3pt}
+\centering
+\newcommand{\shrinkrow}[4]{#1 & #2 & #3 & \textcolor{accent}{\rule{#4pt}{5pt}}\\}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Field & Targets & Reduction (\%) & \makebox[120pt][l]{0\hfill 4\hfill 8}\\
+\midrule
+\shrinkrow{ESO-455-23}{34}{4.40}{66.03}
+\shrinkrow{ESO-455-49}{25}{6.29}{94.31}
+\shrinkrow{ESO-456-78}{75}{5.46}{81.96}
+\shrinkrow{ESO-520-21}{71}{6.64}{99.57}
+\shrinkrow{ESO-521-16}{46}{5.47}{82.11}
+\shrinkrow{ESO-522-1}{26}{5.59}{83.79}
+\shrinkrow{FSR-1735}{8}{6.64}{99.55}
+\shrinkrow{GCL-66.1}{36}{5.63}{84.41}
+\shrinkrow{GCL-80.1}{37}{5.92}{88.79}
+\shrinkrow{NGC-6569}{112}{5.94}{89.04}
+\shrinkrow{NGC-6638}{42}{6.18}{92.72}
+\shrinkrow{TON-2}{28}{6.30}{94.55}
+\bottomrule
+\end{tabular}
+\caption{Reduction in upper bound relative to the geometric rule
+on unsaturated targets. Each bar is $100(1-\exp m_f)$, where $m_f$
+is the field median of $\log(\U/B)$. FSR-1735 contributes to this
+comparison even though it lacks a brightness reference.}
+\label{fig:fields}
+\end{figure}
+
+\subsection{Field results}
+Of 532 unsaturated targets with references, 514 (96.6 percent)
+fell inside the interval. Median absolute log discrepancy decreased
+from 0.1218 for direct exposure scaling to 0.0380 after correction.
+The radius and pooled agreement passed the prespecified descriptive
+checks of at most 0.20 and at least 90 percent.
+
+For the primary endpoint we averaged the twelve field medians of
+$\log(\U/B)$, giving each field equal weight. The result was $-0.06053$,
+a ratio of 0.9413 (Figure~\ref{fig:fields}). Repeating the computation
+on 20,000 paired resamples of entire fields with seed 14074 gave
+a one-sided 95th percentile of $-0.05740$, or 0.9442. Leaving one
+field out gave log ratios from $-0.06194$ to $-0.05978$.
+The observed reduction cleared the planned five percent margin.
+Twelve fields within one observing program limit generalization.
+
+\begin{table}[!t]\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\centering
+\caption{Comparison to the exposure-transfer interval where available.
+A bound below $L$ contradicts the interval. One between $L$ and $H$
+leaves the comparison open. The last two columns summarize the
+bound divided by the reference prediction.}\label{tab:ref}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Center & Rule & $<L$ & $[L,H)$ & $\ge H$ & Median & 95th pct.\\
+\midrule
+Unsaturated & $\U$ &0&65&467&1.272&1.599\\
+$(n=532)$ & $B$ &0&22&510&1.355&1.774\\
+ & $B_{\rm sc}$ &0&4&528&1.396&1.821\\
+\midrule
+Full well & $\U$ &0&1&32&1.275&1.468\\
+$(n=33)$ & $B$ &0&0&33&1.366&1.809\\
+ & $B_{\rm sc}$ &0&0&33&1.384&2.664\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All methods produced finite bounds for all 575 targets.
+No pointwise bound fell below the withheld reading in 540 unsaturated
+cases. No bound fell below $L$ with a reference available
+(Table~\ref{tab:ref}). The pointwise rule more often ended inside
+the reference interval. All resampled differences in contradictions
+and nonfinite fractions are identically zero. These data cannot
+establish the proposed one-percentage-point safety margins.
+Full-well results extrapolate a transfer model trained on dimmer
+stars. The true central charge cannot be read from these long frames.
+
+\subsection{Does restricting the budget help on observed patches?}
+For complete stencils consider the second largest $h_i/l_i$, taking
+division by zero as infinity. If the intervals simultaneously contain
+the true signals, this is a sufficient allowance for $k=1$. Its
+median was 1.243. No target was below the even-grid threshold of
+1.0472. This is a scale comparison only. The data use a larger library
+and the theorem concerns a worst case.
+
+There is a direct test on the actual library. Let $\lambda^*$ attain
+$\U(h)$. If the second largest $h_i/(V\lambda^*)_i$ does not exceed
+$\gamma$, the same optimizer is feasible in \eqref{eq:point} for
+$\ell=1$. Consequently the two answers coincide. Failure of this
+sufficient test leaves open the possibility of another optimal
+mixture. Within numerical tolerance, 193 of 540 stored witnesses
+passed at their individual allowances and 151 passed at fixed
+$\gamma=1.25$.
+
+We also solved all eight restricted programs for the first complete
+unsaturated target of each test field, using its individual allowance.
+All 96 supports were feasible. The median restricted-to-universal
+ratio was 0.9985, with a minimum of 0.9786. On this 12-target
+exploratory sample, imposing the budget shifted the median bound by
+0.15 percent, compared with 5.9 percent from switching to the
+pointwise program. Neither the sample size
+nor the construction of the working intervals supports a claim of
+uniformly negligible gains.
+
+\section{Spatial transfer and a second observing program}
+\label{sec:guard}
+A protective filter on a finite library can exploit an unusually small
+response at one detector position. Only 12 of 45 omitted spatial nodes
+contributed to the 200 failures in Section~\ref{sec:algorithm}.
+A uniform multiplier penalizes every observation, even those that do
+not rely on those directions. We investigated a more selective change
+to the set of allowed filters, targeting the failure mode identified
+on the omitted F606W nodes.
+
+\subsection{Fix the directions, then test their support}
+We solved \eqref{eq:pointdual} on the 552 calibration patches of
+GO-14074 using only the even F606W nodes. The returned numerical
+filters gave 424 distinct vectors after exact duplicate removal.
+For a direction $w$ and positive uncertainty set $S$ use
+\[
+ b_S(w)=\min_{v\in S}w^\top v,\qquad
+ \widetilde w=w/b_S(w).
+\]
+For each focus $f$ and offset $p$ define a spatial lower envelope by
+$m_{fpi}=\min_{a\ {\rm even}} v_{fapi}$, where $a$ indexes detector
+position. For the guarded bank take $S$ to contain all eight rotations
+and reflections of every $m_{fp}$. Each original profile dominates
+one of these vectors. This normalized bank protects all nonnegative
+mixtures of profiles that dominate such vectors, even after additional
+positive increases. A small upward numerical margin of $10^{-10}$
+was included. The use of square symmetries broadens the uncertainty
+set without assuming the physical instrument has those symmetries.
+
+For a finite bank, checking a new set $T$ costs only dot products.
+With $B_{\mathcal W}(h)=\min_w\widetilde w^\top h$, its smallest
+uniform multiplier at least one for protection of $T$ is
+\[
+ \max\left\{1,\ \max_w b_S(w)/b_T(w)\right\}.
+\]
+Indeed the minimum over profiles and filters commutes, and a single
+failing profile witnesses necessity. Passing a support check suffices
+for all mixtures and for \eqref{eq:lift}. We used this identity to
+audit transfer, without rescaling on the test nodes.
+
+\begin{table}[!t]\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\centering
+\caption{Numbers of held-out profiles below a unit center.
+All rows use the same 424 directions. Only the even-node normalizer
+changes. Each band uses its own measured responses.}
+\label{tab:transfer}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Calibration & F606W & F435W & F814W\\
+\midrule
+Held-out profiles &288,990&136,890&243,360\\
+Even responses &41&3&67\\
+Spatial minima &5&3&11\\
+Spatial minima and symmetries &0&0&1\\
+Spatial and focus minima with symmetries &0&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:transfer} separates two effects. Keeping a finite
+set of directions reduced the F606W count from 200 to 41. The
+guard eliminated the remaining misses, with minimum bound 1.00874.
+Simply replacing the original profiles by their spatial lower
+envelopes and reoptimizing over unrestricted directions still missed
+106 of the original 200. The guarded bank gave minimum 1.01086 in
+F435W but 0.99809 in F814W. After observing the latter failure we
+also minimized over focus independently in each coordinate at fixed
+offset before taking the eight symmetries. The resulting broader
+guard had minimum values 1.03840, 1.04187 and 1.01265 across the
+three bands. This last comparison is post hoc. The result certifies
+the sampled profiles numerically and does not extend to arbitrary
+unmeasured responses.
+
+\subsection{An additional exposure study}
+For each calibrated direction in \eqref{eq:lift} we took
+$s=2^{-j}/\|\widetilde w\|_\infty$ for $j=1,\ldots,7$,
+so $J=2968$. We set $\alpha=8\Phi(-5)$, where $\Phi$ is the
+standard normal distribution function. This matches the nominal
+union budget of eight one-sided Gaussian tails. It does not validate
+the original five-noise-unit plug-in intervals. A matched control
+applies the same construction to eight coordinate directions to
+bound individual means ($J=56$), then applies the calibrated bank
+to those upper endpoints. The same servicing era or pooled
+library is used within each paired comparison.
+
+We obtained twelve additional pairs from GO-10775 \cite{survey},
+a different observing program from GO-14074. From the first 16
+ordered visits we excluded 06--09 that were present in the earlier
+mask study. All remaining first F606W short and following long
+frames had matching commanded offsets. The earlier extraction
+and transfer rules were applied unchanged. We retained 1,706
+unsaturated and 15 full-well targets. Three unsaturated PALOMAR1
+targets lacked references because only three transfer stars were
+available. The exposure-transfer radius was kept fixed across
+programs as a diagnostic.
+
+Among the 1,703 available unsaturated references, 1,668 withheld
+readings fell within the earlier interval. These observations predate
+the servicing era of GO-14074. Neither program supplies ground truth
+for the charge in a saturated center.
+
+\begin{table}[!t]\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}
+\centering
+\caption{Median paired ratios on unsaturated targets. Denominators
+are the original geometric ($B$) and pointwise ($\U$) bounds using
+five-noise-unit limits. The noise rules use \eqref{eq:lift}. Larger
+ratios mean looser bounds.}\label{tab:pairednew}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{GO-14074 ($n=540$)}&
+\multicolumn{2}{c}{GO-10775 ($n=1706$)}\\
+Rule & vs.\ $B$ & vs.\ $\U$ & vs.\ $B$ & vs.\ $\U$\\
+\midrule
+Original $\U$ &0.9418&1&0.9329&1\\
+Pooled directions &0.9314&0.9926&0.9220&0.9904\\
+Era-specific directions &0.9280&0.9891&0.9174&0.9870\\
+Spatial guard &0.9949&1.0543&0.9677&1.0389\\
+Spatial and focus guard &1.0225&1.0862&1.0011&1.0764\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:pairednew} uses the pooled median of paired log
+ratios, exponentiated. For GO-14074 this gives 0.9418 for
+$\U/B$. The primary statistic of 0.9413 gives each field equal
+weight and first takes a median within each field.
+The pooled rule uses all nodes and both eras for normalization.
+The era-specific rule uses all nodes of the applicable era. On the
+additional fields the pooled directional rule reduced the median
+paired bound by 0.96 percent relative to the original pointwise
+program. Against the per-coordinate noise control with the same
+directions it reduced the bound by 2.93 percent. The spatial guard
+also improved on its matched control by 2.79 percent, at a cost of
+3.89 percent in median bound size relative to the original program.
+Extending protection independently across focus planes brought the
+median ratio to parity with the geometric rule (1.0011 on GO-10775). These changes are in bound
+size, without a demonstrated improvement in coverage.
+
+All four directional rules were finite on every unsaturated target
+in both programs. None fell below a withheld unsaturated reading.
+For GO-10775, 362 pooled and 154 spatially guarded bounds ended
+inside the reference interval, compared with 316 for $\U$.
+No finite directional answer fell below the lower reference endpoint.
+Three of 35 and one of 15 full-well targets respectively had no
+applicable direction. The original pointwise program returned finite
+answers for all of them. Missing directions count as abstentions.
+The directional calculations apply an ideal count model to processed
+FLT data. Flat-field corrections, background subtraction, correlated
+readout and selection can invalidate its assumptions. The observed
+counts do not establish the nominal tail probability.
+
+\subsection{Separating the cost of protection from the cost of a finite bank}
+The comparison with the pointwise program changes both the
+calibration set and the noise rule. We therefore made two
+retrospective comparisons. In each one the competitors must
+protect the same set $S$ of rotated and reflected spatial
+minima. We used the original 424 directions throughout the
+first comparison and allowed arbitrary nonnegative filters
+in the second.
+
+\topic{A matched uniform correction}
+Let $E$ be the even profiles and $d_w=b_E(w)/b_S(w)\ge1$.
+For $A=E,S$, denote by $V_A$ the noisy bound in
+\eqref{eq:lift} with direction $w/b_A(w)$ and the same seven
+relative scales per direction. Use the same mask and tail
+budget for each bank. Let $V_{E,w}$ be the minimum for that
+direction alone, with the full multiplicity penalty retained.
+For a nonempty set of usable directions,
+\[
+ V_S=\min_w d_w V_{E,w},\qquad
+ V_E\le V_S\le (\max_w d_w)V_E .
+\]
+Indeed multiplying a direction by $d_w$ divides its scale
+$s$ by $d_w$. The product $sw$ in the transform is invariant
+under this rescaling, so the numerator is unchanged and the
+whole candidate is multiplied by $d_w$. Taking positive parts
+and minima proves the identity. The right endpoint is the
+smallest common inflation making every direction satisfy
+the optical support constraint on $S$. The left endpoint
+uses only $E$ and need not protect $S$. Thus this comparison
+isolates the benefit of scaling each direction separately.
+It makes no optimality claim over other confidence procedures.
+
+\topic{An unrestricted control}
+With the same five-noise-unit caps $h$ for both methods we
+also solved
+\[
+ U_S(h)=\min_{a\ge0}\{a^\top h:a^\top v\ge1,\ v\in S\}.
+\]
+Weights on missing coordinates are zero. By duality this is
+the sharp upper endpoint for mixtures of the lower envelopes
+themselves. They can be more adverse than any physical response.
+The restricted bank bound $B_{\mathcal W}(h)$ is at least
+$U_S(h)$. Their ratio measures the cost of the direction
+restriction alone. This second comparison uses deterministic
+caps, so optimizing the direction after observing the patch
+does not invoke a simultaneous noise guarantee.
+
+\topic{Why restricting filters can prevent a miss}
+Let $T$ be a finite set of new unit-center responses. The
+smallest common correction of $U_S$ that protects their
+mixtures is
+\[
+ \max\{1,1/\min_{v\in T}U_S(v)\}.
+\]
+Necessity follows by testing individual profiles. Sufficiency
+follows because the minimum of nonnegative linear functionals
+is positively homogeneous, monotone and superadditive.
+Equivalently $U_S(v)\ge1$ exactly when $v$ dominates a convex
+combination of profiles in $S$. Indeed the primal optimum then
+has mass at least one and can be scaled down to one. In the
+opposite direction the combination itself is feasible.
+For a finite bank one need only check the selected supporting
+inequalities. The inclusion of the two acceptance regions can
+be strict even for measured responses.
+
+In the ACS comparison the same 51,376 constraints define
+both rules. The full-grid calculation below tests whether
+restricting the filters helps on profiles outside this set.
+\topic{Selecting a smaller bank with one multiplier}
+The most demanding direction needs a factor of 2.257, while
+the median factor is 1.087. Applying the maximum to the entire
+bank gives a weak baseline. A stronger control may drop costly
+directions. For every distinct cutoff $d$ we kept precisely
+those directions with $d_w\le d$, multiplied their even-node
+filters by $d$ and used seven scales with $J$ recomputed for
+the retained count. For a fixed inflation this is the largest
+eligible subset. We chose the cutoff minimizing mean log bound
+on the 552 calibration stars, assigning infinite cost to an
+abstention. The selected factor 1.16148 retained 345 filters.
+We do not claim optimality over arbitrary subsets.
+
+\resulttable{Cost of optical protection. Entries are median paired changes in percent, with twelve fields per program. Negative values mean a tighter numerator.}{tab:costnew}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Numerator relative to comparator & GO-14074 & GO-10775\\
+\midrule
+\multicolumn{3}{l}{Identical deterministic caps}\\
+Restricted bank vs.\ $U_S$ & $+1.14$ & $+1.19$\\
+$U_S$ vs.\ original $\U$ & $+4.60$ & $+3.15$\\
+\midrule
+\multicolumn{3}{l}{Same nominal noise budget}\\
+$V_S$ vs.\ $V_E$ & $+6.10$ & $+4.96$\\
+$V_S$ vs.\ full uniform bank & $-52.99$ & $-53.49$\\
+$V_S$ vs.\ selected subset & $-8.82$ & $-9.71$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:costnew} uses the 540 and 1,706 unsaturated
+targets. Each entry is $100(\exp(\operatorname{median}
+\log(U_1/U_2))-1)$ for the indicated bounds. The selected
+subset returned finite results for all these targets.
+The individually scaled bank improved on that control in
+every field by median amounts ranging from 7.34 to 9.35
+percent in GO-14074 and 8.96 to 12.66 percent in GO-10775.
+These reductions compare methods protecting the same $S$.
+
+Against the original pointwise program the spatially guarded
+noise bound was looser in all 24 fields. Field medians rose by
+4.28 to 7.10 percent and 0.81 to 4.68 percent, respectively.
+Against the geometric rule it was tighter in eight of twelve
+fields in GO-14074 and all twelve in GO-10775. Thus a gain
+against the common-factor control does not imply a gain over
+the original program.
+
+For $U_S$ we checked primal and dual witnesses on all 2,296
+targets, including the 50 full-well cases. The maximum relative
+gap was below $1.2\times10^{-10}$ in floating point. All 50
+had finite deterministic answers. None of the unsaturated
+readings exceeded $U_S$. The matched comparisons were designed
+after inspecting earlier results. The fields share an instrument
+and the target counts do not represent independent cameras.
+\subsection{The smallest extension that preserves an existing bound}
+\label{sec:completion}
+Suppose an instrument team has already accepted every patch
+consistent with a calibrated bank. It now supplies additional
+unit-center profiles $S$. Reoptimizing over $S$ can reverse
+a previous acceptance. Rescaling each filter separately preserves
+it, but may give up more precision than necessary. What is the
+smallest bound that preserves the old decisions, accepts the new
+profiles and respects optical superposition?
+
+Let $A$ have rows $a^\top=w^\top/b_E(w)$, and write
+$B_E(h)=\min_a a^\top h$ for the deterministic bank.
+In this subsection $S$ also denotes the matrix whose columns
+are the additional profiles. Take finite $h\ge0$. For a fixed
+mask first project the profiles onto available sites and keep
+only filters supported there. Assume at least one filter remains.
+
+\begin{proposition}[Preserving a bank under superposition]
+\label{prop:completion}
+Among monotone, positively homogeneous, superadditive bounds
+$C$ satisfying $C\ge B_E$ and $C(v)\ge1$ for every column
+$v$ of $S$, the pointwise smallest is
+\begin{equation}\label{eq:extend}
+\begin{aligned}
+ C_*(h)&=\max_{p\ge0,\ Sp\le h}
+ \{\one^\top p+B_E(h-Sp)\}\\
+ &=\min_{w,\lambda}\{w^\top h:S^\top w\ge\one,\\
+ &\qquad w\ge A^\top\lambda,\ 
+ \lambda\in\Delta\},
+\end{aligned}
+\end{equation}
+where $\Delta$ is the simplex on the retained rows.
+For the spatial guard let $B_S$ be the same bank with each
+row scaled by $d_w$. Then
+\[
+ \max\{U_S(h),B_E(h)\}\le C_*(h)\le B_S(h).
+\]
+\end{proposition}
+\begin{IEEEproof}
+An admissible $C$ must dominate the sum of the masses in
+any new mixture and the old ceiling on the remaining budget
+$h-Sp$. This gives the first lower bound in \eqref{eq:extend}.
+Replace $B_E(h-Sp)$ in the maximum by a free variable $t$
+subject to $t\one\le A(h-Sp)$. Dual multipliers $\lambda$
+of these inequalities sum to one. The multipliers $u$ for
+$Sp\le h$ are nonnegative. Setting $w=u+A^\top\lambda$
+gives the displayed dual. Feasibility and boundedness follow
+from positivity of the profiles and the finite cap vector.
+The dual minimum of nonnegative linear forms is monotone,
+homogeneous and superadditive. The choices $p=0$ and a
+single unit mass give the two required protections.
+Removing the constraint involving $A$ yields $U_S$. Each
+individually rescaled row is feasible because $d_w\ge1$.
+\end{IEEEproof}
+
+For instance take $A=I_2$, $S=\{(1,1),(1/2,2)\}$ and
+$h=(1,3/2)$. Separate rescaling gives $3/2$. The convex
+combination $(2/3,1/3)$ gives $7/6$, attained by mass $1/3$
+on the second profile and residual $(5/6,5/6)$. This is an
+application of classical convex analysis and LP duality
+\cite{boyd}. Its role here is to distinguish preservation
+of an entire optical decision rule from protection of its
+original calibration profiles alone. The result applies to
+deterministic caps. Optimizing a noisy filter after seeing the
+counts would require a separate simultaneous guarantee.
+
+\subsection{Full-grid tests and transfer to a second camera}
+\label{sec:fullgrid}
+We extended the comparison beyond the 200 selected failures.
+To check a block of unit-center responses, first solve $U_S$
+at the coordinatewise minimum of the block. A feasible mixture
+of mass at least one certifies all its members by monotonicity.
+Otherwise bisect along the largest logarithmic range until a
+block passes or a singleton remains. We start with one block
+per source offset. A feasible dual filter returning less than
+$1-10^{-8}$ certifies a miss. We retained feasible mixtures
+and filters for replay. All cases resolved. The ACS F606W
+comparison needed 451 terminal blocks for 288,990 profiles.
+By Proposition~\ref{prop:completion}, only $U_S$ misses need
+a second solve to classify $C_*$. We designed this extension
+after the first spatial-transfer experiments.
+
+We also evaluated STScI standard WFC3/UVIS libraries
+\cite{uvis}, excluding the previously explored F606W product.
+We kept the 424 directions learned on ACS and recalibrated
+their normalizations from each band's even positions.
+For each of the 56 fiducial arrays of size $101\times101$
+sampled at four times the detector resolution, we used the
+same 169 offsets as for ACS. The 28 odd positions supplied
+4,732 positive profiles per band. We retained the nominal
+center even where the largest subpixel sample was displaced
+in F336W. The spatial minimum now
+uses a single plane. Of eight planned bands, six standard
+files were available. F475W and F625W were unavailable.
+We then added the four remaining listed products separately.
+The geometric control uses the barycentric weights in
+Section~\ref{sec:camera} recalibrated on $S$. It was added
+after the planned comparisons. All directions, control
+definitions and numerical checks are supplied with the data.
+
+\resulttable{Underestimates of a unit center. The horizontal groups separate the development camera, six planned UVIS bands and four exploratory bands. The final column is the median ratio of the restricted bank to the matched geometric ceiling.}{tab:gridall}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Band & $B_E$ & $U_S$ & $C_*$ & $B_S$ & Ratio\\
+\midrule
+ACS F606W & 41 & 9 & 1 & 0 & 0.9416\\
+\midrule
+F275W & 20 & 8 & 0 & 0 & 0.8743\\
+F336W & 29 & 15 & 0 & 0 & 0.8707\\
+F438W & 16 & 1 & 0 & 0 & 0.8603\\
+F555W & 2 & 5 & 1 & 1 & 0.9144\\
+F775W & 3 & 0 & 0 & 0 & 0.9961\\
+F814W & 0 & 0 & 0 & 0 & 0.9989\\
+\midrule
+F225W & 42 & 13 & 2 & 0 & 0.8941\\
+F390W & 19 & 4 & 0 & 0 & 0.8617\\
+F467M & 18 & 15 & 1 & 1 & 0.9123\\
+F850L & 0 & 0 & 0 & 0 & 0.9902\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unrestricted program missed nine ACS profiles at two
+positions, all within the original 200. Its smallest value
+was 0.899965. The intermediate
+rule missed one, with value 0.999610. On the six planned
+WFC3 grids the unrestricted, intermediate and restricted
+rules missed 29, one and one profiles, respectively
+(Table~\ref{tab:gridall}). On F555W the restricted bank
+gave a minimum of 0.978212. A separate F467M miss reached
+0.987626. Both the uniform correction and the geometric
+control passed every profile in this table. These results
+do not support universal transfer of the restricted bank.
+The related offsets and positions in an empirical library
+are neither independent stars nor independent measurements
+of saturated charge.
+
+\topic{Price on the same exposures}
+We applied \eqref{eq:extend} to the original five-noise-unit
+caps on all 2,246 unsaturated targets. Three had incomplete
+neighborhoods. We kept the same masks for all comparisons.
+The largest relative primal--dual gap was below $2.1\times
+10^{-7}$. Relative to $B_S$, $C_*$ reduced the median paired
+bound by 1.09 percent in GO-14074 and 1.14 percent in
+GO-10775. It reduced the bound by more than $10^{-5}$ in
+relative units on 540 of 540 and 1,629 of 1,706 targets.
+It agreed with $U_S$ to that tolerance on 422 and 1,183
+targets, respectively. None of the three rules fell below
+any withheld unsaturated reading. The comparisons measure
+the effect of preserving the old bank on a common set of
+inputs. They do not estimate a physical false-alarm rate.
+
+We also recalibrated the twelve geometric supports using
+the same $S$ and the same inputs. The median paired reductions
+relative to this control were 3.59 and 4.07 percent for
+$B_S$, and 4.89 and 5.35 percent for $C_*$. In each program
+one $C_*$ ceiling exceeded the geometric ceiling by more
+than $10^{-5}$ in relative units. The geometric control
+avoided the grid misses at the cost of wider typical bounds.
+This comparison differs from Table~\ref{tab:pairednew},
+where both the calibration and the noise construction change.
+
+\topic{Using the bound}
+The released routine evaluates the restricted spatial bank
+on eight upper limits in detector order. It reports the
+winning filter or abstains if none is supported. For the
+rounded NGC~6569 limits in Section~\ref{sec:camera}, 26
+filters remain and $B_S$ is 156,406 electrons. This differs
+from the original pointwise result because both the optical
+set and the allowed directions have changed. The example
+does not establish the unknown incident charge. When the
+calibration grid itself must be covered, first check each
+filter on that grid and rescale it if necessary. Any claim
+for further unmeasured profiles needs an additional optical
+assumption.
+\section{From a response library to a blur floor}
+\label{sec:bridge}
+The finite model uses calibration data to constrain the ratios
+between neighboring signals and the missing center. What can we
+still infer without a calibrated library? Write $f$ for a possible
+optical scene and $l_i,h_i$ for neighbor endpoints. For any optical
+class $\mathcal F$ consider the same optimization,
+\[
+\begin{aligned}
+ \sup_{f\in\mathcal F,\,|F|\le\ell}\quad & f(0)\\
+ \text{subject to}\quad & f(p_i)\le h_i \quad\text{for all }i,\\
+ & f(p_i)\ge l_i \quad\text{for }i\notin F .
+\end{aligned}
+\]
+For the library, setting $f(p_i)=cx_i$, $h_i$ equal to the
+observed cap and $l_i=h_i/\gamma$ recovers the feasible set
+in Theorem~\ref{thm:two}. With general intervals the same
+set $F$ still has to explain every discarded lower reading.
+This matters when several optical constraints share a pixel.
+
+We now replace the library by a known lower bound on blur.
+We first solve the problem with upper limits alone, then derive
+necessary inequalities when lower limits are available. The
+resulting tests protect arbitrary positive mixtures. We study
+their precision near two-source scenes with small endpoint
+errors. This is a local stability question. The minimax ratio in
+Section~\ref{sec:model} allows unbounded increases at loose sites.
+The two calculations therefore address different regimes of the
+same missing sample problem.
+
+\subsection{A sharp one-sided test with unreliable neighbors}
+\label{sec:capmain}
+Consider a nonnegative
+mixture of untruncated Gaussian spots in the plane with arbitrary
+centers and covariance matrices $\Sigma\succeq s^2 I$, $s>0$.
+Assume finite intensities at the stencil. This family also includes
+integration over identical translated nonnegative pixel apertures
+by mixing shifts. Our competing class allows arbitrary spot mixtures.
+A known nonzero aperture restricts that class, so an extremizer
+need not be realizable through that particular aperture.
+Here $s$ is a lower bound on the narrowest standard deviation, not the
+mean width. Retain only positive finite neighbor caps $U_i$ at offsets
+$p_i$ from the origin. Saturated neighbors supply no cap. Positive
+additive defects preserve caps after allowing for bounded readout error.
+In this subsection only, up to $j$ caps may be arbitrarily wrong.
+
+\begin{proposition}[Exact maximum under cap failures]
+Set $b_i=\log U_i+\|p_i\|^2/(2s^2)$. For retained indices $J$, let
+\[
+ H(J)=\min_{\lambda\in\Lambda_J}\sum_{i\in J}\lambda_i b_i ,
+\]
+where $\Lambda_J$ consists of nonnegative weights on $J$ with
+$\sum_i\lambda_i=1$ and $\sum_i\lambda_i p_i=0$,
+with empty minimum $+\infty$. The largest possible log intensity at
+the center, in the supremum sense, is
+$H_j=\max_{|D|\le j} H(J\setminus D)$.
+It is finite exactly when every deletion of up to $j$ offsets leaves
+the origin in the convex hull. Every finite optimum is achieved by a
+single isotropic spot. A center lower edge $q>0$ rules out optical
+origin exactly when $\log q>H_j$ under these one-sided observations.
+\end{proposition}
+\begin{IEEEproof}
+For nonzero intensity $f$, $g(p)=\log f(p)+\|p\|^2/(2s^2)$ is convex.
+Indeed the adjusted logarithm of each component has Hessian
+$s^{-2}I-\Sigma^{-1}\succeq0$, and H\"older's inequality preserves
+log convexity of their positive sum or integral. This is the familiar
+Gaussian log-semiconvexity mechanism~\cite{loghessian}.
+Jensen gives $g(0)\le H(J)$. Conversely the LP maximizing $t$ under
+$t+v^\top p_i\le b_i$ has this barycentric dual. The primal is feasible,
+so a missing convex combination gives unboundedness. Every feasible
+affine minorant yields the physical spot
+$f(p)=\exp(t+v^\top p-\|p\|^2/(2s^2))$, centered at $s^2v$ with
+unrestricted amplitude. LP duality and taking the union over deletions
+give the result. Scaling down attains every smaller positive value.
+\end{IEEEproof}
+
+\topic{Exact search and interpretation}
+An optimal basic combination has at most three positive weights in two
+dimensions. Any deletion improving the bound must hit this particular
+support, since otherwise its certificate survives. Thus recursively
+branching only on that support suffices, with at most $3^j$ leaves.
+For $j=1$ the $5\times5$ implementation enumerates 380 basic supports
+and re-evaluates at most three deletions. Of these, 20 are two-point supports. Twelve are symmetric pairs
+$\{p,-p\}$. Eight pair an inner offset with the opposite offset
+at twice the distance. The other 360 are triangles.
+For the cross alone the
+zero-deletion bound is $\exp(1/(2s^2))$ times the smaller geometric
+mean across the two opposite pairs. A triangle can strictly improve on
+every pair. Give offsets $(1,0),(0,1),(-1,-1)$ adjusted caps $b_i=0$
+and all others $b_i=2$. Equal weights yield zero while every opposite
+pair gives at least one. Under a positive additive fault, the exact
+minimum required excess for a center with lower edge $q$ is
+$(q-\exp H_j)_+$, by the scaling argument. None of these sharpness
+claims applies after reinstating neighbor lower limits, bounding source
+locations or replacing the continuous PSF by a truncated stencil.
+
+Optimization with a limited number of violated constraints is an
+established problem~\cite{violations}. The specific claim here is
+physical attainability of the upper envelope for this optical class,
+including its realization by one spot. Neither the general optimization
+principle nor log-semiconvexity is claimed as new.
+
+\subsection{When do two neighbors suffice?}
+For $j=0$ write $\rho=1/(2s^2)$, and let $\mathcal B$ be the basic
+barycentric combinations using finite caps. For a positive center lower
+limit $q$ define the critical precision
+\[
+ \tau=\max\left(0,\ \max_{\lambda\in\mathcal B}
+ \frac{\log q-\sum_i\lambda_i\log U_i}{\sum_i\lambda_i\|p_i\|^2}\right)
+\]
+with empty inner maximum $-\infty$. By rearranging the envelope,
+exclusion holds exactly for $\tau>\rho$. A known optical sample therefore
+gives a \emph{lower} bound on admissible precision. Even many such
+one-sided examples cannot certify an upper bound on precision without
+another assumption. Taking their maximum is an empirical operating
+point, not a physical guarantee.
+
+\begin{proposition}[Sharp regime for opposite pairs]
+On the unit square lattice with all four axial unit neighbors capped,
+let $m$ be the smallest finite cap anywhere in the stencil. Put
+$L=\log(\max_{\|p_i\|=1} U_i/m)$. If
+\[
+                    L\le 2\rho/3 ,
+\]
+then the exact zero-deletion envelope is given by the better of the
+two axial unit pairs. The constant is best possible on the $5\times5$
+stencil, even allowing all opposite pairs as competitors.
+\end{proposition}
+\begin{IEEEproof}
+Subtract $\log m$ from each log cap and call the result $b_i\ge0$.
+Let $P$ be the smaller axial opposite-pair mean of $b_i$, so $P\le L$.
+Every axial $b_i$ is at least $(2P-L)_+$. Consider any basic combination
+other than a unit pair. It cannot contain an antipodal unit pair
+since that pair alone represents the origin. Write $p$ for its total
+unit mass and $R$ for its mean squared radius. We have $R\ge 2-p$.
+Also the unit vectors used are at most two orthogonal directions,
+so their weighted sum has norm at least $p/\sqrt{2}$. Cancellation
+and Cauchy--Schwarz imply $R\ge p+p^2/(2(1-p))$. Splitting at
+$p=2/3$ gives $R\ge4/3$.
+The saving on log caps relative to $P$ is bounded by
+\[
+ P-p(2P-L)_+\le L\max(1/2,1-p).
+\]
+This follows by maximizing the piecewise linear expression over
+$0\le P\le L$. For $p\ge1/2$ the extra radius cost
+$\rho(R-1)\ge\rho/3$ pays for this saving. For $p<1/2$ use
+$\rho(R-1)\ge\rho(1-p)$. Thus no combination beats $P+\rho$.
+For sharpness assign $b_i=0$ to $(1,0),(0,1),(-1,-1)$ and $L$
+elsewhere. Their equal-weight cost is $4\rho/3$. The best axial
+cost is $\rho+L/2$, and every other two-point support costs at least
+$2\rho$. For $L>2\rho/3$ all pairs lose.
+\end{IEEEproof}
+This is a sufficient test of equality for each patch, with a sharp
+uniform constant. Failure of the test alone never warrants rejection.
+The argument concerns the continuous spot model, not truncated kernels.
+\begin{figure}[!t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(240,111)
+\footnotesize
+\put(39,101){\makebox(0,0){(a) Local support}}
+\put(165,101){\makebox(0,0){(b) Worst-case gap}}
+{\color{black!30}
+\multiput(13,28)(25,0){3}{\line(0,1){50}}
+\multiput(13,28)(0,25){3}{\line(1,0){50}}
+\multiput(13,28)(0,25){3}{\circle*{3}}
+\multiput(38,28)(0,25){3}{\circle*{3}}
+\multiput(63,28)(0,25){3}{\circle*{3}}
+\multiput(143,24)(40,0){2}{\line(0,1){60}}
+\put(103,44){\line(1,0){80}}
+\put(103,84){\line(1,0){120}}}
+\put(38,53){\circle{8}}
+\put(38,53){\circle*{3}}
+\put(103,24){\line(0,1){65}}
+\put(103,24){\line(1,0){123}}
+\put(92,82){\makebox(0,0){$1$}}
+\put(92,44){\makebox(0,0){$1/3$}}
+\put(95,24){\makebox(0,0){$0$}}
+\put(143,15){\makebox(0,0){$2/3$}}
+\put(183,15){\makebox(0,0){$4/3$}}
+\put(223,15){\makebox(0,0){$2$}}
+\put(166,3){\makebox(0,0){Contrast $L/\rho$}}
+\put(121,75){\makebox(0,0){$G/\rho$}}
+{\color{optics}\linethickness{1.1pt}
+\put(13,28){\line(1,2){25}}
+\put(13,28){\line(2,1){50}}
+\put(38,78){\line(1,-1){25}}
+\put(13,28){\circle*{6}}
+\put(38,78){\circle*{6}}
+\put(63,53){\circle*{6}}
+\put(103,24){\line(1,0){40}}
+\put(143,24){\line(2,1){40}}
+\put(183,44){\line(1,1){40}}
+\put(143,24){\circle*{4}}
+\put(183,44){\circle*{4}}}
+\end{picture}
+\caption{The three highlighted neighbors in (a) have the center as their centroid. With equal low caps at those neighbors, this triangle can beat every pair. In (b) the exact worst-case axial gap is zero up to $L/\rho=2/3$ and changes slope again at $4/3$.}
+\label{fig:gap}
+\end{figure}
+\topic{Relation to discrete convexity}
+Let $h$ equal $\log U_i$ at finite caps and $+\infty$ elsewhere.
+Then $H(J)$ at zero is precisely the lower compensated convex
+transform $\operatorname{co}[h+\rho\|\cdot\|^2](0)$ in the
+extended-data formulation of Zhang, Crooks and Orlando~\cite{cct}.
+Here $\operatorname{co}$ denotes the lower convex envelope.
+Mirebeau~\cite{mirebeau} already gives segment and triangle
+inequalities for convex extension of lattice values. Even the equal-weight
+triangle used above is an instance of that geometry. Discrete midpoint
+convexity also has a substantial theory~\cite{midpoint}. We study a
+different quantitative question within this framework. How much can the
+axial bound overestimate a single missing value when the other data
+are upper limits with known contrast?
+
+\begin{proposition}[Exact worst-case log gap]
+On the $5\times5$ stencil with four finite axial caps, let $A$ be
+the minimum log bound from the two unit pairs. At each fixed $L\ge0$,
+\[
+ \max(A-H(J))
+ =G(L,\rho)=\max\{0,L/2-\rho/3,L-\rho\}.
+\]
+\end{proposition}
+\begin{IEEEproof}
+For unit mass fraction $p\ge1/2$ the preceding savings and radius
+bounds give at most $L/2-\rho/3$ for nonaxial supports. For $p<1/2$
+they give at most $(1-p)(L-\rho)$, bounded above by
+$\max(0,L-\rho)$. Unit pairs themselves give no positive improvement.
+The preceding triangle construction attains at least $L/2-\rho/3$.
+Assigning normalized log caps $L$ to all four axial sites and zero
+to the four diagonals permits an opposite diagonal pair of cost
+$2\rho$, saving $L-\rho$. All remaining caps can have normalized
+log value $L$. The maximum therefore attains the upper bound shown in Fig.~\ref{fig:gap}.
+\end{IEEEproof}
+
+\begin{proposition}[Sharp conditional lower endpoint]
+Keep the axial normalized log caps and $m$ fixed. For axis $j=1,2$
+write $c_j$ for the smaller of its two normalized log caps. With $P$
+as above, the minimum possible $H(J)$ over all remaining caps is
+\[
+\begin{aligned}
+ B&=\log m+\rho+\min\{P,\rho,u,v\},\\
+ u&=(\rho+\min_j c_j)/2,\quad v=(\rho+c_1+c_2)/3.
+\end{aligned}
+\]
+\end{proposition}
+\begin{IEEEproof}
+Monotonicity places every nonaxial cap at $m$. Write the affine
+minorant in normalized coordinates as $\rho+z+\xi^\top p$. The
+axial constraints require $z\le P$ and then allow minimum absolute
+slope $(z-c_j)_+$ independently on each axis. The four diagonal
+constraints require $z+|\xi_1|+|\xi_2|\le\rho$. No other point limits
+the optimum. Indeed $z=0$ with zero slope is feasible, and for
+$z\ge0$ any point with maximum coordinate magnitude two has affine
+value at most $\rho+z+2(\rho-z)\le3\rho$, below its quadratic
+cost of at least $4\rho$. Expanding the positive parts gives the formula.
+\end{IEEEproof}
+For $q>0$, retain if $\log q\le B$, reject if $\log q>A$, and
+compute the full hull only between these thresholds. This exactly
+reproduces the envelope decision. With a missing axial cap use the full
+test. The formulas concern upper limits only. We checked the gap at
+12 contrasts with 4,560 support LPs and the lower endpoint with 512
+independent affine-minorant LPs. Numerical checks supplement the proofs.
+
+\topic{Optical protection}
+Let $\widehat\rho$ be a calibration threshold for $\tau$. If a defensible lower width $\sigma_-$ is available, use
+$\rho_*=\max\{\widehat\rho,1/(2\sigma_-^2)\}$. Every optical
+mixture in the model with component widths at least $\sigma_-$
+passes under valid endpoints, even if the data determine
+$\widehat\rho$. Indeed, every lifted support inequality holds
+at the floor and increasing precision preserves it.
+More generally, suppose a response satisfying the inequalities
+at precision $\rho_0$ changes by factors in
+$[\exp(-e_i),\exp(e_i)]$ at each pixel, including $i=0$
+at the center. An additional guard
+\[
+ \rho_*\ \ge\ \rho_0+
+ \max_{w\in\mathcal B} (e_0+\textstyle\sum_i w_i e_i)/r_w
+\]
+with $r_w=\sum_i w_i\|p_i\|^2$ suffices for every nonnegative sum of such responses. Apply
+the log formula first to each perturbed response, then use
+superadditivity of each geometric mean. In particular a
+uniform log error $e$ costs at most $2e$. A centered Gaussian
+with its center multiplied by $\exp(e)$ and all neighbors
+by $\exp(-e)$ attains this increase on an axial pair.
+This is conditional on the stated uncertainty set. A
+transferred width alone supplies no such certificate.
+
+
+\section{What is lost by discarding lower limits?}
+\label{sec:moment}
+A valid upper limit remains conservative when a positive
+defect only raises the measured intensity. A lower limit
+can fail at exactly the same site. We now quantify the price of
+ignoring every lower limit in the continuous model. This comparison
+uses the full one-sided optimum, including triangles.
+
+\subsection{A sharp bound from five neighbors}
+Write $M(u)=e^{\rho\|u\|^2} f(u)$, where $\rho=1/(2s^2)$.
+A Gaussian with covariance $\Sigma\succeq s^2I$ is a mixture of
+width-$s$ spots by convolution with a possibly degenerate Gaussian
+of covariance $\Sigma-s^2I$. Expanding the squared distance of each
+spot thus gives
+\[
+ M(u)=\int e^{v^\top u}\,d\mu(v),\qquad \mu\ge0.
+\]
+A spot centered at $s^2v$ contributes its intensity at the origin
+to this measure. Conversely every finite discrete positive measure
+gives a physical mixture. The resulting Gram inequalities belong to
+classical moment theory. Gaussian sampling, truncated moments and
+three-variable correlation inequalities have extensive prior
+work~\cite{prony,mixtures,angle}. Rank-two doubly nonnegative
+matrices have two-dimensional nonnegative factors~\cite{cp}.
+The construction below makes the factors strictly positive to
+permit finite optical locations. Positive super-resolution
+also uses Gaussian measurements to identify a measure from a
+tensor grid~\cite{ebt,multi}. We seek only an upper endpoint
+at a missing sample under asymmetric constraints.
+
+\begin{proposition}[Four upper limits and one lower limit]
+Let $p,r$ be linearly independent in the plane. Suppose the only
+constraints on $M$ are
+\[
+\begin{aligned}
+ M(p)&\le A,\quad M(-p)\le B,\quad M(r)\le C,\\
+ M((p+r)/2)&\ge D,\quad M((r-p)/2)\le E ,
+\end{aligned}
+\]
+where $A,B,C,E>0$ and $D\ge0$. Put $x=D/\sqrt{AC}$,
+$y=\min(1,E/\sqrt{BC})$. If $x>1$ the neighbors are inconsistent.
+Otherwise the largest possible center intensity is
+\[
+ \sqrt{AB}
+ \begin{cases}
+ 1,&x\le y,\\
+ xy+\sqrt{(1-x^2)(1-y^2)},&x>y.
+ \end{cases}
+\]
+At most two width-$s$ spots attain the maximum.
+\end{proposition}
+\begin{IEEEproof}
+In $L^2(\mu)$ take the three functions $e^{v^\top u/2}$
+indexed by $u=p,-p,r$. Their Gram entries are $M((u+u')/2)$.
+Enlarging the diagonal to $A,B,C$ preserves positive semidefiniteness.
+After normalization the correlations with the third vector are at
+least $x$ and at most $y$, respectively. Thus $x>1$ is impossible.
+The angle between the first two vectors is at least
+$(\arccos y-\arccos x)_+$ by the angle triangle inequality.
+Taking the cosine gives the bound.
+
+For attainment let $\alpha=\max(x,y)$ and $\beta=y$. Choose
+$0<h<\min(\alpha,\beta)$ and let $Z$ take values $-h,1/h$
+with probabilities $1/(1+h^2),h^2/(1+h^2)$. It has zero mean and
+unit variance. Define the positive variables
+\[
+\begin{aligned}
+ X&=\sqrt{A/C}\,(\alpha+\sqrt{1-\alpha^2}Z),\\
+ Y&=\sqrt{B/C}\,(\beta+\sqrt{1-\beta^2}Z).
+\end{aligned}
+\]
+For each outcome solve
+$(p-r)^\top v=2\log X$ and $(-p-r)^\top v=2\log Y$.
+Independence of $p,r$ makes the system invertible. Assign mass
+$C\Pr(Z=z)e^{-r^\top v}$ at each solution, adding coincident atoms.
+Then $M(r)=C$, $M(p)=C\,\mathbb E X^2=A$ and
+$M(-p)=C\,\mathbb E Y^2=B$. The two midpoint values are
+$C\,\mathbb E X$ and $C\,\mathbb E Y$. Finally
+$M(0)=C\,\mathbb E(XY)$ equals the displayed maximum.
+\end{IEEEproof}
+
+\begin{figure}[!t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(238,106)
+\footnotesize
+\put(46,99){\makebox(0,0){(a) Five constraints}}
+\put(168,99){\makebox(0,0){(b) Optical ceiling}}
+{\color{black!25}
+\multiput(8,9)(19,0){5}{\line(0,1){76}}
+\multiput(8,9)(0,19){5}{\line(1,0){76}}}
+\put(46,47){\circle{8}}\put(46,47){\circle*{2}}
+\put(27,47){\circle*{5}}\put(65,47){\circle*{5}}
+\put(65,85){\circle*{5}}\put(46,66){\circle*{5}}
+\put(27,38){\makebox(0,0){$B$}}
+\put(65,38){\makebox(0,0){$A$}}
+\put(74,84){\makebox(0,0){$C$}}
+\put(37,66){\makebox(0,0){$E$}}
+{\color{optics}\put(62,63){\rule{6pt}{6pt}}\put(74,66){\makebox(0,0){$D$}}}
+\put(105,18){\line(1,0){128}}
+\multiput(105,16)(32,0){5}{\line(0,1){4}}
+\put(105,9){\makebox(0,0){.88}}\put(137,9){\makebox(0,0){.92}}
+\put(169,9){\makebox(0,0){.96}}\put(201,9){\makebox(0,0){1.00}}
+\put(233,9){\makebox(0,0){1.04}}
+\put(105,71){\makebox(0,0)[l]{Upper only}}
+\put(105,38){\makebox(0,0)[l]{With lower limit}}
+\put(105,59){\line(1,0){112}}\put(217,59){\circle*{5}}
+{\color{optics}\linethickness{1.2pt}\put(105,27){\line(1,0){46}}
+\put(151,27){\circle*{5}}}
+\multiput(200,18)(0,5){13}{\line(0,1){2}}
+\put(200,87){\makebox(0,0){White threshold}}
+\put(218,48){\makebox(0,0){1.020}}
+\put(168,27){\makebox(0,0){0.937}}
+\end{picture}
+\caption{A single reliable lower limit changes the decision. The open
+circle marks the target. Four dots denote upper limits and the square
+denotes the lower limit. The two optical ceilings use the 12-bit
+two-source example. The dashed line is the lower edge of white after
+the error allowance.}
+\label{fig:lower}
+\end{figure}
+
+\subsection{Strict separation from every upper-only test}
+\begin{proposition}[Two-source separation]
+On the $5\times5$ lattice, the ratio of the upper-only maximum to
+the maximum with reliable lower limits is unbounded across blur widths
+in the noiseless, unquantized model. This remains true if one unknown
+neighbor lower limit can be discarded while all caps stay valid.
+\end{proposition}
+\begin{IEEEproof}
+For $a>0$, take $\rho=3a$, $0<c<1$ and the two-spot scene
+\[
+ f(u)=c\,e^{-3a\|u\|^2}\cosh(a(u_1+3u_2)).
+\]
+Its two slopes are $\pm a(1,3)$. On the lattice
+$|u_1+3u_2|\le3\|u\|^2$, so all neighbors are below white.
+Use their exact intensities as observations. Every noncentral
+offset in the stencil has $|u_1+3u_2|\ge1$. The constant lifted
+scene $M=c\cosh a$ therefore meets every cap, and the two
+horizontal unit offsets prove its optimality.
+
+Now use $p=(1,0)$ and $r=(1,2)$. The two midpoint values are
+$c\cosh(4a)$ and $c\cosh(3a)$, so $x>y$. The two normalized
+ratios of the first and second Gram functions to the third, under
+the probability measure $e^{v^\top r}d\mu/C$, both decrease strictly
+from the negative to the positive slope. On two atoms they have
+correlation one after centering. Hence the upper bound in the
+preceding proof is attained by the actual scene, with center $c$.
+Reflecting both offsets gives another certificate using a different
+lower site. At least one survives any single lower deletion. The
+ratio is $\cosh a$.
+\end{IEEEproof}
+
+For $c\cosh a\ge1$ even a white center passes every upper-only
+test that protects feasible optical scenes. Merely enforcing convexity
+of the lifted logarithm with all neighbor values fixed also fails. The maximum of $\log M$ and the constant zero is convex, unchanged
+at all neighboring samples, and admits a white center. The separation
+uses shrinking widths and exact measurements. It is not a uniform
+finite-precision guarantee. At $a=0.5$, $c=0.9$, rounding the
+neighbors to 12 bits and allowing another 0.001 on each side gives
+bounds 1.020 and 0.937, respectively (Fig.~\ref{fig:lower}).
+The latter value also holds for the full test after one lower deletion.
+
+\subsection{Combining overlapping tests}
+We enumerate 104 ordered choices of linearly independent
+$p,r$ with integer midpoints in the $5\times5$ stencil. Eight
+of these choices fit within the inner $3\times3$ window. We use only choices with finite endpoint caps. An infinite
+$E$ gives no gain. Group tests by the site providing $D$. For each
+site take the minimum of its bounds and the full upper-only bound.
+If one lower site can be wrong, take the second smallest of these
+site minima. This follows by maximizing the remaining minimum over
+one deletion. Counting tests instead of sites could count one faulty
+reading many times. A group with $x>1$ in any test must be discarded.
+If exactly one group is contradictory it consumes the deletion.
+More contradictions than allowed cause abstention. Each surviving bound is necessary for
+the whole patch. Passing all these tests does not establish
+joint feasibility. Conversely, failure of a center test excludes
+the model but cannot isolate a fault if the neighborhood is
+itself inconsistent in a way these checks miss. The two-spot attainment proof
+applies to a single five-neighbor problem. It does not give a joint
+witness for all overlapping constraints.
+
+
+
+\section{Stability of a missing-center ceiling}
+\label{sec:stability}
+The five-neighbor formula leaves a conditioning question.
+Let $T_3,T_5$ denote intensity ceilings, each the result of
+allowing one lower-limit deletion in a square of the indicated
+side length, including its upper-only bound. Unlike $\tau$,
+these are intensities, not inverse width thresholds. If the
+rule abstains it returns no ceiling.
+Here we measure excess above the true center, not source location
+error. These objectives differ from stable measure recovery
+\cite{ebt,multi} and Fourier recovery of near-colliding sources
+\cite{collision}.
+
+\subsection{A change of rate with window size}
+Use the lifted coordinates at width floor $s$. Suppose the true
+lift $M$ is a positive exponential mixture with $M(0)=c>0$.
+Let $L,H$ be valid, finite lifted neighbor endpoints. Normalize
+all intensities in this subsection by $c$, so $M(0)=1$.
+Assume there is a reference lift
+\[
+ P(u)=\sum_{j=1}^2 w_j e^{v_j^\top u},\;
+ w_j>0,\; \sum_j w_j=1,\; \|v_j\|_\infty\le K
+\]
+such that both endpoints at each neighbor are within $\delta$
+of $P(u)$. The reference need not lie in the intervals.
+The true lift must satisfy them. Thus $\delta$ includes model
+mismatch as well as measurement error.
+
+\begin{proposition}[Sharp rates for the fragment rule]
+\label{prop:rate}
+For $0<\delta\le1$, uniformly over weights and separations,
+\[
+ 0\le T_3-1\le C_K\delta^{2/3},\qquad
+ 0\le T_5-1\le C'_K\delta .
+\]
+Both exponents are attained in order for $K\ge1$. Here all intervals must be valid before deletion.
+Section~\ref{sec:faults} treats actual faults.
+\end{proposition}
+\begin{IEEEproof}
+Validity gives the lower bounds. Orient the slope difference as
+$(a,b)$, $0\le a\le b$. For a fragment define
+$X=e^{(p-r)^\top v/2}$ and $Y=e^{(-p-r)^\top v/2}$.
+Suppose $Y=\lambda X-\beta$ on the reference atoms,
+$\lambda>0$, $\beta\ge0$. Expanding the square of
+$Y-\lambda X+\beta$ against $e^{r^\top v}d\mu(v)$ gives
+\[
+ M(0)\le
+ \frac{\lambda A}{2}+\frac{B+\beta^2 C}{2\lambda}
+ +\frac{\beta E}{\lambda}-\beta D .
+\]
+Here $A,B,C,D,E$ are the five interval endpoints in the earlier
+proposition. For the reference values the expression equals one.
+The sharp fragment maximum is at most this expression, which
+is bounded above by $1+J\delta$, with
+\[
+ J=\frac{\lambda}{2}+\frac{1+\beta^2+2\beta}{2\lambda}+\beta .
+\]
+We need a bounded secant, not a lower bound on source separation.
+
+For $T_5$ take $p=(1,0)$ and $r=(1,2)$. Then
+$X=e^{-v_2}$ and $Y=e^{-v_1-v_2}$. If $b>0$, the two points
+lie on $Y=qX^{1+a/b}$ for some $q>0$. The secant has nonpositive
+intercept by convexity. Its slope lies between $e^{-K}$ and
+$2e^K$ by the derivative bounds at the endpoints. Also
+$\beta\le\lambda e^K$. For $b=0$ use $\lambda=Y/X$ and $\beta=0$.
+Reflecting both offsets and reversing the atom order gives the
+same estimates with a distinct lower site. One survives any deletion.
+
+For $T_3$ take $p=(-1,1)$ and $r=(1,1)$.
+Now $X=e^{-v_1}$ and $Y=e^{-v_2}$. For $a>0$ the power is
+$b/a\ge1$. The secant lies between $e^{-2K}$ and
+$(b/a)e^{2K}$, with $\beta/\lambda\le e^K$. Thus $J$ is at most
+a constant depending on $K$ times $1+1/a$. Reflection again
+protects against a deletion. Independently the horizontal pair
+has reference ceiling
+$\sqrt{1+4w_1w_2\sinh^2(a/2)}\le\cosh(a/2)$.
+Perturbing its caps adds at most $O_K(\delta)$ since both reference
+values lie in $[e^{-K},e^K]$. Use this pair for
+$a\le\delta^{1/3}$ and the secants otherwise.
+
+For sharpness set $M(u)=\cosh(h u_1+u_2)$, $h\downarrow0$,
+and $L,H=M\mp h^3$. In the inner square the smallest lifted
+cap is $\cosh h+h^3$ and the horizontal pair attains it.
+Every independent fragment there uses two different diagonals.
+With vertical lower site the exact ratios are
+\[
+ x=\cosh(1)/Q,\; y=\cosh(h)/Q,\;
+ Q^2=\cosh^2(1)+\sinh^2 h .
+\]
+Relax just $D$ by $h^3$. For
+$k(x,y)=xy+\sqrt{(1-x^2)(1-y^2)}$, we have
+$-h\,\partial_x k\to\sinh(1)$ uniformly between
+$x-h^3/Q$ and $x$. The smaller diagonal prefactor is
+$\cosh(1-h)$ and its exact bound is one. The mean-value theorem
+therefore gives at least $1+(\sinh(1)+o(1))h^2$ even before
+relaxing the other endpoints. Horizontal lower sites have $x<y$
+and give only diagonal bounds. Since $\sinh(1)>1/2$, the horizontal
+pair wins for small $h$. Finally $M+h^3$ is itself an admissible
+lift on both windows, giving $T_5\ge1+h^3$.
+\end{IEEEproof}
+
+\topic{Why the rate is rule-specific}
+With all eight intervals reliable, a different $3\times3$ argument
+already gives linear precision. Write $m=(v_1+v_2)/2$ and take
+the two diagonals $p,r$. For a unit vector $(u_1,u_2)$ define
+\[
+ g(v)=u_1\sinh(p^\top(v-m)/2)+u_2\sinh(r^\top(v-m)/2).
+\]
+Choose the vector orthogonal to the two hyperbolic sine values
+at $v_1$. Oddness makes $g$ vanish at $v_2$ as well. In $g^2$
+the constant coefficient is $-1/2$, all other exponents are
+neighbors, and the absolute coefficient sum is bounded in terms
+of $K$. Integrating $g^2\ge0$ gives a linear ceiling by replacing
+each neighbor with the endpoint of the appropriate sign. The
+reference attains equality. Infimizing over these squares
+gives an observable bound. It can require two opposite lower sites.
+Proposition~\ref{prop:rate} is not a minimax claim over all tests.
+
+\subsection{Pixel integration and uncertain optical blur}
+Average each isotropic spot of width $t\in[s,S]$ over a
+uniform square pixel of side $w$ in sample units, with the same
+response at each site. Integration is a positive mixture of
+translated spots, so the lifted representation remains valid.
+The number of atoms generally increases. We bound the effect of
+this change instead of identifying a pixel average with a point
+sample at a fitted effective width.
+
+\begin{proposition}[Transfer to integrated measurements]
+For two such spots, take $w_j$ as their fractions at the origin
+and $v_j$ as the gradients of their log pixel averages there.
+With $P$ as above and $M$ normalized by the integrated center,
+\[
+ \begin{gathered} P(u)\le M(u)\le e^{\kappa\|u\|^2}P(u),\\
+ \kappa=\max_{t\in\{s,S\}}\left(
+ \rho-\frac{1}{2t^2}+\frac{w^2}{24t^4}\right).\end{gathered}
+\]
+Hence Proposition~\ref{prop:rate} applies with
+\[
+ \delta=\max_{u\ne0}\{H(u)-L(u)
+             +(1-e^{-\kappa\|u\|^2})H(u)\}
+\]
+on the chosen window when $\delta\le1$.
+\end{proposition}
+\begin{IEEEproof}
+For one component centered at $z$, weight the aperture offset
+$Z$ by $e^{-\|Z-z\|^2/(2t^2)}$ within the square and normalize.
+The ratio of lifted response to its central value equals
+\[
+ e^{(\rho-1/(2t^2))\|u\|^2}
+ \mathbb E\,e^{(z-Z)^\top u/t^2}.
+\]
+The coordinates are independent truncated Gaussians.
+For completeness, under any linear tilt their variances are
+at most $w^2/12$. For two independent copies of one coordinate,
+let $d$ be their absolute difference. Relative to zero tilt the
+density of $d$ is multiplied up to normalization by the average
+of $\cosh(2\theta m)$ with weight $e^{-m^2/t^2}$ over
+$|m|\le(w-d)/2$, where $m$ is their midpoint and $\theta$ the
+total tilt. This average decreases with $d$, hence the second
+moment of $d$ cannot increase. At zero tilt the symmetric density
+decreases in absolute distance and has variance no greater than
+the uniform law. Integrating the log moment generating function's
+second derivative twice gives the upper bound. Jensen gives the
+lower bound. Related optimal variance proxies are studied
+in~\cite{truncated}. The expression defining $\kappa$ is convex
+in $t^{-2}$, so the endpoints suffice. Sum the two component
+bounds and use $M-P\le(1-e^{-\kappa\|u\|^2})H$.
+\end{IEEEproof}
+This normalized error is an analysis quantity. Saturated neighbors
+can make it infinite. Protection still holds with censored caps,
+but finite excess is then not guaranteed by this proposition.
+
+
+The error formula uses valid lower limits at every site. With
+faults, apply it at reliable sites only and separately bound
+$|H-P|$ at all other sites. The next result needs exactly this
+control. In particular, reducing read noise alone need not
+reduce the approximation error due to pixel integration.
+
+\section{A common set of unreliable readings}\label{sec:faults}
+On the punctured $5\times5$ square let $H,L$ now denote lifted
+upper and lower endpoints. All caps remain valid, and up to $k$
+lower readings can be arbitrary nonnegative values. The upper
+ceiling $U=\exp H(J)$ in Section~\ref{sec:capmain} uses all
+available caps with no upper deletions. The argument $J$
+denotes a set of sites, while $H(p)$ denotes a single lifted cap.
+The budget $\ell\ge k$ now applies only to lower readings.
+For a trial $0\le z\le U$,
+take independent offsets $p,r$ with integral
+$d=(p+r)/2$, $e=(p-r)/2$. Test
+\[
+ Q(z)=\begin{pmatrix}
+ H(p)&-z&-L(d)&H(e)\\
+ -z&H(-p)&H(-e)&-L(-d)\\
+ -L(d)&H(-e)&H(r)&-z\\
+ H(e)&-L(-d)&-z&H(-r)
+ \end{pmatrix}
+\]
+for copositivity, i.e., nonnegative quadratic form on
+nonnegative vectors~\cite{kaplan}. At the true center this
+follows by integrating the square with exponents
+$(p,-p,r,-r)/2$ and signed coefficients $(a,-b,-c,d')$,
+then relaxing terms outward. We also test each three-index
+principal face, called a fragment. Such a face uses just one
+lower site. We omit a test if one of its required caps is
+infinite, retaining finite faces.
+
+The 26 distinct matrices fall into ten disjoint groups of
+lower sites $\{d,-d\}$. Define $T_{5,\ell}$ by testing fragments
+alone after discarding up to $\ell$ lower sites. Define $B_\ell$
+by allowing $\ell$ whole groups of four-index tests to be
+discarded. The new ceiling $C_\ell$ uses both kinds of tests
+but permits only one common set of at most $\ell$ individual
+lower readings to be replaced by zero. All caps stay fixed.
+Each rule returns the supremum of passing centers or abstains
+if none passes. A measured lower limit $q$ at the withheld
+center triggers a flag only if it exceeds the returned ceiling.
+A flag excludes a model. It does not identify a defect type.
+
+\topic{Equivalence of the three-index tests}
+The five-neighbor formula also gives the exact passing threshold
+of a three-index face. Rescale its diagonal to one, write
+$u=z/\sqrt{AB}$, and put $y_0=E/\sqrt{BC}$. The test on
+$a,b,c\ge0$ becomes
+\[
+ a^2+b^2+c^2-2uab-2xac+2y_0bc\ge0 .
+\]
+For $x>1$ the face $b=0$ fails. Otherwise the attaining
+mixture in Section~\ref{sec:moment} passes at the stated
+threshold, and smaller trials pass by monotonicity.
+The face $c=0$ requires $u\le1$, settling $x\le y$.
+For $x>y$ we have $y=y_0<1$. Choose $c=ax-by$ whenever
+positive. The remaining form is
+\[
+ (1-x^2)a^2+(1-y^2)b^2-2(u-xy)ab .
+\]
+For $x<1$, set $a/b=\sqrt{(1-y^2)/(1-x^2)}>1$.
+Any larger trial than the formula allows gives a negative value.
+At $x=1$ take $a/b$ sufficiently large. Thus the closed form
+and the face test agree, including at the boundary.
+\begin{proposition}[Local cost of a deletion]
+For group $g$ let $J_g$ indicate failure of any test in it
+before deletion and let $A_g^+,A_g^-$ indicate fragment
+failures at its two lower sites. The trial passes for $C_\ell$
+if and only if
+\[
+             \sum_g(J_g+A_g^+ A_g^-)\le \ell .
+\]
+Consequently $C_\ell$ protects every admissible mixture and,
+on common non-abstaining cases, $C_\ell\le\min(T_{5,\ell},B_\ell)$.
+\end{proposition}
+\begin{IEEEproof}
+After a side is erased its fragments pass because their
+only negative cross term involves $-z$ and the corresponding
+opposite caps have product at least $z^2$. Two deletions suffice in any group because upper-only
+protection makes both diagonal blocks positive semidefinite.
+Both deletions are necessary when both sides have a failed
+fragment. Otherwise, in a failing group erase a failing side
+if present, either side if neither fails.
+
+To see that the surviving fragments suffice, orient the
+erasure as $L(-d)=0$. A negative minimum on the nonnegative
+unit sphere would have to use all four indices, since all
+faces now pass. Its eigenvalue would be negative. Rows two
+and four imply $za>H(-e)c$ and $zc>H(e)a$. This contradicts
+$z^2\le H(e)H(-e)$. The same argument covers a group with
+several matrices, since every failed fragment on the erased
+side is relaxed by that same deletion. Costs add because
+lower sites are disjoint between groups. At the true center
+erasing the actual faulty sites suffices. Every accepted trial
+also passes each separate relaxation.
+\end{IEEEproof}
+
+\subsection{How actual faults and allowed deletions interact}
+Let $\mathcal D=\{-2,\ldots,2\}^2\setminus\{0\}$. Use the
+normalization and the two-atom reference $P$ of
+Proposition~\ref{prop:rate}. For every $u\in\mathcal D$ require
+$H(u)\ge M(u)$ and $|H(u)-P(u)|\le\delta$. Outside at most $k$
+sites require $0\le L(u)\le M(u)$ and $|L(u)-P(u)|\le\delta$.
+The other lower readings may be any nonnegative numbers.
+The rule knows only the protection allowance $\ell$.
+A positive write that also makes a cap very loose can preserve
+protection while violating the precision assumption.
+
+\begin{theorem}[Two budgets on the punctured square]\label{thm:sites}
+For $0\le k\le\ell\le24$, $C_\ell$ protects the true center.
+For fixed $K\ge1$ put $n=k+\ell$. The supremum over the
+preceding class satisfies, as $\delta\downarrow0$,
+\[
+ \sup(C_\ell-1)=
+ \begin{cases}
+ \Theta_K(\delta),& n\le9,\\
+ \Theta_K(\delta^{2/3}),&10\le n\le13,\\
+ \Theta_K(1),&n\ge14.
+ \end{cases}
+\]
+At $k=\ell=4$ the smaller of the two separate ceilings
+$T_{5,4}$ and $B_4$ can still have excess of order
+$\delta^{2/3}$ on the same observations.
+\end{theorem}
+\begin{IEEEproof}
+Erasing the actual faults proves protection. Fix any passing
+trial and mark both the faulty and the erased lower sites.
+There are at most $n$ marks. We count disjoint ways to bound
+the trial using unmarked lower readings.
+
+\topic{Six single sites}
+Reflect and permute axes to write $\Delta v=v_1-v_2=(a,b)$,
+$0\le a\le b$. Use the secant square from
+Proposition~\ref{prop:rate}. For $b>0$ take
+\[
+ h=\frac{(r+p)^\top\Delta v}{(r-p)^\top\Delta v}\ge1.
+\]
+On the atoms $Y=q_0X^h$ for some $q_0>0$. The derivative
+$hY/X$ is monotone and bounded at both endpoints between
+$c_K h$ and $C_K h$. The secant slope $\lambda$ has the
+same bounds and $0\le\beta/\lambda\le\max X$. Thus replacing
+the reference values by endpoints in the square costs
+$O_K(h\delta)$. For $b=0$ a proportional line suffices.
+Use the first two rows below and the applicable last row.
+\[
+\begin{array}{ccccl}
+ p&r&d&h&\\ \hline
+ (1,0)&(1,2)&(1,1)&1+a/b&\\
+ (2,0)&(2,2)&(2,1)&1+2a/b&\\
+ (1,0)&(-1,2)&(0,1)&b/(b-a)&2a\le b\\
+ (-1,1)&(1,1)&(0,1)&b/a&2a>b
+\end{array}
+\]
+These powers are at most three. Simultaneous negation gives
+the other three lower sites. Each site alone, if unmarked,
+bounds the excess by $O_K(\delta)$.
+
+\topic{Seven opposite pairs}
+We construct seven disjoint lower pairs with
+$(p^\top\Delta v)(r^\top\Delta v)\ge0$.
+Indeed, with $m=(v_1+v_2)/2$ choose $A,B\ge0$,
+$\max(A,B)=1$, so that
+\[
+ A\sinh(p^\top(v-m)/2)-B\sinh(r^\top(v-m)/2)
+\]
+vanishes on both reference atoms. Such coefficients exist
+because the two hyperbolic sines at $v_1$ have the same weak sign and the
+values at $v_2$ are their negatives. This is an allowed square.
+To quantify the error, double the displayed expression before
+squaring. For $X=\sinh(p^\top\Delta v/4)$ and
+$Y=\sinh(r^\top\Delta v/4)$ the integrated reference square
+is $4(AX-BY)^2$. With $N=2(A^2+B^2)$ its center coefficient
+is $-N$. The four exponential coefficient magnitudes are
+$A e^{\mp p^\top m/2}$ and $B e^{\mp r^\top m/2}$.
+Each is at most $e^{2K}$. After division by $N$, there are
+twelve noncentral products counting multiplicities. Their
+magnitudes are at most $W=e^{4K}/2$, since $N\ge2$.
+The signed endpoint sum at the reference therefore equals
+$1+4(AX-BY)^2/N$. Choosing $AX=BY$ bounds the group ceiling
+by $1+6e^{4K}\delta$ when both lower limits are accurate.
+This explicit constant is conservative.
+
+With $0\le a\le b$, use the following offset pairs.
+\[
+\begin{array}{cc|cc}
+ p&r&p&r\\ \hline
+ (-2,2)&(0,2)&(-1,1)&(1,1)\\
+ (-1,2)&(1,2)&(0,1)&(2,1)\\
+ (0,2)&(2,2)&(2,0)&(2,2)
+\end{array}
+\]
+Add $(-2,1),(0,1)$ if $2a\le b$, and $(0,1),(2,-1)$
+otherwise. All projections are nonnegative, and the seven
+midpoints are distinct up to sign.
+\begin{figure}[!t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(240,113)
+\footnotesize
+\put(57,105){\makebox(0,0){(a) $2a\le b$}}
+\put(181,105){\makebox(0,0){(b) $2a>b$}}
+\multiput(17,13)(124,0){2}{
+{\color{black!18}
+\multiput(0,0)(20,0){5}{\line(0,1){80}}
+\multiput(0,0)(0,20){5}{\line(1,0){80}}}
+{\color{black!40}
+\multiput(0,0)(0,20){5}{\multiput(0,0)(20,0){5}{\circle*{2.5}}}}
+\put(40,40){\circle{7}}
+{\color{accent}
+\multiput(40,60)(20,0){3}{\circle*{7}}
+\multiput(0,20)(20,0){3}{\circle*{7}}}
+\multiput(20,80)(20,0){3}{\makebox(0,0){\rule{6pt}{6pt}}}
+\multiput(20,0)(20,0){3}{\makebox(0,0){\rule{6pt}{6pt}}}}
+\put(37,73){\makebox(0,0){\rule{6pt}{6pt}}}
+\put(77,33){\makebox(0,0){\rule{6pt}{6pt}}}
+\put(161,53){\makebox(0,0){\rule{6pt}{6pt}}}
+\put(201,53){\makebox(0,0){\rule{6pt}{6pt}}}
+\end{picture}
+\caption{Lower readings used in Theorem~\ref{thm:sites} after
+orienting the slope difference as $(a,b)$. Each large filled
+circle suffices on its own. Each square needs its opposite
+partner for the linear estimate. Disabling the six circles
+and four pairs takes ten readings. Removing every marked
+site takes fourteen. The central ring is the missing sample.}
+\label{fig:sites}
+\end{figure}
+As shown in Fig.~\ref{fig:sites}, three of the seven pairs contain the six single sites.
+The four remaining pairs have representatives
+\[
+ (-1,2),\ (0,2),\ (1,2),\
+ \begin{cases}(-1,1)&2a\le b,\\(1,0)&2a>b.\end{cases}
+\]
+Disabling all six singles and all four other pairs requires
+at least ten marks. Conversely, $M=P=1$, $H=1+\delta$, $L=1$
+admits the constant lift of mass $1+\delta$. This proves
+sharpness of the linear order even among rules protecting
+all compatible mixtures. The same seven pairs give linear
+precision for $B_\ell$ when $k+\ell\le6$.
+
+\topic{One surviving side}
+For $n\le13$ at least one of the fourteen sites survives.
+Put $g=\min_{u\in\mathcal D}|u^\top\Delta v|$. In a minimizing
+direction $u$, $\sqrt{P(u)P(-u)}\le\cosh(g/2)$ by
+$4w_1w_2\le1$. The corresponding cap bound gives excess
+$O_K(g^2+\delta)$, sufficient if $g\le\delta^{1/3}$.
+Otherwise choose the sign of a surviving pair so that $d$
+is unmarked. Interchange $p,r$ to give $r$ the larger absolute
+projection. Ties are excluded by $(r-p)/2\in\mathcal D$ and
+the common projection sign. Now $1\le h\le C_K/g$.
+The fragment with coefficients $(\lambda,1,\beta,0)$ gives
+excess $O_K(\delta/g)$. This also bounds $B_4$ for four faults,
+since the faults can destroy both sides of only two pairs
+and dropping four further pairs leaves at least one usable side.
+An axial pair gives a uniform $O_K(1)$ bound for all budgets.
+
+\topic{Why ten marks change the exponent}
+Let $M=P=\cosh(tu_1+u_2)$, $\delta=t^3$, $H=P+\delta$,
+$L=P-\delta$, for small $t>0$. Suppress both signs of
+$(0,1),(1,1),(2,1)$ and the negative-height side of each
+of the four other pairs above. For $n\ge10$ split these ten
+sites between at most $k$ readings set to zero and at most
+$\ell$ trial erasures. The smallest cap is $\cosh t+\delta$,
+so a constant lift and the horizontal pair give this exact
+upper-only ceiling.
+
+Orient any two projections of the same sign on $(t,1)$
+positively. Their heights are nonnegative and have equal
+parity. If one is zero the other is two by independence.
+The horizontal offset then has positive first coordinate,
+so the integral midpoint is one of the suppressed single
+sites. With both lower readings zero, the two diagonal
+blocks pass up to the smallest cap and all cross terms
+are nonnegative. In all other same-sign cases
+$p_2=r_2=j\in\{1,2\}$. Independence excludes both extreme
+midpoint abscissas, so $L(-d)$ has been suppressed.
+
+Write $(a,b,c',d')$ for a nonnegative unit vector, let
+$P_0=p^\top(t,1)/2$, $R_0=r^\top(t,1)/2$, and put
+\[
+\begin{aligned}
+ E&=(a-b)\cosh P_0-(c'-d')\cosh R_0,\\
+ F&=(a+b)\sinh P_0-(c'+d')\sinh R_0,\\
+ D_0&=2(ab+c'd').
+\end{aligned}
+\]
+At exact endpoints and center one the quadratic form equals
+$E^2+F^2$. All endpoint relaxations increase it on the
+orthant, including at least $t^3$ from the diagonal. Raising
+the trial center by $x$ subtracts $xD_0$, with $D_0\le1$.
+For opposite-sign projections, $|F|\ge t/2$ because every
+nonzero projection has magnitude at least $t$ for small $t$.
+This gives the required margin in those groups.
+
+In the equal-height groups, suppressing $L(-d)$ adds at least
+$2bd'$ relative to exact data. Write
+$J=E^2+F^2+2bd'$. Both arguments are $j/2+O(t)$.
+Replacing them by $j/2$ in $E,F$ costs $O(t)$ uniformly on
+the unit sphere. Dividing by $\cosh(j/2),\sinh(j/2)$ and subtracting
+therefore gives $|b-d'|\le C(t+\sqrt J)$.
+Since $(b+d')^2=(b-d')^2+4bd'$, we get
+$D_0\le 2(b+d')\le C'(t+\sqrt J)$. Consequently
+$t^2D_0\le C''(t^3+J)$ by $2t^2\sqrt J\le t^4+J$.
+Taking $x$ a sufficiently small fixed multiple of $t^2$
+works simultaneously for every remaining matrix.
+
+\topic{Why fourteen marks prevent consistency}
+Take $M=P=\cosh((u_1+3u_2)/4)$ with exact endpoints.
+Every nonzero offset in $\mathcal D$ has absolute projection
+at least one on $(1,3)$. Orienting same-sign projections
+positively as above gives exactly the possible midpoints
+\[
+ (-1,1),(0,1),(1,1),(2,1),(-1,2),(0,2),(1,2).
+\]
+Indeed equal heights exclude extreme abscissas and unequal
+heights require a positive horizontal offset. Suppress
+both signs of all seven midpoints, splitting the fourteen
+changes between faults and erasures. Those groups pass up to
+$\cosh(1/4)$. With opposite signs the preceding square has
+$|F|\ge\sinh(1/8)$ on the nonnegative unit sphere. Thus
+$z=1+1/64$ passes every test even at zero endpoint error.
+
+\topic{Four faults on common data}
+Return to the $t^3$ family, now zeroing only
+$\pm(0,1),(-1,-2),(0,-2)$. The fragment rule can erase
+$\pm(1,1),\pm(2,1)$. This suppresses every unequal-height
+case above. For equal heights on a three-index face,
+one coefficient vanishes. With $J=E^2+F^2$, the preceding
+subtraction and its sum counterpart give
+$|a-c'|+|b-d'|=O(t+\sqrt J)$. Hence one of $a+c'$,
+$b+d'$ is $O(t+\sqrt J)$ and so is $D_0$. The same margin
+argument applies. The paired rule can instead drop the
+groups represented by $(1,1),(2,1),(-1,1),(1,2)$.
+Only doubly suppressed or height-two groups with a suppressed
+negative side remain among same-sign cases. Both rules admit
+$1+c_0t^2$ for a fixed $c_0>0$. The upper estimate for
+$B_4$ gives the matching order, whereas $C_4-1=O_K(t^3)$.
+\end{IEEEproof}
+
+The two thresholds describe the specified tests. At five
+actual faults and five allowed deletions the best rate among
+all protective procedures remains open. Even at four faults
+the distinction can matter only when a lower reading constrains
+an otherwise plausible center. We test how often this occurs
+on measured patches below.
+
+
+\section{When do the extra optical constraints change decisions?}
+\label{sec:detectors}
+The Hubble study in Section~\ref{sec:camera} compared upper bounds with the center withheld.
+The following tests use the continuous model to ask whether a
+measured center lower edge exceeds the optical ceiling. They
+separate three kinds of evidence. Dark frames identify persistent
+hot sites, motion across exposures distinguishes detector coordinates
+from stellar plateaus, and temporal masks identify transient events.
+These labels cannot be pooled into a single accuracy score.
+
+\subsection{Measured stellar profiles and persistent hot pixels}
+The camera comparisons below use the continuous upper-only
+ceiling unless stated otherwise. We count flagged readings. Multiple exposures of one site do not give independent defects.
+We use two 90-second KELT-16 exposures from the Feder Observatory
+Andor Aspen CG16M archive~\cite{andor}. All ten matching dark frames
+and ten bias frames are separate from the science exposures. We subtract
+the median bias and omit a 16-pixel border of the $4096^2$ active region.
+Following the dark-current criterion of the CCD guide~\cite{guide},
+we require both alternating five-frame dark medians to exceed 240 ADU
+above bias ($4$ electrons per second at gain 1.5 electrons per ADU).
+This identifies 4,054 persistent hot sites without using science
+intensities. No defects are injected. Only two sites reach code 65535
+in each exposure, the same two hot sites. There are no remaining white
+sites for testing protection of genuine saturation.
+
+\topic{Calibration}
+We fit elliptical Gaussian profiles plus constant background on
+$13\times13$ patches of isolated local maxima away from elevated dark
+current. We require at least five samples above half height and
+normalized RMS residual below 0.04. Using 49 and 24 fits, respectively,
+the fifth percentiles of minor-axis widths are 2.065 and 2.977 pixels.
+The other 50 and 24 accepted profiles are controls. The effective widths
+include atmospheric and detector effects. The lower percentile is an
+empirical setting, with no guaranteed coverage. We use
+$e_i=0.5+5\sqrt{15^2+\max(y_i,0)/1.5}$ ADU for bias-subtracted signal
+$y_i$. This sensitivity budget includes a nominal read term and shot
+term. The envelope uses individual allowances.
+
+\resulttable{Dark-confirmed sites flagged in two Andor exposures}{tab:ccd}
+\begin{tabular}{lrr}
+\toprule
+Flagged hot sites & C084 & C125\\
+\midrule
+Envelope / 4054 & 4049 & 3979\\
+12 symmetric pairs / 4054 & 4049 & 3968\\
+One upper deletion / 4054 & 4047 & 3904\\
+Width reduced by 25\% / 4054 & 4040 & 3814\\
+Width 0.4333 / 4054 & 217 & 76\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+In Table~\ref{tab:ccd}, the repeated exposures share detector sites. The envelope flagged none of the 74 held-out fitted peaks or the 128 sampled background
+controls per exposure. The envelope flagged both saturated sites in each exposure.
+Among all 174 eligible local maxima before profile selection, including
+calibration candidates, the envelope flagged six of unknown origin.
+These cannot be counted as confirmed false alarms. A median-neighbor
+cap comparison flagged 48 of 74 fitted controls. The 12 symmetric pairs lost 11 detections in C125. Adding
+the eight unequal-distance pairs recovered two, leaving nine
+additional detections attributable to triangles.
+
+An exploratory fit without the half-height support screen yielded
+a C125 width near 0.4333. The resulting collapse of detections shows
+why calibration matters. 
+Calibration screening and sample sizes were revised
+during exploration. These are descriptive results from one detector.
+
+\subsection{Stellar plateaus and persistent detector signals}
+We use unmodified MILAN Sky Survey exposures from a Stellina telescope
+with a Sony IMX178 sensor~\cite{milan}. Six M45 frames define reference
+positions. Six other M45 frames are used for evaluation. The width and
+comparison thresholds come from the reference frames. The noise
+allowance is re-estimated separately on each test frame and phase.
+The split is exploratory. We inspected frame statistics during development.
+
+\topic{Independent checks of detector coordinates}
+The star field moves by tens of pixels across exposures. In contrast,
+1,459 interior coordinates reached at least 10,000 codes in every
+reference frame. We retained all six test measurements at each site.
+We checked these positions in two images each of NGC1342 and M77 on
+other dates. The NGC1342 files have the reverse Bayer arrangement and
+were rotated by $180^\circ$ after inspecting the headers and initial
+mismatch. In those two images 1,459 and 1,459 positions met the same
+threshold. In M77 the counts were 1,458 and 1,458. A 71-column shift
+gave zero above 5,000 in all four controls. All 22 sites at their
+phase maximum throughout the reference sequence also reached that
+maximum in all four external images. These data establish persistent
+bright detector signals. They cannot distinguish elevated dark current
+from electronic faults.
+
+\topic{Stellar controls}
+We track 25 bright sources seen in at least five reference frames.
+A translation estimated from bright components transfers their locations
+to each test frame with sufficient matches. We select plateau samples
+within 16 physical pixels after excluding the persistent sites.
+The measured code ceilings are 65,534 for red and blue and 65,528 for
+green. A preliminary global cutoff missed green clipping and was
+corrected throughout. We obtain 5,894 samples across five frames.
+Thirty-three other plateau samples remain unassigned. The final frame
+contributes only detector sites. The labels describe recorded saturation
+near tracked stars, without independent full-well measurements.
+
+\topic{Operating points}
+We process each Bayer phase separately. On the first reference image,
+125 accepted elliptical Gaussian fits give a fifth percentile minor
+width of 0.569 same-phase spacings. For each frame, the error allowance is five times
+the phase median absolute deviation scaled by 1.4826. The center
+lower edge is the observed code minus this allowance. Finite
+neighbor caps add it to the code. The directional comparison
+takes the minimum of the larger cap in each of four opposite
+pairs in the inner ring. The median comparison uses the median
+of all 24 caps. Both flag if the center lower edge is larger. These empirical
+choices do not establish a physical guarantee. For L.A.Cosmic~\cite{lap}
+we use Astro-SCRAPPY 1.3.0~\cite{scrappy} with nominal unit gain,
+four iterations, phase noise and saturation settings. The PSF mode
+uses convolution with the measured Gaussian width. Cosmic-ray
+identification and persistent defect detection have distinct targets.
+
+\resulttable{M45 detections by sample group}{tab:stars}
+\begin{tabular}{lrrr}
+\toprule
+& Fixed & Stable & Stars\\
+Method & /8754 & /132 & /5894\\
+\midrule
+Optical envelope &7390&132&0\\
+12 symmetric pairs &7390&132&0\\
+One upper deletion &7069&132&0\\
+Width reduced by 25\% &251&121&0\\
+Directional comparison &8754&132&828\\
+Median comparison &8754&132&2237\\
+L.A.Cosmic, median &8743&131&39\\
+L.A.Cosmic, PSF &1&0&0\\
+\midrule
+Calibrated $\tau$ &8533&132&9\\
+Calibrated Gaussian ratio &8730&132&5\\
+Calibrated axial ratio &8746&132&7\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:stars} reports flags. The stable subset uses the 22 reference-selected
+sites, including one test reading below the plateau. Restricting
+instead to \emph{all} plateau readings at persistent sites exchanges
+one sample for another. Of the 132 reference-selected readings,
+131 belong to both groups. The test-plateau group spans 23 sites. The envelope then flags 131 of 132
+and median L.A.Cosmic flags 130. The last three rows threshold each
+score at its maximum on 10,758 reference stellar samples. The ratios
+divide the center lower edge by the Gaussian-weighted mean of 24
+neighbor codes or the arithmetic mean of the four axial codes,
+plus the allowance. Gaussian weights are proportional to
+$\exp(-\rho\|p_i\|^2)$. These baselines retain finite clipped
+values. The calibrated axial ratio outperforms calibrated $\tau$ on both
+counts. The PSF variant almost never fires at this sampling and setting.
+
+\topic{Why the tie matters}
+The sharp pair condition certifies equality on 8,742 of 8,754
+persistent-site observations. Actual fixed-width decisions agree on
+every tested observation. Reducing the stellar radius to four pixels
+retains 2,700 samples, with zero envelope flags and all 39 median
+L.A.Cosmic flags across 11 tracks. Even among 29 stellar samples with
+no immediate same-phase saturated neighbor, the envelope flags zero
+and median L.A.Cosmic flags 12. These are correlated measurements of
+one field. Pixel counts cannot be interpreted as independent replications.
+
+\subsection{Testing beyond the guaranteed pair regime}
+We fixed a contrast protocol before evaluating the first and middle
+exposures of each of three additional MILAN fields, NGC7209, NGC7293
+and NGC7640. They share the Stellina detector. We retained the M45 mask,
+width, error rule and plateau levels, rotating RGGB files to the
+reference orientation. All 1,459 mapped sites exceeded 5,000 codes
+in every frame. Only 11 of the 8,754 mapped observations had finite
+axial limits and log contrast $L>2\rho/3$. All four upper-only rules in Table~\ref{tab:high} flagged all 11.
+This is too small a sample for a general comparison.
+
+Outside a two-step same-phase margin around mapped sites we found
+44,939 such high-contrast neighborhoods. The full envelope strictly
+improved on all two-point bounds in only two. No native centers were
+flagged. These centers lack independent labels. In a separate
+counterfactual test we changed only the central code of 44,903
+unsaturated neighborhoods to its phase maximum. Each of the four upper-only rules flagged
+44,585. Another 726 neighborhoods lacked a finite axial cap. They are
+outside the theorem's assumptions and were analyzed separately.
+
+\resulttable{High-contrast results for 8,097 Andor readings and 44,903 Stellina overwrites}{tab:high}
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{2}{c}{Andor (8,097)}
+ & Stellina\\
+Rule & Looser & Flags & Flags\\
+\midrule
+Axial unit pairs &2967&8000&44585\\
+12 symmetric pairs &2580&8006&44585\\
+All two-point supports &2408&8008&44585\\
+Full envelope &0&8017&44585\\
+\bottomrule
+\end{tabular}
+\end{table}
+The Andor analysis in Table~\ref{tab:high} stratifies previously observed dark-confirmed
+sites retrospectively. Of 8,108 Andor readings, seven were
+in the guaranteed regime and four lacked a finite axial cap.
+The remaining 8,097 form the table's high-contrast subset.
+The first numerical column counts bounds above the full
+envelope. The nine extra flags over all two-point supports
+are the same C125 readings counted earlier. A strict change of bound seldom changes
+the decision. For the Andor readings, the interval $[B,A]$ resolved
+8,032 decisions without a full search. For Stellina overwrites it
+resolved 44,623. The uniform interval $[A-G,A]$ resolved 8,012 and
+44,586 respectively. These are counts of avoidable searches, not
+measured speedups. Contrast here includes sensor noise and other
+defects as well as scene structure. The conditional screen was developed after the main comparison.
+
+\section{Transfer to bright transients}
+\label{sec:lco}
+\subsection{One deletion on seven sequences}
+We selected fields and thresholds before scoring the Las Cumbres
+Observatory (LCO) test set~\cite{lco}. For each site and telescope class (0.4 or 2~m),
+we took the alphabetically first masked sequence. The seven sequences
+contain 21 calibrated, aligned exposures at five sites. These test
+transient particle events. The temporal labels exclude astronomical
+sources and isolated hot pixels. They cannot validate the attribution
+of clipped codes to fixed defects.
+
+We selected finite $5\times5$ neighborhoods around $3\times3$
+local maxima more than five noise units above the frame median.
+In pipeline units we used $\sigma(I)=\sqrt{|I|+R^2}$ with header
+read noise $R$, evaluating this at the median for selection and
+at each reading for the interval half-width $5\sigma(I)$.
+We capped readings at the lesser of linearity and saturation
+thresholds and removed their upper limits there.
+We set $s$ to 0.8 times the header FWHM in pixels divided by
+2.35482. Neither width nor error allowance is a coverage guarantee.
+We ran Astro-SCRAPPY at its default thresholds with unit gain, the same
+read noise and the same cutoff.
+
+Of 64,992 candidate peaks, 2,910 had cosmic-ray (CR) labels with
+zero ignore mask, and 25,626 were unmarked with zero ignore mask.
+We separately counted 22,914 source-mask peaks with a value above
+the selection threshold within one pixel in both other frames.
+Only three reached header saturation. The remaining 13,542 peaks were outside the three reported groups.
+These repeated sources are proxies. Unmarked peaks may include genuine unlabelled events.
+
+\resulttable{LCO peak flags at the frozen settings}{tab:lco}
+\begin{tabular}{lrrrr}
+\toprule
+Rule & Labelled & Unmarked & Repeated & Skipped\\
+\midrule
+Two-point &2139&107&421&0\\
+Upper only &2153&107&421&0\\
+All lower sites &1215&105&176&984\\
+One lower deletion &1701&105&186&452\\
+Upper fallback &2153&107&428&0\\
+L.A.Cosmic &2700&19555&696&0\\
+\bottomrule
+\multicolumn{5}{l}{Skipped counts abstentions among labelled peaks.}
+\end{tabular}
+\end{table}
+In Table~\ref{tab:lco}, one deletion lost 452 labelled peaks
+relative to upper limits alone, with losses in every sequence
+and no gains. Reverting to upper limits on contradiction restored
+all 452 but added seven repeated-source flags. A post hoc check
+found two or more other labelled pixels within the window of
+every lost peak, versus 2,325 of 2,910 overall. The reference
+procedure grows masks around detections, so the number of labels
+does not count independent corruptions.
+
+At width fractions 0.6 and 1.0 the one-deletion test added zero
+and one labelled peak and lost 259 and 601, respectively.
+At three noise units and fraction 0.8 it added none and lost 754.
+L.A.Cosmic flagged 19,530 of 23,311 unmarked peaks on the
+0.4~m instruments versus 25 of 2,315 on the 2~m instruments.
+These are disagreements at default thresholds. Pooling them as
+false alarms or comparing the methods at equal sensitivity
+would require additional evidence.
+
+\subsection{Do individual deletions help in practice?}
+We froze a separate test on eleven previously unused Las
+Cumbres Observatory (LCO) sequences~\cite{lco}, taking the
+last masked test filename in each site and aperture stratum
+instead of the first used in the seven-sequence comparison. We
+used all 33 aligned science images, the original $0.8$
+header-width factor, five-noise-unit intervals and the same
+peak, mask and repeated-source definitions. Of 137,612
+candidate peaks, 5,399 were labelled transients, 36,100
+were unmarked outside ignored regions, and 71,812 were
+repeated-source proxies. The rest enter none of these three
+categories.
+
+\resulttable{LCO flags and abstentions on 33 additional exposures}{tab:site}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Labelled} & \multicolumn{2}{c}{Repeated}\\
+Rule & Flags & Skips & Flags & Skips\\
+\midrule
+Upper only &4613&0&2492&0\\
+Fragments &4470&143&898&1733\\
+Whole pairs &4572&41&1278&1338\\
+Individual sites &4470&143&898&1733\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every rule flagged six unmarked peaks. No interval rule
+added a labelled flag over caps alone. Lost detections were
+abstentions. We also withheld the central reading of up to
+100 bright, unsaturated repeat peaks per frame, requiring
+a local maximum at the same coordinate on both companion
+frames. Of 1,562 such peaks, $C_4$ tightened the upper bound
+by more than $10^{-5}$ times the central reading on 57,
+versus 56 for $T_{5,4}$ and 11 for $B_4$. They abstained on
+128, 128 and 94 peaks respectively. A withheld noisy
+reading is not a noiseless optical reference.
+
+
+\topic{Paired comparison}
+The preceding counts compare each rule with the upper-only
+ceiling. To isolate the effect of requiring a common deletion
+set, we also compared the three rules at the same peaks.
+This retrospective comparison includes the 1,434 peaks with
+finite results from all three rules. We count a difference
+only if it exceeds $10^{-5}$ of the central reading.
+The common rule tightened the fragment ceiling on four peaks
+and the paired ceiling on 49. Only two peaks improved on
+the smaller of the two separate ceilings. The distinction
+in Theorem~\ref{thm:sites} was therefore rare in this sample.
+The comparison excludes abstentions, which are reported above.
+
+\topic{Numerical and formal checks}
+On the common four-fault construction we used
+$t=2^{-3},\ldots,2^{-9}$. Regressing log excess on log
+$\delta$ over the five smallest errors gave slopes 0.673
+for both separate rules and 1.000 for $C_4$. The two
+higher-budget slopes for $C_5,C_6$ were 0.673 on the
+five-fault example. Explicit subset enumeration through
+four deletions agreed with the local count on 24 random
+patches. All 768 six-component protection trials passed.
+
+We also checked the unequal-budget constructions. At
+$t=2^{-5},\ldots,2^{-9}$, trial $1+t^2/8$ required exactly
+$10-k$ deletions for each $k=0,\ldots,5$ in the specified
+ordering of ten sites. On the constant-gap example the trial
+$1+1/64$ required $14-k$ for $k=0,\ldots,7$. These finite
+checks illustrate the thresholds without establishing the rates.
+
+Lean~4 checks the finite geometry and the two counting steps
+for individual deletion. The separate paired proof verifies
+the linear estimate through three faults in oriented coordinates,
+including cancellation and coefficient bounds for normalized
+finite mixtures and their pointwise limits. The unequal-budget
+rate theorem, optical transfer and linear programs rely on the
+written proofs. The numerical comparisons use floating-point
+tests of copositivity. We check the minimum eigenvalue and an
+associated eigenvector on each principal face after diagonal
+normalization, using a tolerance of $10^{-12}$. A negative
+minimum on the nonnegative unit sphere has a positive
+eigenvector on its support. In a repeated eigenspace one
+can move to a smaller face without changing the minimum.
+
+\section{Discussion}
+The value of budget information depends on the overlap of two
+explanations at the largest possible brightness ratio. A two-sided
+check on the same caps is therefore essential. The threshold is
+sensitive to the geometry of the response library. Increasing the
+range of offsets made the unrestricted bound substantially looser,
+yet brought the one-fault threshold closer to unit slack. Restricting
+the fault budget cannot compensate for every poorly constrained
+optical degree of freedom.
+
+The Hubble experiments illustrate a limitation of pointwise
+optimality. At fixed optical assumptions, unrestricted optimization
+produced tighter deterministic bounds. It also selected filters
+that failed on nine measured responses where every member of
+the fixed bank passed. The intermediate extension preserved the old
+ceiling and missed just one of these profiles. Restriction can help transfer
+at a measurable cost. The split was used during method development,
+and the F814W failure shows why a new band needs its own audit. An additional common-focus
+constraint reduced the median bound by only 0.18 percent on a
+22-target sensitivity sample while substantially increasing runtime
+(supplement, Section~II-D). The simpler geometric bound can be a useful
+first screen. If a proposed lower measurement exceeds that bound,
+it also exceeds the pointwise maximum. An inconclusive screen can be
+followed by the linear program.
+
+
+For the continuous model, the seven opposite pairs explain why
+the same four bad lower readings can affect two rules differently.
+A common deletion set preserves more information than optimizing
+each family of tests separately. In the additional LCO sample it improved on both separate bounds at just two comparable peaks.
+Clusters of transient pixels also made lower constraints
+inconsistent. Counting abstentions alongside flags is essential
+in this setting.
+
+\topic{Limits of interpretation}
+The finite-library guarantee assumes positive response ratios, a valid cap at every
+retained site and membership of the optical mixture in the declared
+set. Extended background structure, charge redistribution, optical
+mismatch and negative sensor errors can violate these assumptions.
+The rectangular uncertainty calculation permits independent changes
+of every ratio. Real point spread function errors have spatial
+correlations and share a central normalization. A calibrated joint
+error set could give a different transition. The study does not
+supply a physical bound on that set. Neither the consistency checks
+nor the separate temporal-mask comparison measure general image
+restoration quality.
+
+\topic{Conclusion}
+With calibrated responses, the two budgets determine when the
+worst-case ambiguity can improve. A particular library can reach
+the unrestricted ratio earlier, and a particular measured patch
+can still admit a much tighter pointwise bound. With a blur floor,
+the sum of the budgets instead controls how many accurate lower
+readings remain available to the moment tests. Both analyses
+identify a cost of protection. On real exposures that cost
+depends on the validity of the optical calibration and the
+spatial arrangement of the contaminated pixels. Neither a tight
+endpoint nor a rejection alone identifies the physical origin
+of a bright reading.
+
+\section*{Data and software availability}
+The supplementary archive contains the acquisition manifests,
+analysis code, selected measurements, field summaries and optimization
+certificates. Telescope products and calibration arrays are retrieved
+from their original public archives. The temporal-mask study uses the
+separate test archive of Kwon et al.~\cite{kwon}. The supplement
+describes the finite-library experiments. The combined release
+also includes the continuous-model scripts, derived camera tables
+and formal proof sources. The Andor, MILAN and LCO observations
+are available from their respective archives~\cite{andor,milan,lco}.
+
+\section*{Acknowledgments}
+This study uses observations from the NASA/ESA Hubble Space Telescope
+in programs 10424, 10775 and 14074, accessed through the public STScI archive
+mirror and the ESA Hubble Science Archive catalog. The Association of
+Universities for Research in Astronomy operates STScI for NASA under
+contract NAS 5-26555. We acknowledge the ACS instrument team for
+the focus libraries, the WFC3 team for its standard response products,
+and the original observing teams for the data.
+
+\section*{Disclosure of automated assistance}
+A generative language model assisted with literature searches,
+mathematical derivations, drafting, software implementation,
+experimental analysis and manuscript preparation. The numerical checks, proof scope and dependence on external data are documented in the accompanying materials.
+
 \IEEEtriggeratref{27}
-\begin{thebibliography}{10}
-\bibitem{rhoads} J. Rhoads. \href{https://arxiv.org/abs/astro-ph/0002041}{Cosmic Ray Rejection by Linear Filtering of Single Images}. PASP, 2000.
-\bibitem{lap} P. van Dokkum. \href{https://arxiv.org/abs/astro-ph/0108003}{Cosmic-Ray Rejection by Laplacian Edge Detection}. PASP, 2001.
-\bibitem{deep} K. Zhang and J. Bloom. \href{https://arxiv.org/abs/1907.09500}{deepCR: Cosmic Ray Rejection with Deep Learning}. 2020. \href{https://github.com/kmzzhang/deepCR-paper/tree/264fc21341d0ea0afa7075ed4d0429459c8863c1/paper/data}{ACS test archive}.
-\bibitem{lco} C. Xu et al. \href{https://arxiv.org/abs/2106.14922}{Cosmic-CoNN: A Cosmic Ray Detection Deep-Learning Framework, Dataset, and Toolkit}. \href{https://doi.org/10.5281/zenodo.5034763}{LCO CR dataset}, 2021.
-\bibitem{stark} P. B. Stark. \href{https://www.stat.berkeley.edu/~stark/Preprints/resolution07.pdf}{Generalizing resolution}. Inverse Problems 24, 034014, 2008.
-\bibitem{cho} S. Cho, J. Wang and S. Lee. \href{https://cg.postech.ac.kr/papers/deconv_outliers.pdf}{Handling Outliers in Non-Blind Image Deconvolution}. ICCV, 2011.
-\bibitem{korolev} Y. Korolev and J. Lellmann. \href{https://arxiv.org/abs/1708.01244}{Image reconstruction with imperfect forward models and applications in deblurring}. 2017 preprint.
-\bibitem{bungert} L. Bungert et al. \href{https://arxiv.org/abs/2005.14131}{Variational regularisation for inverse problems with imperfect forward operators and general noise models}. 2020 preprint.
-\bibitem{fault} F. Harirchi, S. Z. Yong and N. Ozay. \href{https://arxiv.org/abs/1704.05947}{Guaranteed Fault Detection and Isolation for Switched Affine Models}. 2017 preprint.
-\bibitem{cailow} T. T. Cai and M. G. Low. \href{https://arxiv.org/abs/math/0503662}{An adaptation theory for nonparametric confidence intervals}. Annals of Statistics 32, 1805--1840, 2004.
-\bibitem{etzion} T. Etzion. \href{https://etzion.net.technion.ac.il/files/2016/02/P18.pdf}{New lower bounds for asymmetric and unidirectional codes}. IEEE Trans. Inf. Theory 37, 1991.
-\bibitem{fawzi} H. Fawzi, P. Tabuada and S. Diggavi. \href{https://arxiv.org/abs/1205.5073}{Secure estimation and control for cyber-physical systems under adversarial attacks}. 2012 preprint.
-\bibitem{bernstein} B. Bernstein and C. Fernandez-Granda. \href{https://arxiv.org/abs/1707.00808}{Deconvolution of Point Sources: A Sampling Theorem and Robustness Guarantees}. 2018 preprint.
-\bibitem{kaplan} W. Kaplan. \href{https://doi.org/10.1016/S0024-3795(00)00138-5}{A test for copositive matrices}. Linear Algebra Appl. 313, 203--206, 2000.
-\bibitem{acspsf} Space Telescope Science Institute. \href{https://www.stsci.edu/hst/instrumentation/acs/data-analysis/psf}{ACS point spread functions}. Focus-diverse ACS/WFC F435W, F606W and F814W libraries (SM3 and SM4).
-\bibitem{kwon} K. J. Kwon, K. Zhang and J. S. Bloom. \href{https://doi.org/10.3847/2515-5172/abf6c8}{DEEPCR on ACS/WFC: Cosmic-Ray Rejection for HST ACS/WFC Photometry}. Research Notes of the AAS 5, 98, 2021. \href{https://doi.org/10.5281/zenodo.4295902}{Test archive}.
+\begin{thebibliography}{99}
+\bibitem{stark} P. B. Stark,
+\href{https://www.stat.berkeley.edu/~stark/Preprints/resolution07.pdf}{Generalizing
+resolution}, Inverse Problems, 24 (2008), 034014.
+\bibitem{ettehad} M. Ettehad and S. Foucart,
+\href{https://doi.org/10.1137/20M1328476}{Instances of computational
+optimal recovery: Dealing with observation errors},
+SIAM/ASA J. Uncertain. Quantif., 9(4), 1438--1456 (2021).
+\bibitem{cai} T. T. Cai and M. G. Low,
+\href{https://arxiv.org/abs/math/0503662}{An adaptation theory for
+nonparametric confidence intervals}, Ann. Statist., 32 (2004),
+pp.~1805--1840.
+\bibitem{cassuto} Y. Cassuto, M. Schwartz, V. Bohossian and J. Bruck,
+\href{https://authors.library.caltech.edu/records/rj4a5-1yq88}{Codes for
+asymmetric limited-magnitude errors with application to multilevel flash
+memories}, IEEE Trans. Inform. Theory, 56 (2010), pp.~1582--1595.
+\bibitem{fawzi} H. Fawzi, P. Tabuada and S. Diggavi,
+\href{https://arxiv.org/abs/1205.5073}{Secure estimation and control
+for cyber-physical systems under adversarial attacks}, IEEE Trans. Autom. Control, 59(6), 1454--1467 (2014).
+\bibitem{rhoads} J. E. Rhoads,
+\href{https://arxiv.org/abs/astro-ph/0002041}{Cosmic ray rejection
+by linear filtering of single images}, Publ. Astron. Soc. Pacific,
+112, 703--710 (2000).
+\bibitem{lap} P. G. van Dokkum,
+\href{https://arxiv.org/abs/astro-ph/0108003}{Cosmic-ray rejection by
+Laplacian edge detection}, Publ. Astron. Soc. Pacific, 113, 1420--1427 (2001).
+\bibitem{deep} K. Zhang and J. S. Bloom,
+\href{https://arxiv.org/abs/1907.09500}{deepCR: Cosmic ray rejection
+with deep learning}, Astrophys. J., 889, 119 (2020).
+\bibitem{kwon} K. J. Kwon, K. Zhang and J. S. Bloom,
+\href{https://doi.org/10.3847/2515-5172/abf6c8}{deepCR on ACS/WFC:
+Cosmic-ray rejection for HST ACS/WFC photometry}, Res. Notes AAS,
+5 (2021), 98. \href{https://doi.org/10.5281/zenodo.4295902}{Data archive}.
+\bibitem{bernstein} B. Bernstein and C. Fernandez-Granda,
+\href{https://arxiv.org/abs/1707.00808}{Deconvolution of point sources:
+A sampling theorem and robustness guarantees}, Commun. Pure Appl. Math., 72(6), 1152--1230 (2019).
+\bibitem{anderson} J. Anderson,
+\href{https://www.stsci.edu/files/live/sites/www/files/home/hst/instrumentation/acs/documentation/instrument-science-reports-isrs/_documents/isr2202.pdf}{One-pass HST photometry with hst1pass},
+STScI Instrument Science Report ACS 2022-02 (2022), Appendix S.
+\bibitem{psf} Space Telescope Science Institute,
+\href{https://www.stsci.edu/hst/instrumentation/acs/data-analysis/psf}{ACS
+point spread functions}, focus-dependent ACS/WFC library.
+\bibitem{armstrong} T. B. Armstrong and M. Koles\'ar,
+\href{https://www.princeton.edu/~mkolesar/papers/optimal.pdf}{Optimal
+inference in a class of regression models}, Econometrica, 86(2), 655--683 (2018).
+\bibitem{chen} M. Chen, C. Gao and Z. Ren,
+\href{https://arxiv.org/abs/1511.04144}{A general decision theory for
+Huber's contamination model}, Electron. J. Statist., 10(2), 3752--3774 (2016).
+\bibitem{kuusela} M. Kuusela and P. B. Stark,
+\href{https://arxiv.org/abs/1512.00905}{Shape-constrained uncertainty
+quantification in unfolding steeply falling elementary particle spectra},
+Ann. Appl. Stat., 11(3), 1671--1710 (2017).
+\bibitem{jiang} X. Jiang, G. Raskutti and R. Willett,
+\href{https://pages.cs.wisc.edu/~raskutti/publication/PhotonCSMinimax.pdf}{Minimax optimal rates for Poisson inverse problems with physical constraints}, IEEE Trans. Inf. Theory, 61(8), 4458--4474 (2015).
+\bibitem{juditsky} A. Juditsky and A. Nemirovski,
+\href{https://arxiv.org/abs/0908.3108}{Nonparametric estimation by convex
+programming}, Ann. Statist., 37(5A), 2278--2300 (2009).
+\bibitem{stanley} M. Stanley, P. Patil and M. Kuusela,
+\href{https://arxiv.org/abs/2111.01091}{Uncertainty quantification for
+wide-bin unfolding: One-at-a-time strict bounds and prior-optimized
+confidence intervals}, J. Instrum., 17, P10013 (2022).
+\bibitem{cohen} R. E. Cohen et al.,
+\href{https://doi.org/10.3847/1538-3881/aac889}{Deep Hubble Space
+Telescope imaging of globular clusters toward the Galactic bulge:
+Observations, data reduction, and color--magnitude diagrams},
+Astronom. J., 156, 41 (2018).
+\bibitem{dq} Space Telescope Science Institute,
+\href{https://hst-docs.stsci.edu/acsdhb/files/147981972/226395169/3/1769626064477/acs_dhb.pdf}{ACS Data Handbook},
+version 14.0, data quality flag definitions.
+\bibitem{survey} A. Sarajedini et al.,
+\href{https://doi.org/10.1086/511979}{The ACS Survey of Galactic Globular
+Clusters. I. Overview and clusters without previous Hubble Space
+Telescope photometry}, Astronom. J., 133, 1658--1672 (2007).
+\bibitem{boyd} S. Boyd and L. Vandenberghe, \href{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}{Convex Optimization}, Cambridge University Press, 2004, Chs.~3 and 5.
+\bibitem{uvis} Space Telescope Science Institute, \href{https://www.stsci.edu/hst/instrumentation/wfc3/data-analysis/psf}{WFC3 point spread functions}, UVIS standard PSF libraries. Filter names and file digests accompany the data.
 \bibitem{loghessian} N. Gozlan et al. \href{https://arxiv.org/abs/1907.10896}{Log-Hessian and Deviation Bounds for Markov Semi-Groups, and Regularization Effect in $L^1$}. 2019 preprint.
 \bibitem{violations} J. Matou\v{s}ek. \href{https://doi.org/10.1007/BF02570713}{On geometric optimization with few violated constraints}. Discrete Comput. Geom. 14, 365--384, 1995.
 \bibitem{cct} K. Zhang, E. Crooks and A. Orlando. \href{https://arxiv.org/abs/1609.09015}{Compensated Convexity Methods for Approximations and Interpolations of Sampled Functions in Euclidean Spaces: Theoretical Foundations}. 2016 preprint, Eq.~(1.1).
@@ -115,23 +2774,16 @@ focus and position.
 \bibitem{mixtures} P. J. di Dio. \href{https://arxiv.org/abs/1804.07058}{The Multidimensional Truncated Moment Problem: Gaussian and Log-Normal Mixtures, Their Carath\'eodory Numbers, and Set of Atoms}. 2018 preprint.
 \bibitem{angle} D. Castano, V. E. Paksoy and F. Zhang. \href{https://arxiv.org/abs/1407.2800}{Angles, Triangle Inequalities, Correlation Matrices and Metric-Preserving and Subadditive Functions}. 2014 preprint, Proposition 1.
 \bibitem{cp} W. So and C. Xu. \href{https://arxiv.org/abs/1308.3193}{When does cp-rank equal rank?} 2013 preprint, Corollary 2.4.
-\bibitem{ebt} A. Eftekhari, T. Bendory and G. Tang. \href{https://arxiv.org/abs/1805.09513}{Stable Super-Resolution of Images: A Theoretical Study}. Preprint.
+\bibitem{ebt} A. Eftekhari, T. Bendory and G. Tang. \href{https://arxiv.org/abs/1805.09513}{Stable Super-Resolution of Images: A Theoretical Study}. Inf. Inference, 10(1), 161--193 (2021).
 \bibitem{multi} B. Kurmanbek and E. Robeva. \href{https://arxiv.org/abs/2210.09979}{Multivariate Super-Resolution without Separation}. 2022 preprint.
 \bibitem{collision} P. Liu and H. Ammari. \href{https://arxiv.org/abs/2212.00536}{Super-resolution of positive near-colliding point sources}. 2022 preprint.
 \bibitem{truncated} M. Barreto, O. Marchal and J. Arbel. \href{https://arxiv.org/abs/2403.08628}{Optimal sub-Gaussian variance proxy for truncated Gaussian and exponential random variables}. 2024 preprint.
-\bibitem{beurling} Y. de Castro and F. Gamboa. \href{https://ydecastro.github.io/research/paper4.pdf}{Exact reconstruction using Beurling minimal extrapolation}.
-\bibitem{zalar} A. Zalar. \href{https://arxiv.org/abs/2101.00486}{The strong truncated Hamburger moment problem with and without gaps}.
-\bibitem{wuyang} Y. Wu and P. Yang. \href{https://arxiv.org/abs/1807.07237}{Optimal estimation of Gaussian mixtures via denoised method of moments}.
-\bibitem{remez} P. Borwein and T. Erd\'elyi. \href{https://people.tamu.edu/~terdelyi/papers-online/remez7.pdf}{Pointwise Remez- and Nikolskii-type inequalities for exponential sums}.
-\bibitem{copothree} J.-B. Hiriart-Urruty and A. Seeger. \href{https://www.math.univ-toulouse.fr/~jbhu/Copositivity_SIREV.pdf}{A variational approach to copositive matrices}, Proposition 2.2.
+\bibitem{kaplan} W. Kaplan. \href{https://doi.org/10.1016/S0024-3795(00)00138-5}{A test for copositive matrices}. Linear Algebra Appl. 313, 203--206, 2000.
 \bibitem{andor} M. Craig. \href{https://doi.org/10.5281/zenodo.3245296}{Feder Observatory Andor Aspen CG16M observations}. Zenodo, 2019.
 \bibitem{guide} Astropy CCD Data Reduction Guide. \href{https://www.astropy.org/ccd-reduction-and-photometry-guide/notebooks/08-01-Identifying-hot-pixels.html}{Identifying hot pixels}.
 \bibitem{milan} O. Parisot et al. \href{https://www.sciencedirect.com/science/article/pii/S2352340923002524}{MILAN Sky Survey, a dataset of raw deep sky images captured during one year with a Stellina automated telescope}. Data in Brief 48, 109133, 2023. \href{https://doi.org/10.5281/zenodo.7399412}{November archive}.
 \bibitem{scrappy} Astro-SCRAPPY developers. \href{https://astroscrappy.readthedocs.io/en/latest/api/astroscrappy.detect_cosmics.html}{Cosmic ray detection implementation and parameters}.
-\bibitem{hst} Space Telescope Science Institute. \href{https://www.stsci.edu/hst/instrumentation/wfc3/data-analysis/psf}{WFC3 point spread functions}. UVIS F606W standard library.
-\bibitem{orderstat} B. O'Neill. \href{https://doi.org/10.1007/s44199-025-00125-y}{The Distribution of Order Statistics Under Sampling Without Replacement}. J. Stat. Theory Appl., 24, 663--698, 2025.
-\bibitem{siddcc} M. Mohammadi et al. \href{https://arxiv.org/abs/2607.11090}{Why Low-Light Cameras Go Color Blind: Removing Color Bias in Raw Denoising}. 2026 preprint.
-\bibitem{scale} T. Lindeberg. \href{https://www.csc.kth.se/~tony/book-ch4.html}{Scale-Space Theory in Computer Vision}, ch. 4.
-\bibitem{sidd} A. Abdelhamed, S. Lin and M. Brown. \href{https://abdokamel.github.io/sidd/}{A High-Quality Denoising Dataset for Smartphone Cameras}. CVPR, 2018.
+\bibitem{lco} C. Xu et al. \href{https://arxiv.org/abs/2106.14922}{Cosmic-CoNN: A Cosmic Ray Detection Deep-Learning Framework, Dataset, and Toolkit}. \href{https://doi.org/10.5281/zenodo.5034763}{LCO CR dataset}, 2021.
 \end{thebibliography}
+
 \end{document}

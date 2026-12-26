@@ -1,0 +1,50 @@
+{
+  "utility": {
+    "checked": 2296,
+    "abstained": 4
+  },
+  "ACS": {
+    "tested": 288990,
+    "unrestricted_miss": 9,
+    "extension_miss": 1,
+    "restricted_miss": 0
+  },
+  "planned": {
+    "tested": 28392,
+    "unrestricted_miss": 29,
+    "extension_miss": 1,
+    "restricted_miss": 1
+  },
+  "exploratory": {
+    "tested": 18928,
+    "unrestricted_miss": 32,
+    "extension_miss": 3,
+    "restricted_miss": 1
+  },
+  "test": {
+    "n": 540,
+    "tighter_than_bank": 540,
+    "close_to_lp": 422,
+    "above_geometry": 1,
+    "extension_vs_bank_pct": 1.09,
+    "bank_vs_geometry_pct": 3.59,
+    "extension_vs_geometry_pct": 4.89
+  },
+  "extra": {
+    "n": 1706,
+    "tighter_than_bank": 1629,
+    "close_to_lp": 1183,
+    "above_geometry": 1,
+    "extension_vs_bank_pct": 1.14,
+    "bank_vs_geometry_pct": 4.07,
+    "extension_vs_geometry_pct": 5.35
+  },
+  "optical_limits": {
+    "references": 42,
+    "proofs": 15
+  },
+  "optical_supplement": {
+    "references": 0,
+    "proofs": 0
+  }
+}
