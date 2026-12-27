@@ -3,8 +3,9 @@ import csv
 import re
 from pathlib import Path
 
-TITLE='How Bright Can a Missing Pixel Be?'
-SUBTITLE='Optical Bounds with Unreliable Neighbors'
+TITLE='Sharp Optical Bounds for Missing and'
+SUBTITLE='Saturated Pixels with Unreliable Neighbors'
+RUNNING_TITLE='Sharp Optical Bounds for Missing and Saturated Pixels'
 AUTHOR='Krish'
 
 def grid_table():
@@ -51,7 +52,7 @@ def bibliography(s):
 
 def finalize(s):
     s=re.sub(r'\\title\{.*?\}\s*\\author\{[^}]*\}',lambda _:r'\title{'+TITLE+r'\\'+SUBTITLE+'}\n'+r'\author{'+AUTHOR+'}',s,count=1,flags=re.S)
-    s=s.replace('Image Processing \\textperiodcentered\\ Manuscript for Review','Krish \\textperiodcentered\\ Optical Bounds with Unreliable Neighbors')
+    s=s.replace('Image Processing \\textperiodcentered\\ Manuscript for Review','Krish \\textperiodcentered\\ '+RUNNING_TITLE)
     s=s.replace(r'Outside this model class, decisions are treated as infeasible rather'+'\nthan guaranteed.','A false premise can invalidate the decision.')
     s=s.replace('programming duality, and feasible-set formulation are classical tools;\nour contribution','programming duality and feasible-set formulation are classical tools. Our contribution')
     s=s.replace('This gives $r\\le D+O(\\eta)(\\|u\\|_1+\\|v\\|_1)$. There are only',r"""To see the constant, let $M$ and $m$ be the largest and
@@ -79,7 +80,7 @@ weight and first takes a median within each field.""")
                 'the focus libraries, the WFC3 team for its standard response products,\\nand the original observing teams for the data.'.replace('\\n','\n'))
     s=s.replace('In the additional LCO sample it\nimproved the ceiling over the fragment rule on very few peaks.',
                 r'In the additional LCO sample it improved on both separate bounds at just two comparable peaks.')
-    s=s.replace(r'\begin{thebibliography}',r'\IEEEtriggeratref{27}'+'\n'+r'\begin{thebibliography}')
+    s=s.replace(r'\begin{thebibliography}',r'\IEEEtriggeratref{15}'+'\n'+r'\begin{thebibliography}')
     return bibliography(s)
 
 def supplement(preamble,source):
@@ -98,6 +99,6 @@ def supplement(preamble,source):
     body=body.replace(r'-1\right),\qquad',r'-1\right),\\')
     body=body.replace(r'{T s_j}\right).',r'{T s_j}\right).\end{gathered}')
     body=body.replace(r'\begin{table}[ht]',r'\begin{table}[!t]\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.14}')
-    body=body.replace(r'\maketitle',r'\markboth{Krish \textperiodcentered\ Supplementary Material}{Optical Bounds with Unreliable Neighbors}'+'\n'+r'\maketitle')
+    body=body.replace(r'\maketitle',r'\markboth{Krish \textperiodcentered\ Supplementary Material}{'+RUNNING_TITLE+'}\n'+r'\maketitle')
     title=r'\title{Supplementary Material\\'+TITLE+r'\\'+SUBTITLE+'}\n'+r'\author{'+AUTHOR+'}\n'
     return preamble.replace('pdftitle={','pdftitle={Supplementary Material. ')+title+body

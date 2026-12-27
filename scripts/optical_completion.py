@@ -1,6 +1,7 @@
 """Compute and verify the least monotone, homogeneous, superadditive extension."""
 from optical_grid_audit import P,rows,write,prepare,rays,instrument,norm,np,limits,BANDS,json,gzip
 from scipy.optimize import linprog
+from fractions import Fraction
 import sys
 
 class Completion:
@@ -8,6 +9,30 @@ class Completion:
         self.S=S
         self.A=A
         self.active=set(S.argmin(0).tolist()+[int(S.sum(1).argmin())])
+
+    def unit_check(self,h,p,passed):
+        """Exact sign at one for the finite binary64 matrices S and A."""
+        def exact(v):
+            return tuple(Fraction.from_float(float(x)) for x in v)
+        def dot(u,v):
+            return sum(x*y for x,y in zip(u,v,strict=True))
+        def combination(matrix,ids,weights):
+            cols=zip(*(exact(matrix[j]) for j in ids),strict=True)
+            return tuple(dot(weights,c) for c in cols)
+        h=exact(h)
+        if passed:
+            mass=exact(p['mass'])
+            used=combination(self.S,p['ids'],mass)
+            r=[x-y for x,y in zip(h,used,strict=True)]
+            assert min(r)>=0
+            assert sum(mass)+min(dot(exact(a),r) for a in self.A)>=1
+        else:
+            # Enforce the simplex and both dual inequalities exactly.
+            u=exact(p['weight'])
+            mix=combination(self.A,p['mix'],[x/sum(u) for x in u])
+            w=tuple(map(max,exact(p['filter']),mix))
+            response=min(dot(exact(s),w) for s in self.S)
+            assert dot(w,h) < (1-Fraction(1,10**8))*min(1,response)
 
     def solve(self,h):
         assert (h>0).all() and np.isfinite(h).all()
@@ -57,6 +82,8 @@ class Completion:
         raise ArithmeticError('iteration limit')
 
     def check(self,h,p):
+        assert all(0<=i<len(self.S) for i in p['ids'])
+        assert all(0<=i<len(self.A) for i in p['mix'])
         mass=np.array(p['mass'])
         weight=np.array(p['weight'])
         w=np.array(p['filter'])
@@ -94,6 +121,8 @@ def test(check=False):
             lo,hi=assess(band+'_'+r['id'],x,model)
             assert lo<=float(r['bank'])+1e-8 and hi>=float(r['lower'])-1e-8
             assert lo>=1 or hi<1-1e-8,(lo,hi)
+            model.unit_check(x,saved[band+'_'+r['id']],lo>=1)
+            assert (float(r['bank'])>=1-1e-8 or hi<1-1e-8)
             missed+=int(hi<1-1e-8)
             failures.append(dict(band=band,id=r['id'],lower=lo,upper=hi))
         print(band,len(cases),missed,flush=True)

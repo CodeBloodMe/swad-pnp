@@ -1,5 +1,9 @@
 # Formal checks for the optical bounds
 
+## Two budgets
+
+Run `lean formal/OpticalBudget.lean` with Lean 4.19.0, or use the combined checker below. In Theorem 1, instantiate `Budget.common` with the ordinary order, maximum, and multiplication by the allowance. The two inputs are the scaled profiles, with the exceptional sets fixed. Apply `Budget.cutoff` first to ascending ratios using the threshold r/γ, then to descending ratios using γr and the reverse order. Indices start at zero. An absent entry imposes no constraint. These checks cover the common-cap elimination and counting on an ordered list. Ratio algebra, sorting, attainment, and the minimax argument remain written proofs.
+
 ## Individual-site rule
 
 Run `python formal/check_site.py` from the project root with Lean 4.19.0 on PATH. The check compiles [OpticalSite.lean](OpticalSite.lean) in a fresh directory and records the hashes and dependencies of `geometry`, `siteSurvival` and `anySide` in [site_checked.json](site_checked.json). These cover the finite geometry and counting arguments. The copositivity reduction, analytic rates for the site rule and minimax theorems are written proofs. The measured-library optimization has a separate [rational check](../scripts/optical_response_exact.py).

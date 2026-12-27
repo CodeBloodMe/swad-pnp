@@ -1,4 +1,4 @@
-# How Bright Can a Missing Pixel Be? Optical Bounds with Unreliable Neighbors
+# Sharp Optical Bounds for Missing and Saturated Pixels with Unreliable Neighbors
 
 Krish
 
@@ -32,6 +32,10 @@ python -B scripts/optical_paper_check.py
 The first check covers the original library and field analysis. The second checks the geometry of the single sites and paired sites, evaluates the two threshold constructions and recounts the main camera results. Its output is recorded in `phase4_final/combined_check.json`. Each deletion vector starts at zero actual faults and increases by one fault per entry. The orders of the ten and fourteen lower sites are specified in the script. Numerical checks concern those finite examples. See the paper for the general proof and `formal/README.md` for the scope of the Lean results.
 
 ## Data behind the comparisons
+
+The paper checker includes `scripts/optical_rigor_check.py`. This joins the numerical witnesses to the 2,246 unsaturated targets by program, visit and coordinates. It evaluates both ends of each ratio bracket and reports per-field medians in `phase4_final/paper_check.json`. The stored lower value for the unrestricted bound is the sum of the witness masses. These are solver-sensitivity checks. They do not measure uncertainty in the camera calibration. Use `python formal/check_site.py` with Lean 4.19.0 on PATH to repeat the discrete proof checks.
+
+The two grid commands below also check classifications with rational arithmetic on the finite binary64 inputs. For the unrestricted program the checker verifies every block and the identities of the 70 misses. For the extension it checks the 65 additional passes and five remaining misses. Products must be available locally to repeat this step. The separate earlier count of 106 used only the 6,422 spatial minima on the 200 selected ACS failures. The full comparison applies eight transformations to those minima. These counts refer to different sets of constraints.
 
 The paper check verifies the tabulations for all eleven grid studies, the coverage of the certificate indices, the matched camera comparisons, both standalone sources and the user utility. It does not redownload any telescope files. The guard comparison uses the same 424 directions and fixed calibration patches throughout. The subset script reselects its common multiplier on the 552 calibration patches with its own multiplicity correction. Run regeneration in a working copy because some commands write new tables. Provide the two original F606W focus files under `data/response` or allow the loader to retrieve them. The original acquisition scripts use curl.exe on Windows.
 

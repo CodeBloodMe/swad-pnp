@@ -25,30 +25,30 @@ Band & LP sites & Uniform & Restricted & Geometric\\
 \end{tabular}
 \end{table}
 
-The article reports the median of paired ratios. The ratio of
-the two medians here can differ from it. For example the two
-statistics fall on opposite sides of one in F775W. Neither
-statistic implies that every patch favors the same rule.
+The article exponentiates the median paired log ratio. The
+ratio of the medians here falls on the opposite side of one
+for F775W. Neither statistic describes every patch.
 
 \subsection{Numerical certificates}
-For a proposed extension filter we store its nonnegative
-coefficients, its convex weights on the old bank and the
-mixture of additional profiles for the lower certificate.
-The checker projects onto the same valid coordinates and
-verifies that the filter dominates the weighted old filter,
-has unit or larger response on every extra profile, and that
-the mixture respects the observed caps. The lower value is
-the total mass plus the old bound at the residual caps.
-The upper value is the dot product with the observed caps.
-All 70 unrestricted grid misses and all 2,246 unsaturated
-targets have certificates. The other grid profiles are
-covered by the unrestricted mixture witnesses and the order
-of the three bounds. These are floating-point checks. The
-rational certificates in Section I apply to the earlier
-finite-grid optimization.
+For grid classification we treat each binary64 input to the
+program as an exact rational. On a passing block, dividing
+the mixture by its total mass gives a unit witness below
+the block minimum. For a miss, dividing the dual by its
+least response gives a feasible value below $1-10^{-8}$.
+Only the 70 misses need extension checks. In 65 cases
+the mass plus the old ceiling on the residual is at least
+one. For the other five, normalize the convex weights,
+raise the filter to dominate the weighted bank row and scale
+up if needed for unit response. All five dual values remain
+below the cutoff. This checks the signs after rounding the
+matrices, without certifying physical calibration.
+
+For the 2,246 unsaturated targets the brackets are numerical.
+For positive bounds $N,D$, check both $N_{\rm lo}/D_{\rm hi}$
+and $N_{\rm hi}/D_{\rm lo}$ against each reported threshold
+on the same mask. The counts agree at both extremes.
 
 \subsection{Practical interpretation}
-Report the minimum ceiling on withheld profiles alongside the
-failure count. Once profiles determine a correction, treat
-them as calibration data. Keep abstentions in the denominator
-when reporting how often the bank returns an answer.
+Report minima as well as failure counts. Profiles used to
+choose a correction become calibration data. Include
+abstentions when reporting how often a rule answers.

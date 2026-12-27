@@ -5,7 +5,7 @@ consistent with a calibrated bank. It now supplies additional
 unit-center profiles $S$. Reoptimizing over $S$ can reverse
 a previous acceptance. Rescaling each filter separately preserves
 it, but may give up more precision than necessary. What is the
-smallest bound that preserves the old decisions, accepts the new
+smallest bound that retains prior acceptances, admits the new
 profiles and respects optical superposition?
 
 Let $A$ have rows $a^\top=w^\top/b_E(w)$, and write
@@ -13,7 +13,10 @@ $B_E(h)=\min_a a^\top h$ for the deterministic bank.
 In this subsection $S$ also denotes the matrix whose columns
 are the additional profiles. Take finite $h\ge0$. For a fixed
 mask first project the profiles onto available sites and keep
-only filters supported there. Assume at least one filter remains.
+only filters supported there. Assume at least one filter remains
+and $S$ has finitely many strictly positive columns.
+Acceptance means that a proposed center does not exceed
+the ceiling. Raising it can reverse a rejection.
 
 \begin{proposition}[Preserving a bank under superposition]
 \label{prop:completion}
@@ -37,15 +40,18 @@ row scaled by $d_w$. Then
 \]
 \end{proposition}
 \begin{IEEEproof}
-An admissible $C$ must dominate the sum of the masses in
-any new mixture and the old ceiling on the remaining budget
-$h-Sp$. This gives the first lower bound in \eqref{eq:extend}.
+For every feasible $p$, superadditivity and homogeneity give
+\[
+C(h)\ge\sum_j p_j C(S_j)+C(h-Sp)
+\ge\one^\top p+B_E(h-Sp).
+\]
+Here $S_j$ is column $j$. The feasible $p$ form a nonempty
+compact set by positivity, so the continuous maximum exists.
 Replace $B_E(h-Sp)$ in the maximum by a free variable $t$
 subject to $t\one\le A(h-Sp)$. Dual multipliers $\lambda$
 of these inequalities sum to one. The multipliers $u$ for
 $Sp\le h$ are nonnegative. Setting $w=u+A^\top\lambda$
-gives the displayed dual. Feasibility and boundedness follow
-from positivity of the profiles and the finite cap vector.
+gives the displayed dual with equality by LP duality.
 The dual minimum of nonnegative linear forms is monotone,
 homogeneous and superadditive. The choices $p=0$ and a
 single unit mass give the two required protections.
@@ -58,9 +64,8 @@ $h=(1,3/2)$. Separate rescaling gives $3/2$. The convex
 combination $(2/3,1/3)$ gives $7/6$, attained by mass $1/3$
 on the second profile and residual $(5/6,5/6)$. This is an
 application of classical convex analysis and LP duality
-\cite{boyd}. Its role here is to distinguish preservation
-of an entire optical decision rule from protection of its
-original calibration profiles alone. The result applies to
+\cite{boyd}. Preserving all prior acceptances can cost more
+than protecting just the original profiles. The result applies to
 deterministic caps. Optimizing a noisy filter after seeing the
 counts would require a separate simultaneous guarantee.
 
@@ -77,8 +82,10 @@ $1-10^{-8}$ certifies a miss. We retained feasible mixtures
 and filters for replay. All cases resolved. The ACS F606W
 comparison needed 451 terminal blocks for 288,990 profiles.
 By Proposition~\ref{prop:completion}, only $U_S$ misses need
-a second solve to classify $C_*$. We designed this extension
-after the first spatial-transfer experiments.
+a second solve to classify $C_*$. The nesting forces the
+ordering of the miss counts. Their sizes and the price in
+ceiling width are empirical. We evaluated the extension
+retrospectively on all bands.
 
 We also evaluated STScI standard WFC3/UVIS libraries
 \cite{uvis}, excluding the previously explored F606W product.
@@ -108,8 +115,9 @@ Band & $B_E$ & $U_S$ & $C_*$ & $B_S$ & Ratio\\
 \end{tabular}
 \end{table}
 
-The unrestricted program missed nine ACS profiles at two
-positions, all within the original 200. Its smallest value
+With the spatial guard, the unrestricted program missed nine
+ACS profiles at two positions, all within the original 200.
+Its smallest value
 was 0.899965. The intermediate
 rule missed one, with value 0.999610. On the six planned
 WFC3 grids the unrestricted, intermediate and restricted
@@ -133,10 +141,12 @@ bound by 1.09 percent in GO-14074 and 1.14 percent in
 GO-10775. It reduced the bound by more than $10^{-5}$ in
 relative units on 540 of 540 and 1,629 of 1,706 targets.
 It agreed with $U_S$ to that tolerance on 422 and 1,183
-targets, respectively. None of the three rules fell below
-any withheld unsaturated reading. The comparisons measure
-the effect of preserving the old bank on a common set of
-inputs. They do not estimate a physical false-alarm rate.
+targets, respectively. These counts are unchanged across
+the saved numerical brackets. Field-specific median reductions
+against $B_S$ ranged from 0.83 to 1.98 percent and 0.27 to
+1.50 percent, respectively. None of the three rules fell below
+a withheld unsaturated reading. Such readings are noisy proxies
+and reusing these targets cannot establish a false-alarm rate.
 
 We also recalibrated the twelve geometric supports using
 the same $S$ and the same inputs. The median paired reductions

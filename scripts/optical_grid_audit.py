@@ -4,6 +4,7 @@ from optical_response_minimax import COORD
 from astropy.io import fits
 from pathlib import Path
 import itertools,hashlib,sys,gzip,subprocess
+from fractions import Fraction
 BANDS='F275W F336W F438W F555W F775W F814W F225W F390W F467M F850L'.split()
 BASE='https://www.stsci.edu/files/live/sites/www/files/home/hst/instrumentation/wfc3/data-analysis/psf/_documents/'
 DIR=Path('data/response')
@@ -64,12 +65,24 @@ def verify(proof,S,X,valid):
     labels=np.full(len(X),-1,int)
     fail=[]
     lower=1.
+    # Certify signs for the actual binary64 inputs. Normalize a primal
+    # witness by its exact mass, or a dual by its minimum response.
+    exact = lambda row: tuple(Fraction.from_float(float(v)) for v in row)
+    atoms_exact = [exact(v) for v in S]
+    def dot(a,b):
+        return sum(x*y for x,y in zip(a,b,strict=True))
     for ids,atoms,masses,w in proof:
+        assert ids and min(ids)>=0 and max(ids)<len(X)
+        assert atoms and len(atoms)==len(masses) and min(atoms)>=0 and max(atoms)<len(S)
         assert (labels[ids]==-1).all() and len(set(ids))==len(ids)
         h=X[ids].min(0)
         p=np.asarray(masses)
         assert (p>=0).all() and np.max((p@S[atoms])/h)<=1+1e-10
         if p.sum()>=1:
+            pm=exact(masses)
+            total=sum(pm)
+            cols=zip(*(atoms_exact[j] for j in atoms),strict=True)
+            assert all(dot(pm,col)<=v*total for col,v in zip(cols,exact(h),strict=True))
             labels[ids]=0
         else:
             assert len(ids)==1 and len(w)==8 and min(w)>=0
@@ -77,6 +90,9 @@ def verify(proof,S,X,valid):
             upper=float(h@w)
             assert -1e-9<=upper/p.sum()-1<2e-7
             if upper<1-TOL:
+                weights=exact(w)
+                assert dot(weights,exact(h)) < (1-Fraction(1,10**8))*min(
+                    dot(weights,v) for v in atoms_exact)
                 labels[ids]=1
                 fail.append((ids[0],float(p.sum()),upper))
             else: labels[ids]=2
@@ -137,6 +153,12 @@ if __name__=='__main__':
         res,err=evaluate(name,check)
         records.append(res); failed.extend(err)
     if check:
+        expected=[r for r in rows(P/'grid_failures.csv') if r['band'] in names]
+        order=lambda r:(r['band'],int(r['id']))
+        for r,saved in zip(sorted(failed,key=order),sorted(expected,key=order),strict=True):
+            assert order(r)==order(saved) and int(saved['position'])==r['position']
+            for k in ['lower','upper','bank']:
+                assert np.isclose(r[k],float(saved[k]),rtol=1e-10,atol=0)
         old={r['band']:r for r in rows(P/'grid_summary.csv')}
         for r in records:
             for k,x in r.items():
