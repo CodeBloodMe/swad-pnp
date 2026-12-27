@@ -1,4 +1,4 @@
-# How Bright Can a Missing Pixel Be? Optical Bounds with Unreliable Neighbors
+# Sharp Optical Bounds for Missing and Saturated Pixels with Unreliable Neighbors
 
 Krish
 

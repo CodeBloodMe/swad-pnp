@@ -3,6 +3,7 @@ from pathlib import Path
 import numpy as np
 import csv,gzip,json,re
 from optical_pixel import verify
+from optical_rigor_check import report as brackets
 
 P=Path('phase4_final/fields')
 def rows(k):
@@ -10,12 +11,18 @@ def rows(k):
         return list(csv.DictReader(f))
 
 def report():
-    result={'utility':verify()}
+    result={'utility':verify(),'brackets':brackets()}
     grid=rows('grid_summary')
+    spatial=rows('box_misses')
+    assert len({r['id'] for r in spatial})==len(spatial)==200
+    assert sum(float(r['box'])<1-1e-8 for r in spatial)==106
+    assert all(float(r['box'])<1-1e-8 or float(r['lower'])>=1 for r in spatial)
     ext=rows('extension_grid')
     fails=rows('grid_failures')
     evals=rows('extension_misses')
     assert len(grid)==len(ext)==11 and len(fails)==len(evals)==70
+    assert {r['id'] for r in fails if r['band']=='ACS'} <= {r['id'] for r in spatial if float(r['box'])<1-1e-8}
+    assert all(float(r['lower'])>=1 or float(r['upper'])<1-1e-8 for r in evals)
     assert [r['band'] for r in grid]==['ACS','F275W','F336W','F438W','F555W','F775W','F814W','F225W','F390W','F467M','F850L']
     for a,b in zip(fails,evals,strict=True):
         assert (a['band'],a['id'])==(b['band'],b['id'])
@@ -63,6 +70,15 @@ def report():
         actual=[len(data),int(sum(hi/bank<1-1e-5)),int(sum(hi/lp<=1+1e-5)),int(sum(hi/geom>1+1e-5)),
                 gain(hi,bank),gain(bank,geom),gain(hi,geom)]
         assert actual==ref,actual
+        audit=result['brackets'][split]
+        for name,expected in zip(('tighter_bank','close_lp','above_geometry','below_observed'),ref[1:4]+[0],strict=True):
+            assert audit[name]=={'yes':expected,'unresolved':0}
+        assert len(audit['by_field'])==12
+        assert all(round(x,2)==ref[4] for x in audit['bank_gain_pct'])
+        assert all(round(x,2)==ref[6] for x in audit['geom_gain_pct'])
+        ranges=[round(fn(r['bank'][j] for r in audit['by_field'].values()),2)
+                for j,fn in enumerate((min,max))]
+        assert ranges==([.83,1.98] if split=='test' else [.27,1.50]),ranges
         result[split]=dict(zip(['n','tighter_than_bank','close_to_lp','above_geometry','extension_vs_bank_pct',
                                'bank_vs_geometry_pct','extension_vs_geometry_pct'],actual))
     for stem in ['optical_limits','optical_supplement']:

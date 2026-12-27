@@ -5,13 +5,13 @@
  Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How Bright Can a Missing Pixel Be? Optical Bounds with Unreliable Neighbors},pdfauthor={Krish}}
+\hypersetup{pdftitle={Sharp Optical Bounds for Missing and Saturated Pixels with Unreliable Neighbors},pdfauthor={Krish}}
 \definecolor{accent}{RGB}{0,88,114}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\topic}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
 \setlength{\emergencystretch}{1em}
-\title{How Bright Can a Missing Pixel Be?\\Optical Bounds with Unreliable Neighbors}
+\title{Sharp Optical Bounds for Missing and\\Saturated Pixels with Unreliable Neighbors}
 \author{Krish}
 \newcommand{\V}{\mathcal V}
 \newcommand{\dd}{\mathrm d}
@@ -21,7 +21,7 @@
 \colorlet{optics}{accent}
 \newcommand{\resulttable}[2]{\begin{table}[!t]\caption{#1}\label{#2}\centering\footnotesize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.14}}
 \begin{document}
-\markboth{Krish \textperiodcentered\ Optical Bounds with Unreliable Neighbors}{Optical Bounds with Unreliable Neighbors}
+\markboth{Krish \textperiodcentered\ Sharp Optical Bounds for Missing and Saturated Pixels}{Sharp Optical Bounds for Missing and Saturated Pixels}
 \maketitle
 \begin{abstract}
 A saturated or masked pixel may be consistent with several
@@ -34,14 +34,14 @@ the exact worst-case ratio. We derive its transition under
 calibration error and its high-flux limit with photon and read
 noise. A sharp bound on a calibration library can underestimate
 a center elsewhere. We characterize the smallest extension
-of an existing filter bank that preserves its decisions under
-optical superposition. On 288,990 withheld Hubble ACS response
+of a filter bank that retains prior acceptances under
+optical superposition. On 288,990 Hubble ACS development
 profiles, unrestricted optimization, the extension and separate
 filter rescaling underestimated nine, one and zero centers under
 the same spatial guard. On 2,246 unsaturated science targets
 the extension tightened the rescaled bound by about one percent
-at the median in each of two programs. On six previously unused
-WFC3 calibration bands the corresponding miss counts were 29,
+at the median in each of two programs. On six planned WFC3 bands, evaluated
+retrospectively for the extension, the corresponding miss counts were 29,
 one and one. A geometric control had no misses on these grids.
 When only a blur floor is known, a common set of discarded
 lower readings gives linear stability through four faults near
@@ -115,7 +115,7 @@ limit while preserving it as an upper limit. We study two ways
 of using this asymmetry. With calibrated responses, we derive
 the optimal ambiguity factor, its sensitivity to calibration
 error and its high-flux limit. A second question arises when
-calibration changes. Which previous decisions can we preserve
+calibration changes. How can we retain prior acceptances
 while protecting additional optical profiles? We derive the
 smallest extension compatible with superposition and examine
 its cost on two Hubble observing programs and a second camera.
@@ -186,7 +186,12 @@ protective answer. For fixed $h$ the possible centers are bounded above
 by positivity and compactness of $\V$. Any nonempty set of feasible
 positive centers has an attained maximum by taking a maximizing
 sequence and using the finite union of closed support constraints away
-from zero.
+from zero. Set the answer to zero off the feasible domain.
+Since $k\le\ell$, on every evaluation input the maximizing
+explanation supplies a competitor. Conversely every common
+input forces any protective rule to return at least the
+competitor's center. Thus $D_{k,\ell}$ is precisely the
+supremum of competitor-to-true ratios on common inputs.
 
 Divide both explanations by the first center. The neighbor vectors
 become $x$ and $ry$, where $r>0$ is the center ratio.
@@ -197,7 +202,10 @@ can only consume more budget. Hence it is necessary and sufficient that
  \#\{i:x_i>\gamma ry_i\}\le\ell .
 \]
 Equivalently $a_{(d-\ell)}/\gamma\le r\le\gamma a_{(k+1)}$.
-Equality at a threshold consumes no budget. The largest upper endpoint
+Indeed at most $k$ ratios are strictly below $r/\gamma$
+and at most $\ell$ strictly above $\gamma r$. Sorting in
+opposite orders gives the two cutoffs, with ties free and
+no lower test for $\ell=d$. The largest upper endpoint
 of the nonempty intervals is \eqref{eq:two}. The set of eligible
 pairs is compact and contains $x=y$. If $d-\ell\le k+1$, every
 interval is nonempty.
@@ -312,7 +320,8 @@ first binding coordinate, gives
  r_G=\max_{x,y\in\V}\min_{i\notin G}x_i/y_i,
  \qquad M_k=\max_{|G|=k} r_G.
 \]
-The second equality follows by discarding the $k$ smallest ratios.
+For fixed $x,y$ the best $G$ discards the $k$ smallest ratios.
+The finite maximum over $G$ commutes with that over profiles.
 The minimum of $(w^G)^\top h$ over the filters solving
 \eqref{eq:filter} for all proper $G$ is protective. A filter ignoring
 the actual loose sites returns at most $\gamma c r_G$. This bank
@@ -465,7 +474,7 @@ and means at protection budget $\ell$. At brightness $c$, define
        \Pr_h\{U(Z)>rc\}\le\beta\},
 \]
 where the first infimum is over rules satisfying this coverage
-requirement. Thus $r$ limits how conservative the answer can be
+requirement, with $U$ measurable. Thus $r$ limits how conservative the answer can be
 with high probability at the smaller budget. Armstrong and
 Koles\'ar \cite{armstrong} already optimize quantiles of excess
 length for one-sided intervals over different classes in Gaussian
@@ -513,12 +522,19 @@ $1-\min(\alpha,\beta)$ by Chebyshev's inequality and a union bound.
 Indeed the square-root discrepancy for $h_i$ is at most
 $|Z_i-h_i|/\sqrt{h_i+\sigma_i^2}$. Return the supremum of centers
 explaining a candidate mean at budget $\ell$, or zero for the empty
-set. This gives coverage. The intervals on means reduce to
-\eqref{eq:point} with their upper endpoints in the upper constraints
-and their lower endpoints divided by $\gamma$ in the lower ones.
+set. Intersect each mean interval with $[0,\infty)$ first.
+For nonempty intervals $[l_i,u_i]$, elimination of $h'_i$
+requires exactly $(V\lambda)_i\le u_i$ everywhere and
+$(V\lambda)_i\ge l_i/\gamma$ off $F$: take
+$h'_i=\max\{l_i,(V\lambda)_i\}$. A zero optimum contributes
+zero. Each feasible polytope is bounded by positivity of $V$.
+Its value is Borel by enumerating finitely many vertex bases
+with fixed matrices and measurable right sides. Maximizing over
+$F$ preserves measurability and gives coverage.
 
-On the same event, true and candidate square roots are within $2A$.
-Since $\min_i h_i\ge c\min_{ij} V_{ij}$, squaring yields
+On the same event, the two square roots differ by at most $2A$,
+so $|h'_i-h_i|\le4A\sqrt{h_i+\sigma_i^2}+4A^2$.
+Since $\min_i h_i\ge c\min_{ij} V_{ij}$, division gives
 $(1-\eta)h\le h'\le(1+\eta)h$ with $\eta=K/\sqrt c<1/2$
 for a fixed $K$ and sufficiently large $c$. This relative estimate
 holds even at an arbitrarily inflated site. If $x$ and $y$ have
@@ -539,9 +555,11 @@ at most $2\eta\gamma RM$. Dual feasibility gives
 \[
  r\le D+\eta\gamma M(\|u\|_1+2R\|v\|_1).
 \]
-There are only
-finitely many support pairs, each with finite optimal multipliers.
-Taking their maximum proves the upper bound.
+Each support pair admits $p=q$ and has bounded objective
+since $k<d$. Choose one finite dual optimum per pair.
+Taking the largest constant over this finite list bounds every
+candidate on the event, whose complement has probability
+at most $\beta$.
 \end{IEEEproof}
 
 The proof uses standard distributional testing and interval inversion
@@ -578,7 +596,8 @@ $1-\alpha$ coverage. Filters using unavailable coordinates may be
 discarded while retaining the original $J$, with an empty minimum
 equal to infinity. This argument assumes the retained observations
 come from the specified model. It does not give conditional coverage
-after selecting bright targets.
+after selecting bright targets. The error level is per patch
+and does not account for learning filters from that patch.
 
 Affine estimation with exponential moments and choice of a bound
 using prior information have precedents \cite{juditsky,stanley}.
@@ -869,9 +888,10 @@ Spatial and focus minima with symmetries &0&0&0\\
 Table~\ref{tab:transfer} separates two effects. Keeping a finite
 set of directions reduced the F606W count from 200 to 41. The
 guard eliminated the remaining misses, with minimum bound 1.00874.
-Simply replacing the original profiles by their spatial lower
-envelopes and reoptimizing over unrestricted directions still missed
-106 of the original 200. The guarded bank gave minimum 1.01086 in
+Without rotations or reflections, unrestricted optimization
+over the 6,422 spatial minima still missed 106 of the original
+200. Below we use all 51,376 transformed profiles for the
+matched comparison. The guarded bank gave minimum 1.01086 in
 F435W but 0.99809 in F814W. After observing the latter failure we
 also minimized over focus independently in each coordinate at fixed
 offset before taking the eight symmetries. The resulting broader
@@ -960,10 +980,10 @@ counts do not establish the nominal tail probability.
 
 \subsection{Separating the cost of protection from the cost of a finite bank}
 The comparison with the pointwise program changes both the
-calibration set and the noise rule. We therefore made two
-retrospective comparisons. In each one the competitors must
-protect the same set $S$ of rotated and reflected spatial
-minima. We used the original 424 directions throughout the
+calibration set and the noise rule. We therefore compared methods retrospectively,
+using the same rotated and reflected spatial minima $S$
+for the guarded methods. The original rules on $E$ measure
+the cost of enlarging the set. We used the original 424 directions throughout the
 first comparison and allowed arbitrary nonnegative filters
 in the second.
 
@@ -1087,7 +1107,7 @@ consistent with a calibrated bank. It now supplies additional
 unit-center profiles $S$. Reoptimizing over $S$ can reverse
 a previous acceptance. Rescaling each filter separately preserves
 it, but may give up more precision than necessary. What is the
-smallest bound that preserves the old decisions, accepts the new
+smallest bound that retains prior acceptances, admits the new
 profiles and respects optical superposition?
 
 Let $A$ have rows $a^\top=w^\top/b_E(w)$, and write
@@ -1095,7 +1115,10 @@ $B_E(h)=\min_a a^\top h$ for the deterministic bank.
 In this subsection $S$ also denotes the matrix whose columns
 are the additional profiles. Take finite $h\ge0$. For a fixed
 mask first project the profiles onto available sites and keep
-only filters supported there. Assume at least one filter remains.
+only filters supported there. Assume at least one filter remains
+and $S$ has finitely many strictly positive columns.
+Acceptance means that a proposed center does not exceed
+the ceiling. Raising it can reverse a rejection.
 
 \begin{proposition}[Preserving a bank under superposition]
 \label{prop:completion}
@@ -1119,15 +1142,18 @@ row scaled by $d_w$. Then
 \]
 \end{proposition}
 \begin{IEEEproof}
-An admissible $C$ must dominate the sum of the masses in
-any new mixture and the old ceiling on the remaining budget
-$h-Sp$. This gives the first lower bound in \eqref{eq:extend}.
+For every feasible $p$, superadditivity and homogeneity give
+\[
+C(h)\ge\sum_j p_j C(S_j)+C(h-Sp)
+\ge\one^\top p+B_E(h-Sp).
+\]
+Here $S_j$ is column $j$. The feasible $p$ form a nonempty
+compact set by positivity, so the continuous maximum exists.
 Replace $B_E(h-Sp)$ in the maximum by a free variable $t$
 subject to $t\one\le A(h-Sp)$. Dual multipliers $\lambda$
 of these inequalities sum to one. The multipliers $u$ for
 $Sp\le h$ are nonnegative. Setting $w=u+A^\top\lambda$
-gives the displayed dual. Feasibility and boundedness follow
-from positivity of the profiles and the finite cap vector.
+gives the displayed dual with equality by LP duality.
 The dual minimum of nonnegative linear forms is monotone,
 homogeneous and superadditive. The choices $p=0$ and a
 single unit mass give the two required protections.
@@ -1140,9 +1166,8 @@ $h=(1,3/2)$. Separate rescaling gives $3/2$. The convex
 combination $(2/3,1/3)$ gives $7/6$, attained by mass $1/3$
 on the second profile and residual $(5/6,5/6)$. This is an
 application of classical convex analysis and LP duality
-\cite{boyd}. Its role here is to distinguish preservation
-of an entire optical decision rule from protection of its
-original calibration profiles alone. The result applies to
+\cite{boyd}. Preserving all prior acceptances can cost more
+than protecting just the original profiles. The result applies to
 deterministic caps. Optimizing a noisy filter after seeing the
 counts would require a separate simultaneous guarantee.
 
@@ -1159,8 +1184,10 @@ $1-10^{-8}$ certifies a miss. We retained feasible mixtures
 and filters for replay. All cases resolved. The ACS F606W
 comparison needed 451 terminal blocks for 288,990 profiles.
 By Proposition~\ref{prop:completion}, only $U_S$ misses need
-a second solve to classify $C_*$. We designed this extension
-after the first spatial-transfer experiments.
+a second solve to classify $C_*$. The nesting forces the
+ordering of the miss counts. Their sizes and the price in
+ceiling width are empirical. We evaluated the extension
+retrospectively on all bands.
 
 We also evaluated STScI standard WFC3/UVIS libraries
 \cite{uvis}, excluding the previously explored F606W product.
@@ -1202,8 +1229,9 @@ F850L & 0 & 0 & 0 & 0 & 0.9902\\
 \end{tabular}
 \end{table}
 
-The unrestricted program missed nine ACS profiles at two
-positions, all within the original 200. Its smallest value
+With the spatial guard, the unrestricted program missed nine
+ACS profiles at two positions, all within the original 200.
+Its smallest value
 was 0.899965. The intermediate
 rule missed one, with value 0.999610. On the six planned
 WFC3 grids the unrestricted, intermediate and restricted
@@ -1227,10 +1255,12 @@ bound by 1.09 percent in GO-14074 and 1.14 percent in
 GO-10775. It reduced the bound by more than $10^{-5}$ in
 relative units on 540 of 540 and 1,629 of 1,706 targets.
 It agreed with $U_S$ to that tolerance on 422 and 1,183
-targets, respectively. None of the three rules fell below
-any withheld unsaturated reading. The comparisons measure
-the effect of preserving the old bank on a common set of
-inputs. They do not estimate a physical false-alarm rate.
+targets, respectively. These counts are unchanged across
+the saved numerical brackets. Field-specific median reductions
+against $B_S$ ranged from 0.83 to 1.98 percent and 0.27 to
+1.50 percent, respectively. None of the three rules fell below
+a withheld unsaturated reading. Such readings are noisy proxies
+and reusing these targets cannot establish a false-alarm rate.
 
 We also recalibrated the twelve geometric supports using
 the same $S$ and the same inputs. The median paired reductions
@@ -1344,8 +1374,9 @@ For the cross alone the
 zero-deletion bound is $\exp(1/(2s^2))$ times the smaller geometric
 mean across the two opposite pairs. A triangle can strictly improve on
 every pair. Give offsets $(1,0),(0,1),(-1,-1)$ adjusted caps $b_i=0$
-and all others $b_i=2$. Equal weights yield zero while every opposite
-pair gives at least one. Under a positive additive fault, the exact
+and all others $b_i=2$. Equal weights yield zero. Symmetric pairs cost at least
+one. An inner point of cost zero paired with its opposite
+at twice the radius costs $2/3$, still strictly positive. Under a positive additive fault, the exact
 minimum required excess for a center with lower edge $q$ is
 $(q-\exp H_j)_+$, by the scaling argument. None of these sharpness
 claims applies after reinstating neighbor lower limits, bounding source
@@ -1837,10 +1868,10 @@ the two diagonals $p,r$. For a unit vector $(u_1,u_2)$ define
 Choose the vector orthogonal to the two hyperbolic sine values
 at $v_1$. Oddness makes $g$ vanish at $v_2$ as well. In $g^2$
 the constant coefficient is $-1/2$, all other exponents are
-neighbors, and the absolute coefficient sum is bounded in terms
-of $K$. Integrating $g^2\ge0$ gives a linear ceiling by replacing
+neighbors, and for $\|m\|_\infty\le K$ the absolute coefficient
+sum is bounded in terms of $K$. Integrating $g^2\ge0$ gives a linear ceiling by replacing
 each neighbor with the endpoint of the appropriate sign. The
-reference attains equality. Infimizing over these squares
+reference attains equality. Infimizing over all such $m$ and unit vectors
 gives an observable bound. It can require two opposite lower sites.
 Proposition~\ref{prop:rate} is not a minimax claim over all tests.
 
@@ -1862,7 +1893,9 @@ With $P$ as above and $M$ normalized by the integrated center,
  \kappa=\max_{t\in\{s,S\}}\left(
  \rho-\frac{1}{2t^2}+\frac{w^2}{24t^4}\right).\end{gathered}
 \]
-Hence Proposition~\ref{prop:rate} applies with
+For $\|v_j\|_\infty\le K$ and valid finite endpoints
+normalized by the same center, Proposition~\ref{prop:rate}
+applies with
 \[
  \delta=\max_{u\ne0}\{H(u)-L(u)
              +(1-e^{-\kappa\|u\|^2})H(u)\}
@@ -1892,7 +1925,9 @@ second derivative twice gives the upper bound. Jensen gives the
 lower bound. Related optimal variance proxies are studied
 in~\cite{truncated}. The expression defining $\kappa$ is convex
 in $t^{-2}$, so the endpoints suffice. Sum the two component
-bounds and use $M-P\le(1-e^{-\kappa\|u\|^2})H$.
+bounds. Since $L\le M\le H$ and
+$0\le M-P\le(1-e^{-\kappa\|u\|^2})H$, the stated error
+bounds both endpoint discrepancies.
 \end{IEEEproof}
 This normalized error is an analysis quantity. Saturated neighbors
 can make it infinite. Protection still holds with censored caps,
@@ -2590,8 +2625,9 @@ ordering of ten sites. On the constant-gap example the trial
 $1+1/64$ required $14-k$ for $k=0,\ldots,7$. These finite
 checks illustrate the thresholds without establishing the rates.
 
-Lean~4 checks the finite geometry and the two counting steps
-for individual deletion. The separate paired proof verifies
+Lean~4 checks common-cap elimination and the sorted cutoff
+in Theorem~\ref{thm:two}, plus the finite geometry and counting
+steps for individual deletion. The separate paired proof verifies
 the linear estimate through three faults in oriented coordinates,
 including cancellation and coefficient bounds for normalized
 finite mixtures and their pointwise limits. The unequal-budget
@@ -2600,9 +2636,11 @@ written proofs. The numerical comparisons use floating-point
 tests of copositivity. We check the minimum eigenvalue and an
 associated eigenvector on each principal face after diagonal
 normalization, using a tolerance of $10^{-12}$. A negative
-minimum on the nonnegative unit sphere has a positive
-eigenvector on its support. In a repeated eigenspace one
-can move to a smaller face without changing the minimum.
+minimum on the nonnegative unit sphere is interior on its
+support. There it must be a lowest eigenvalue, since a lower
+eigendirection would decrease the form by a small rotation.
+In a repeated eigenspace rotate to the first zero coordinate
+and check the smaller face.
 
 \section{Discussion}
 The value of budget information depends on the overlap of two
@@ -2618,10 +2656,10 @@ The Hubble experiments illustrate a limitation of pointwise
 optimality. At fixed optical assumptions, unrestricted optimization
 produced tighter deterministic bounds. It also selected filters
 that failed on nine measured responses where every member of
-the fixed bank passed. The intermediate extension preserved the old
-ceiling and missed just one of these profiles. Restriction can help transfer
-at a measurable cost. The split was used during method development,
-and the F814W failure shows why a new band needs its own audit. An additional common-focus
+the restricted bank passed. The extension missed one of
+these profiles. The split informed method development.
+The ACS F814W transfer failure and the WFC3 F555W miss
+each caution against extrapolating to another band. An additional common-focus
 constraint reduced the median bound by only 0.18 percent on a
 22-target sensitivity sample while substantially increasing runtime
 (supplement, Section~II-D). The simpler geometric bound can be a useful
@@ -2689,7 +2727,7 @@ A generative language model assisted with literature searches,
 mathematical derivations, drafting, software implementation,
 experimental analysis and manuscript preparation. The numerical checks, proof scope and dependence on external data are documented in the accompanying materials.
 
-\IEEEtriggeratref{27}
+\IEEEtriggeratref{15}
 \begin{thebibliography}{99}
 \bibitem{stark} P. B. Stark,
 \href{https://www.stat.berkeley.edu/~stark/Preprints/resolution07.pdf}{Generalizing

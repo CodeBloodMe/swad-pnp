@@ -2,7 +2,8 @@
 from pathlib import Path
 import re
 from optical_combine import combine
-from optical_publication import finalize, supplement
+from optical_rigor import revise
+from optical_publication import finalize, supplement, TITLE, SUBTITLE, RUNNING_TITLE
 
 journal = Path('submission/journal')
 target = Path('data/columns')
@@ -18,7 +19,7 @@ preamble = r"""\documentclass[10pt,journal,letterpaper]{IEEEtran}
  Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How Bright Can a Missing Pixel Be? Optical Bounds with Unreliable Neighbors},pdfauthor={Krish}}
+\hypersetup{pdftitle={""" + TITLE + ' ' + SUBTITLE + r"""},pdfauthor={Krish}}
 \definecolor{accent}{RGB}{0,88,114}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -26,7 +27,7 @@ preamble = r"""\documentclass[10pt,journal,letterpaper]{IEEEtran}
 \setlength{\emergencystretch}{1em}
 """
 source=preamble+source[source.index(r'\title{'):]
-source=source.replace(r'\maketitle',r'''\markboth{Image Processing \textperiodcentered\ Manuscript for Review}{Optical Bounds with Unreliable Neighbors}
+source=source.replace(r'\maketitle',r'''\markboth{Image Processing \textperiodcentered\ Manuscript for Review}{''' + RUNNING_TITLE + r'''}
 \maketitle''')
 source=source.replace('{keywords}','{IEEEkeywords}').replace('{proof}','{IEEEproof}')
 source=source.replace(r'\paragraph{',r'\topic{')
@@ -40,6 +41,6 @@ source=source.replace(r'a_{(d-\ell)}/M_k\right)} .',r'a_{(d-\ell)}/M_k\right)} .
 source=source.replace(r's_i=5\sqrt{|z_i|+\sigma_r^2},\qquad',r'\begin{gathered}s_i=5\sqrt{|z_i|+\sigma_r^2},\\')
 source=source.replace(r'h_i=\max(1,z_i+s_i).',r'h_i=\max(1,z_i+s_i).\end{gathered}')
 source=source.replace(r'\log v^j),\qquad',r'\log v^j),\quad')
-source = finalize(combine(source))
+source = revise(finalize(combine(source)))
 (target/'optical_supplement.tex').write_text(supplement(preamble,read('supplement.tex')),encoding='utf-8')
 (target/'optical_limits.tex').write_text(source,encoding='utf-8')

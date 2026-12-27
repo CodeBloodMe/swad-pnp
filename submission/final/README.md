@@ -1,4 +1,4 @@
-# How Bright Can a Missing Pixel Be? Optical Bounds with Unreliable Neighbors
+# Sharp Optical Bounds for Missing and Saturated Pixels with Unreliable Neighbors
 
 Krish
 
@@ -16,3 +16,9 @@ From the unpacked evidence root, with Python and NumPy installed, run `python sc
 ## Interpretation
 
 The paper studies upper limits on a single optical sample. The sharper procedures can miss profiles outside the calibrated set. A tighter ceiling does not establish more accurate restoration or measured coverage of saturated charge. The six planned WFC3 bands and four additional bands are reported separately. The extension of a prior decision rule was developed after viewing initial transfer results. See Sections VII and XIV of the article and Section IV of the supplement.
+
+## Revision record
+
+* Made the two-budget minimax argument explicit, established measurability of the noisy rule and specified the normalized assumptions for integrated pixels. Corrected the asymmetric pair cost in the triangle example. The extension retains all previous acceptances and can reverse rejections.
+* Added Lean 4 checks of common-cap elimination and the order-statistic cutoff. The proofs of the full minimax and unequal-budget rate results remain analytic.
+* Rechecked unrestricted and extension grid classifications on the rounded input matrices using exact rational arithmetic. Added field-specific reductions and endpoint checks on numerical comparisons using the same camera targets. No new observations were collected.

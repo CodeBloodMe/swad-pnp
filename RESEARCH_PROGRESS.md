@@ -1,5 +1,9 @@
 # Current research status
 
+## Proof and evidence revision
+
+The pre-revision files are recoverable at Git revision 9060bad. The revised article and supplement keep the original author and the existing theorem statements. [Lean](formal/OpticalBudget.lean) checks common-cap elimination and both orientations of the sorted cutoff. [The numerical audit](scripts/optical_rigor_check.py) evaluates opposing ends of the saved optimization brackets on 2,246 targets. All threshold counts were stable. The grid and extension checkers now verify the classification inequalities on the exact binary64 input values across 336,310 profiles. The 70 unrestricted misses include five extension misses. These retrospective checks give no new independent evidence on pre-clipping charge.
+
 ## Venue-neutral manuscript by Krish
 
 [Paper](submission/final/optical_limits.pdf) · [Supplement](submission/final/optical_supplement.pdf) · [Archive](submission/final/optical_evidence.zip) · [Paper checks](phase4_final/paper_check.json)
