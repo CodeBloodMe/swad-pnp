@@ -1,82 +1,64 @@
 # Sharp Optical Bounds for Missing and Saturated Pixels with Unreliable Neighbors
 
-Krish
+**Krish** · [Read the paper (PDF)](submission/final/optical_limits.pdf) · [Supplement (PDF)](submission/final/optical_supplement.pdf) · [Download the complete package (ZIP)](submission/final/optical_limits_package.zip)
 
-[Download the complete paper package](submission/final/optical_limits_package.zip) with both PDFs, editable sources, the evidence archive and checksums.
+How bright could a missing or saturated pixel have been before clipping? A nearby pixel inflated by a transient event can still provide a valid upper limit, even when its value tells us little about the underlying signal. This paper asks how much such unreliable neighbors weaken the best possible upper bound.
 
-[Two-column manuscript](submission/final/optical_limits.pdf) · [Supplement](submission/final/optical_supplement.pdf) · [Standalone source](submission/final/optical_limits.tex) · [Evidence](submission/final/optical_evidence.zip) · [Verification](submission/combined/README.md)
+## What the paper establishes
 
-Run `python scripts/optical_pixel.py --example` from the project root for a worked example using a missing stellar core. The utility reports a conditional upper limit and the neighboring measurements it used. It requires NumPy and the supplied ACS/WFC F606W calibration.
+- **Calibrated optical responses.** Two order statistics give the exact worst-case ratio between the reported upper bound and the true center. The analysis separates how many neighbors are unreliable in the scene from how many the rule must tolerate. It also gives the transition under response uncertainty and the high-flux limit under photon and read noise.
+- **Changes in calibration.** When new response profiles are added, the paper derives the smallest bound that preserves prior acceptances under monotonicity, positive homogeneity and superadditivity. A previous rejection can become an acceptance.
+- **A known lower bound on blur.** On a 5 × 5 neighborhood, using one common set of discarded lower limits gives linear stability through four faults near two-source scenes, provided the upper limits remain accurate.
 
-The [full-grid check](phase4_final/fields/grid_summary.csv) compares a fixed bank and unrestricted optimization under the same guard on 336,310 measured response profiles. The [extension preserving the original bank](phase4_final/fields/extension_grid.csv) is a middle option. On six planned WFC3 bands the unrestricted program missed 29 profiles, the extension and fixed bank one each, and the geometric control none. Four additional bands were exploratory. The results do not establish universal physical coverage.
+## Try the stellar-core example
 
-Under identical caps, the extension reduced the geometric bound by 4.89% and 5.35% at the median in two Hubble observing programs. The common deletion rule improved on both separate rules at two of 1,434 comparable Las Cumbres peaks. See [the field results](phase4_final/paper_check.json) and [the proof examples and camera counts](phase4_final/combined_check.json).
+From the repository root, with Python and NumPy installed, run
 
-The [SIAM edition](submission/journal/article.pdf), [its supplement](submission/journal/supplement.pdf) and [earlier reproduction package](submission/journal/reproduction.zip) cover the finite-library study. The new comparisons and restored proofs are in the combined manuscript.
+```sh
+python scripts/optical_pixel.py --example
+```
 
-Keep `submission/final/optical_limits.pdf` in IEEE two-column format. Build it from `submission/final/optical_limits.tex` with Tectonic. After editing the SIAM sources, run `python scripts/optical_twocolumn.py` from the repository root to generate a fresh standalone source in `data/columns`. Compile and inspect the two-column output before replacing the matching TeX and PDF in `submission/final`.
+For the star in NGC 6569, six neighboring upper limits support 26 filters. The spatially guarded Hubble ACS/WFC F606W bank returns an upper bound of **156,406 electrons**. The paper’s 154,565-electron result uses a different optical set, unrestricted optimization and unrounded inputs.
 
-The article asks when the number of unreliable neighboring measurements changes the tightest protective brightness bound. It gives a two-budget criterion, computes the transition under response uncertainty and tests measured Hubble exposures from two programs. Absolute calibration of saturated charge and general detector performance remain open.
+This is a conditional ceiling. The true pre-clipping charge remains unknown. The supplied calibration is specific to ACS/WFC F606W. See the [input format and assumptions](submission/combined/README.md#try-a-missing-pixel) before using custom limits.
 
-[Research status](RESEARCH_PROGRESS.md) · [Prior art and proof checks](phase4_final/PRIOR_ART_OPTICAL.md) · [Frozen study](phase4_final/fields/PROTOCOL.md) · [Reproduction](submission/journal/REPRODUCTION.md) · [Task record](phase4_final/SUBMISSION_TRACKER.csv)
+## Evidence and limitations
 
-## Preserved two-column working version and earlier studies
+The following counts show how often each method returned a bound below the known unit center of a calibration profile. All three methods use the same spatial guard.
 
-[Earlier working manuscript](submission/final/archive/optical_limits.pdf) · [Earlier source](submission/final/archive/optical_limits.tex) · [Earlier audit](phase4_final/MANUSCRIPT_AUDIT.md)
+| Calibration study | Profiles | Unrestricted optimization | Bank extension | Rescaled bank |
+| --- | ---: | ---: | ---: | ---: |
+| ACS F606W, development | 288,990 | 9 | 1 | 0 |
+| WFC3/UVIS, six planned bands | 28,392 | 29 | 1 | 1 |
+| WFC3/UVIS, four exploratory bands | 18,928 | 32 | 3 | 1 |
 
-The [main study](phase4_final/OPTICAL_SITE_STUDY.md) determines when knowing a fault budget improves a conservative brightness bound. It gives exact certificates for the measured Hubble response grids, checks individual decisions on science images and tests how reliable lower limits change the error rate. [Rational certificates](phase4_final/optical_response_rational.json) and the [table audit](phase4_final/optical_manuscript_check.json) accompany the paper.
+The extension was evaluated retrospectively. The ordering of the miss counts follows from the nesting of the bounds. A geometric control had zero misses on these grids. Related offsets within a calibration library do not count as independent camera observations.
 
-The [earlier minimax study](phase4_final/OPTICAL_MINIMAX.md) treats the separate sparse-reference calculation in the appendices.
+On **2,246 unsaturated targets**, the extension reduced the median paired ceiling relative to the rescaled bank by 1.09% in GO-14074 and 1.14% in GO-10775. The corresponding reductions against the geometric control were 4.89% and 5.35%. These comparisons measure tightness. They cannot establish coverage of unobserved saturated charge.
 
-The [adaptive calibration study](phase4_final/OPTICAL_ADAPTIVE.md) adds 480 ACS tiles, finite-population warning control, a response uncertainty guard and common-width comparisons. The field-specific gain requires reference masks for the calibration sample.
+On Las Cumbres Observatory data, a common deletion set tightened the better of the two separate bounds on only **2 of 1,434** peaks where all three methods returned finite results.
 
-The [Lean 4 supplement](formal/README.md) checks the earlier real-valued paired estimate through three faults and the finite counting steps for the new site rule. For that rule the paper proves linear order through four faults, two-thirds order at five and six, and a nonvanishing worst case from seven. These rates require accurate caps near a two-source reference.
+[Grid results](phase4_final/fields/grid_summary.csv) · [Extension results](phase4_final/fields/extension_grid.csv) · [Field comparisons](phase4_final/paper_check.json) · [Camera and proof checks](phase4_final/combined_check.json)
 
-The [independent ACS study](phase4_final/OPTICAL_ACS.md) covers 16 Hubble exposures. At the transferred width the four-deletion rule flagged 4,374 of 8,760 labelled peaks, one fewer than upper limits alone. Performance depended strongly on the assumed width.
+## Reproduce the results
 
-The [fault-tolerance study](phase4_final/OPTICAL_REDUNDANCY.md) compares two ways of using faulty lower limits. Seven disjoint lower pairs retain linear precision through three faults. The new eight-frame check recovered 137 more labelled transient peaks than the three-deletion fragment rule, with 38 more repeated-source warnings. Upper limits alone flagged more labelled peaks than either rule.
+The [verification guide](submission/combined/README.md) covers offline checks, original telescope data and source regeneration. With Python 3.12 and the dependencies in [uv.lock](uv.lock), run these checks from the repository root with assertions enabled.
 
-The [stability study](phase4_final/OPTICAL_STABILITY.md) proves a change in the worst-case error rate for a two-source optical ceiling under interval uncertainty. It covers finite pixel integration, uncertain blur and shot plus read noise. The larger window is better conditioned in this model, but it lost 297 labelled transient detections through abstention at the reported frame-wide setting. The [earlier comparison](phase4_final/OPTICAL_EXTERNAL.md) used different noise allowances.
+```sh
+python -B scripts/optical_journal_check.py
+python -B scripts/optical_combined_check.py
+python -B scripts/optical_guard_cost.py --offline
+python -B scripts/optical_paper_check.py
+```
 
-All commands run from the project root with Python 3.12. Use the local virtual environment or run `uv sync --frozen` to install the locked dependencies. The anonymous manuscript uses the IEEEtran two-column journal class. Rebuild it with Tectonic from the manuscript directory. The first build may download the class and TeX Gyre Termes fonts.
+The [Lean 4 checks](formal/README.md) cover selected proof steps, including common-cap elimination, the order-statistic cutoff and finite geometry. The full minimax and unequal-budget rate arguments are written proofs in the paper.
 
-~~~powershell
-Set-Location submission/final
-tectonic optical_limits.tex
-~~~
+## Publication files
 
-## Reproducing the experiments
+| Material | Files |
+| --- | --- |
+| Two-column manuscript, 21 pages | [PDF](submission/final/optical_limits.pdf) · [LaTeX](submission/final/optical_limits.tex) |
+| Supplementary material, 3 pages | [PDF](submission/final/optical_supplement.pdf) · [LaTeX](submission/final/optical_supplement.tex) |
+| Derived data, scripts and proof files | [Evidence archive](submission/final/optical_evidence.zip) · [SHA-256 checksums](submission/final/SHA256SUMS.txt) |
 
-Start with the [main study and run order](phase4_final/OPTICAL_SITE_STUDY.md). The older studies below support the appendices.
-
-The scripts use the existing data and phase4_final paths. Keep the manuscript inputs together. The data directory holds the local camera files and image sets, which are excluded from Git.
-
-1. For the controlled cases, use the 24 Kodak PNGs in data/Kodak24 and 68 CBSD68 PNGs in data/CBSD68/CBSD68/0. Run scripts/optical_intervals.py, scripts/optical_audit.py and scripts/optical_width.py in order. The shared Gaussian design and witness are in scripts/psf_patch_study.py.
-2. Follow the [SIDD-CC instructions](phase4_final/OPTICAL_CAMERA.md) for captured smartphone patches and the width enclosure.
-3. Follow the [Andor instructions](phase4_final/OPTICAL_CCD.md) for dark-frame labels and measured stellar profiles. The original archive and the extracted frames used in the paper are present locally.
-4. Follow the [M45 instructions](phase4_final/OPTICAL_M45.md) for Bayer saturation, stellar controls and cross-field checks.
-5. Follow the [high-contrast protocol and results](phase4_final/OPTICAL_HIGH.md) for the additional fields and mathematical checks.
-6. Run the [lower-limit and full-frame experiments](phase4_final/OPTICAL_LOWER.md) for the two-source construction, noise and contamination tests, camera comparisons and inspection budgets.
-7. Follow the [external LCO and fixed-width instructions](phase4_final/OPTICAL_EXTERNAL.md) for the independent camera test, paired checks and sharp loss calculation.
-8. Follow the [stability instructions](phase4_final/OPTICAL_STABILITY.md) for the sharp rate example, integrated spot and noise tests, camera sensitivity grid and consistency checks.
-9. Follow the [new camera and paired-bound instructions](phase4_final/OPTICAL_REDUNDANCY.md) for the four 1 m sites, empirical Hubble response grid, adversarial examples and paired comparisons.
-
-10. Follow the [ACS instructions](phase4_final/OPTICAL_ACS.md) for the independent archive, four-fault scaling study and count verification.
-11. Run the [formal verification](formal/README.md) with Lean 4.19.0 and the pinned mathlib revision.
-
-## Checking the saved results
-
-~~~powershell
-uv run --frozen python scripts/optical_ccd_check.py
-uv run --frozen python scripts/optical_m45_check.py
-uv run --frozen python scripts/optical_high_check.py
-uv run --frozen python scripts/optical_lco_check.py
-uv run --frozen python scripts/optical_stability_check.py
-uv run --frozen python scripts/optical_external_check.py
-uv run --frozen python scripts/optical_acs_check.py
-uv run --frozen python scripts/optical_manuscript_check.py
-~~~
-
-## Directional robustness
-
-Run `python scripts/optical_direction.py` from the repository root. It checks the directional thresholds in the directional-robustness appendix, the simultaneous positive shifts and the exposure-level comparison using the archived ACS counts. See [evidence and scope](phase4_final/OPTICAL_REDUNDANCY.md).
+Both standalone LaTeX sources compile with Tectonic, IEEEtran and TeX Gyre Termes. The [research record](RESEARCH_PROGRESS.md) links to earlier studies and supporting analyses.
